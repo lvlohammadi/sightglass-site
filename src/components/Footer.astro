@@ -1,0 +1,16 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Default><slot /></Default>
+<p class="sg-footnote">
+  Sightglass · MIT licence ·
+  <a href="https://github.com/lvlohammadi/sightglass">Source</a> ·
+  <a href="https://github.com/lvlohammadi/sightglass/issues">Issues</a> ·
+  <a href="https://github.com/lvlohammadi/sightglass/blob/main/SECURITY.md">Security policy</a> ·
+  <a href={`${base}privacy/`}>This site sets no cookies and loads nothing from other hosts</a>
+</p>
+<style>
+  .sg-footnote { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--sl-color-hairline); font-size: 0.8125rem; color: var(--sg-text3); }
+  .sg-footnote a { color: var(--sg-text2); }
+</style>

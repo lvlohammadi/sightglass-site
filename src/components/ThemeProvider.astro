@@ -1,0 +1,12 @@
+---
+// The site follows the system's light or dark setting and nothing else (no stored choice).
+// Without JavaScript, tokens.css covers light mode with a prefers-color-scheme query.
+---
+<script is:inline>
+  (() => {
+    const q = matchMedia('(prefers-color-scheme: light)');
+    const set = () => { document.documentElement.dataset.theme = q.matches ? 'light' : 'dark'; };
+    set();
+    q.addEventListener('change', set);
+  })();
+</script>

@@ -1,0 +1,10 @@
+{
+  "wiki": {
+    "repository": "https://github.com/lvlohammadi/sightglass.wiki.git",
+    "commit": "00db3782aab32bebee2c6ae8d1c352839db809a6"
+  },
+  "app": {
+    "repository": "https://github.com/lvlohammadi/sightglass",
+    "commit": "df6fc9262d59be7f00b66927237c7a4a6ab76436"
+  }
+}

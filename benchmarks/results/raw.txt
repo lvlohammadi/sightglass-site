@@ -1,0 +1,2 @@
+label=Sightglass\(owner\ copy\,\ alongside\ Stats\)\ run\ 1 pid=21193 command=~/Applications/Sightglass.app/Contents/MacOS/Sightglass start=2026-11-29T22:06:45Z seconds=306 cpu_pct_one_core=1.94 cpu_time_start=29.15 cpu_time_end=35.09 footprint_peak_mb=45.0 footprint_last_mb=41.0 load1_start=17.42 load1_end=42.96
+label=Stats\ run\ 1 pid=48957 command=/Applications/Stats.app/Contents/MacOS/Stats start=2026-11-29T22:06:45Z seconds=306 cpu_pct_one_core=3.19 cpu_time_start=1.28 cpu_time_end=11.04 footprint_peak_mb=37.0 footprint_last_mb=37.0 load1_start=17.42 load1_end=42.96

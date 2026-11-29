@@ -1,0 +1,119 @@
+/* Starlight, dressed in the Sightglass palette (DESIGN.md 3.1). */
+:root {
+  --sl-font: var(--sg-font);
+  --sl-font-mono: var(--sg-mono);
+  --sl-color-white: #f3f3f4;
+  --sl-color-gray-1: #e4e5e7;
+  --sl-color-gray-2: #bcbdc0;
+  --sl-color-gray-3: #95969a;
+  --sl-color-gray-4: #5f6166;
+  --sl-color-gray-5: #2f3137;
+  --sl-color-gray-6: #1b1d22;
+  --sl-color-black: #15161a;
+  --sl-color-accent-low: #10284a;
+  --sl-color-accent: #4c9bff;
+  --sl-color-accent-high: #8cc0ff;
+  --sl-color-text-invert: #07101f;
+  --sl-color-bg-nav: #15161a;
+  --sl-color-bg-sidebar: #15161a;
+  --sl-color-hairline-light: rgb(255 255 255 / 0.12);
+  --sl-color-hairline: rgb(255 255 255 / 0.08);
+  --sl-color-orange: #ffb647;
+  --sl-color-orange-high: #ffd59a;
+  --sl-color-orange-low: #3d2a0a;
+  --sl-color-green: #62d9a6;
+  --sl-color-green-high: #a9f0cf;
+  --sl-color-green-low: #0d3324;
+  --sl-color-red: #ff7468;
+  --sl-color-red-high: #ffb3ac;
+  --sl-color-red-low: #43140f;
+  --sl-color-blue: #4c9bff;
+  --sl-color-blue-high: #8cc0ff;
+  --sl-color-blue-low: #10284a;
+  --sl-color-purple: #b9a0ff;
+  --sl-color-purple-high: #d9cbff;
+  --sl-color-purple-low: #2a1f4d;
+  --sl-content-width: 46rem;
+  --sl-text-h1: 2.25rem;
+  --sl-text-h2: 1.625rem;
+  --sl-text-h3: 1.25rem;
+  --sl-text-h4: 1.0625rem;
+  --sl-line-height: 1.65;
+}
+:root[data-theme='light'] {
+  --sl-color-white: #0b0f17;
+  --sl-color-gray-1: #1c2029;
+  --sl-color-gray-2: #353a44;
+  --sl-color-gray-3: #555a64;
+  --sl-color-gray-4: #82868e;
+  --sl-color-gray-5: #d5d7dc;
+  --sl-color-gray-6: #eceef1;
+  --sl-color-gray-7: #f6f7f9;
+  --sl-color-black: #ffffff;
+  --sl-color-accent-low: #d9e8ff;
+  --sl-color-accent: #0a6cff;
+  --sl-color-accent-high: #0a57cc;
+  --sl-color-text-invert: #ffffff;
+  --sl-color-bg-nav: #f2f3f6;
+  --sl-color-bg-sidebar: #f2f3f6;
+  --sl-color-hairline-light: rgb(8 12 20 / 0.14);
+  --sl-color-hairline: rgb(8 12 20 / 0.09);
+  --sl-color-orange: #955800;
+  --sl-color-orange-high: #6b3f00;
+  --sl-color-orange-low: #fff0d9;
+  --sl-color-green: #0c7548;
+  --sl-color-green-high: #075232;
+  --sl-color-green-low: #dcf5e9;
+  --sl-color-red: #c2281c;
+  --sl-color-red-high: #8f1d14;
+  --sl-color-red-low: #fde4e1;
+  --sl-color-blue: #0a6cff;
+  --sl-color-blue-high: #0a57cc;
+  --sl-color-blue-low: #d9e8ff;
+  --sl-color-purple: #6748d0;
+  --sl-color-purple-high: #4d33a3;
+  --sl-color-purple-low: #ebe5ff;
+}
+
+body { font-feature-settings: 'tnum' 1; }
+.site-title { gap: 0.55rem; font-weight: 650; letter-spacing: -0.01em; color: var(--sg-text1); }
+.site-title img { width: 1.6rem; height: 1.6rem; }
+:root[data-theme='light'] .site-title img { filter: invert(1) brightness(0.15); }
+.sl-markdown-content h1, .sl-markdown-content h2, .sl-markdown-content h3,
+h1#_top { font-family: var(--sg-font-display); letter-spacing: -0.015em; font-weight: 680; }
+h1#_top { letter-spacing: -0.025em; }
+
+/* Tables: dense figures sit on the solid surface, with hairlines (DESIGN 4). */
+.sl-markdown-content table { display: block; overflow-x: auto; font-size: 0.875rem; border-collapse: collapse; }
+.sl-markdown-content :is(th, td) { padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--sl-color-hairline); vertical-align: top; }
+.sl-markdown-content th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.045em; color: var(--sg-text3); font-weight: 650; background: transparent; border-bottom-color: var(--sl-color-hairline-light); }
+.sl-markdown-content tr:nth-child(2n) { background: transparent; }
+.sl-markdown-content code:not(pre code) { border-radius: var(--sg-r1); padding: 0.1em 0.35em; }
+.sl-markdown-content img { border-radius: var(--sg-r3); }
+
+/* Numbered steps in tutorials. */
+.sl-markdown-content ol.sg-steps, .sg-steps > ol { counter-reset: step; list-style: none; padding-inline-start: 0; }
+.sg-steps > ol > li { counter-increment: step; position: relative; padding-inline-start: 2.75rem; margin-top: 1.25rem; }
+.sg-steps > ol > li::before {
+  content: counter(step); position: absolute; inset-inline-start: 0; top: 0.05rem;
+  width: 1.85rem; height: 1.85rem; border-radius: 999px; display: grid; place-items: center;
+  font-size: 0.85rem; font-weight: 700; color: var(--sg-accent-text);
+  background: var(--sg-card-strong); box-shadow: inset 0 0 0 1px var(--sg-line-strong);
+}
+.sg-steps > ol > li > :first-child { margin-top: 0; }
+
+.sg-shot { margin: 1.5rem 0; }
+.sg-shot img { display: block; width: 100%; height: auto; border-radius: var(--sg-r3); box-shadow: 0 0 0 1px var(--sg-line), var(--sg-shadow); }
+.sg-shot.narrow img { max-width: 24rem; margin-inline: auto; }
+.sg-shot figcaption { margin-top: 0.6rem; font-size: 0.8125rem; color: var(--sg-text3); text-align: center; }
+.sg-source, .sg-lede { color: var(--sg-text2); font-size: 0.875rem; }
+.sg-lede { font-size: 1.0625rem; }
+
+.sg-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
+.sg-figure { background: var(--sg-card); border: 1px solid var(--sg-line); border-radius: var(--sg-r3); padding: 0.9rem 1rem; }
+.sg-figure .v { font-size: 1.75rem; font-weight: 650; color: var(--sg-text1); letter-spacing: -0.02em; line-height: 1.1; }
+.sg-figure .v small { font-size: 58%; color: var(--sg-text2); margin-inline-start: 0.1em; }
+.sg-figure .l { font-size: 0.8125rem; color: var(--sg-text2); margin-top: 0.35rem; line-height: 1.4; }
+.sg-figure.over .v { color: var(--sl-color-orange); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

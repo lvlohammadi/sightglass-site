@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- The app icon (Packaging/AppIcon.icon): ring, window and liquid on the dark surface. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#333e52"/><stop offset="1" stop-color="#11141d"/></linearGradient>
+    <linearGradient id="liq" x1="0" y1="480" x2="0" y2="842" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#62d0ff"/><stop offset="1" stop-color="#0a6cff"/></linearGradient>
+    <clipPath id="in"><circle cx="512" cy="512" r="304"/></clipPath>
+  </defs>
+  <rect x="40" y="40" width="944" height="944" rx="215" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="330" fill="#fff" opacity="0.08"/>
+  <path clip-path="url(#in)" fill="url(#liq)" d="M120 570.2H201.4C306.2 484.8 407.2 484.8 512 570.2S717.8 655.6 822.6 570.2H904V904H120Z"/>
+  <path clip-path="url(#in)" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" d="M150 570.2H201.4C306.2 484.8 407.2 484.8 512 570.2S717.8 655.6 822.6 570.2H874"/>
+  <circle cx="512" cy="512" r="330" fill="none" stroke="#fff" stroke-width="62"/>
+</svg>
