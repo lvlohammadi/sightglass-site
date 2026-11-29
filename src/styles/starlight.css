@@ -54,6 +54,7 @@
   --sl-color-accent: #0a6cff;
   --sl-color-accent-high: #0a57cc;
   --sl-color-text-invert: #ffffff;
+  --sl-color-text-accent: #0a57cc;
   --sl-color-bg-nav: #f2f3f6;
   --sl-color-bg-sidebar: #f2f3f6;
   --sl-color-hairline-light: rgb(8 12 20 / 0.14);
@@ -119,3 +120,6 @@ h1#_top { letter-spacing: -0.025em; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 .sg-shot-pair { display: grid; gap: 1rem; }
 @media (min-width: 50rem) { .sg-shot-pair { grid-template-columns: 1fr 1fr; align-items: start; } .sg-shot-pair .sg-shot { margin: 0; } }
+
+/* Links keep the accent-text colour, also when they wrap code (contrast on the code tint). */
+.sl-markdown-content a, .sl-markdown-content a code { color: var(--sl-color-text-accent); }

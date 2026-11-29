@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import fs from 'node:fs';
+import a11yFinish from './src/integrations/a11y-finish.mjs';
 
 // GitHub Pages serves the site under /sightglass-site/. For a custom domain later, build
 // with SITE_URL=https://example.org SITE_BASE=/ (see README).
@@ -17,6 +18,7 @@ export default defineConfig({
   // No telemetry from the build tool's dev server either.
   devToolbar: { enabled: false },
   integrations: [
+    a11yFinish(),
     starlight({
       title: 'Sightglass',
       description: 'A macOS menu bar monitor that answers one question: what is using this Mac, and why.',
