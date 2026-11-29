@@ -1,0 +1,20 @@
+---
+title: Download
+description: Every Sightglass release with its files, sizes and SHA-256 checksums.
+tableOfContents: false
+---
+import Releases from '../../components/Releases.astro';
+import { Aside } from '@astrojs/starlight/components';
+import { latestZip, version, brew } from '../../data/site.mjs';
+
+<p class="sg-lede">Sightglass needs an Apple silicon Mac with macOS 27 or later. The newest release is the pre-release <strong>{version}</strong>: <a href={latestZip.url}>download {latestZip.name}</a>, or install it with Homebrew, which builds it on your Mac:</p>
+
+<pre><code>{brew}</code></pre>
+
+<Aside type="caution" title="Signed ad hoc, not notarised">
+A copy downloaded with a browser needs one approval on first open (System Settings › Privacy & Security › Open Anyway). The <a href="../install/#first-open">install guide</a> has the steps, a <code>curl</code> route that avoids them, and how to check the checksum.
+</Aside>
+
+<Releases />
+
+The source of every release is the tag in the [repository](https://github.com/lvlohammadi/sightglass/tags). What changed in each: [Changelog](../changelog/).

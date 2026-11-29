@@ -1,0 +1,28 @@
+---
+import { releases, fetched } from '../data/site.mjs';
+const mb = (b: number) => `${(b / 1e6).toFixed(1)} MB`;
+---
+{releases.map((r, i) => (
+  <section class="sg-release">
+    <h2 id={r.tag}>{r.name}{i === 0 && <span class="sg-chip">Latest</span>}{r.prerelease && <span class="sg-chip warn">Pre-release</span>}</h2>
+    <p class="sg-meta">Published {r.published.slice(0, 10)} · tag <code>{r.tag}</code> · <a href={r.url}>Release notes on GitHub</a></p>
+    <table>
+      <thead><tr><th>File</th><th>Size</th><th>SHA-256</th></tr></thead>
+      <tbody>
+        {r.assets.map((a) => (
+          <tr><td><a href={a.url}>{a.name}</a></td><td style="white-space:nowrap">{mb(a.size)}</td><td><code class="sg-hash">{a.sha256 ?? 'not given'}</code></td></tr>
+        ))}
+      </tbody>
+    </table>
+    {r.sha256sums && (<details><summary>Contents of SHA256SUMS.txt</summary><pre><code>{r.sha256sums}</code></pre></details>)}
+  </section>
+))}
+<p class="sg-source">Release data read from GitHub's API on {fetched.slice(0, 10)} and kept in this site's repository (<code>src/data/releases.json</code>). The SHA-256 column is the digest GitHub reports for each uploaded file.</p>
+<style>
+  .sg-release { margin-top: 2.5rem; }
+  .sg-release h2 { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .sg-chip { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.15rem 0.55rem; border-radius: 99px; background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); }
+  .sg-chip.warn { background: var(--sl-color-orange-low); color: var(--sl-color-orange-high); }
+  .sg-meta { color: var(--sg-text2); font-size: 0.9rem; }
+  .sg-hash { word-break: break-all; font-size: 0.78rem; }
+</style>

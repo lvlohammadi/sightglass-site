@@ -1,0 +1,156 @@
+---
+title: Features
+description: Everything Sightglass does, grouped by module, one line each, with a link to its documentation. As of 0.1.0-beta.2.
+tableOfContents: { maxHeadingLevel: 2 }
+---
+
+<p class="sg-lede">A complete list, one line per feature, each linked to the page that documents it. It describes the published pre-release <strong>0.1.0-beta.2</strong>; items marked <em>main</em> are on the <code>main</code> branch and not yet in a release. Things Sightglass deliberately does not do are at the end.</p>
+
+## Menu bar
+
+- A combined item with up to four cells, or one item per module; [Menu bar](../docs/menu-bar/)
+- The living glyph: a liquid line that rises with overall pressure, an amber dot for a look, a red triangle when critical; [Menu bar](../docs/menu-bar/#the-combined-item)
+- Eight cell styles: value, graph, bars, ring, split, segments, level, dot; [Menu bar](../docs/menu-bar/#styles-per-metric)
+- Grouped or separate items, gap, padding, fixed or fitted width, text or icon labels; [Menu bar](../docs/menu-bar/#layout-grouped-or-separate-items)
+- Colour as mono, tinted by resource, or only for alerts; [Menu bar](../docs/menu-bar/#cell-editor)
+- Refresh at 1, 2 or 5 s, and Glyph only for a crowded or quiet menu bar; [Menu bar](../docs/menu-bar/#refresh)
+- Right-click menu: open, search, pause recording, show items, settings, open at login, restart, quit; [Menu bar](../docs/menu-bar/#the-right-click-menu)
+- VoiceOver reads each item as one sentence of its values; [Menu bar](../docs/menu-bar/#voiceover)
+
+## Panels
+
+- One panel per module, opened under its item, closed by Esc or a click elsewhere; [Quick start](../docs/quick-start/#3-opening-a-panel)
+- Pin any module panel as a floating window that remembers its place across launches; [Customising the panel](../docs/customising-the-panel/#pinning-a-panel)
+- The This Mac panel built from up to 16 blocks you choose, size and order; [Customising the panel](../docs/customising-the-panel/)
+- Hide and reorder the sections of the CPU, Memory, Disk, and Power and heat panels; [Customising the panel](../docs/customising-the-panel/#module-panel-sections)
+- Live, 1 h, 6 h, 24 h and 7 d ranges, a playhead, stretch selection, and the usual range for this hour; [History and Rewind](../docs/history-and-rewind/#history-in-every-panel)
+- Sightglass's own CPU and memory in every panel's footer; [Performance modes and own cost](../docs/performance-modes-and-own-cost/)
+
+## CPU and GPU
+
+- CPU total, busy cores, user, system and idle, with the last hour's peak; [CPU and GPU panel](../docs/panel-cpu-and-gpu/#headline)
+- Per-core load, performance cores first, with cluster averages; [CPU and GPU panel](../docs/panel-cpu-and-gpu/#cores)
+- Load averages, processes and threads, temperature, thermal state, uptime; [CPU and GPU panel](../docs/panel-cpu-and-gpu/#facts)
+- Owners and processes using the CPU, with a remainder row for what cannot be read; [CPU and GPU panel](../docs/panel-cpu-and-gpu/#using-the-cpu)
+- Per-app CPU as a share of one core (as Activity Monitor) or of the whole Mac; [Settings reference](../docs/settings-reference/#general)
+- GPU utilisation and GPU memory for the whole machine; [CPU and GPU panel](../docs/panel-cpu-and-gpu/#gpu)
+- Cluster frequency from IOReport, in the command-line tool; [CPU and GPU panel](../docs/panel-cpu-and-gpu/#cores)
+
+## Memory
+
+- Composition ring: app, wired, compressed, cached, free; [Memory panel](../docs/panel-memory/#composition-ring)
+- Memory pressure, swap in use and swap growth; [Memory panel](../docs/panel-memory/#facts)
+- Compression ratio and page-ins and page-outs per second; [Memory panel](../docs/panel-memory/#facts)
+- Owners holding memory by physical footprint, with a growth chip over ten minutes; [Memory panel](../docs/panel-memory/#holding-memory)
+
+## Network
+
+- Download and upload for the whole Mac, per interface, from 64-bit counters; [Network panel](../docs/panel-network/#rates-and-graph)
+- Traffic by app and by site, live and for today, the week and the month; [Network](../docs/network/#per-app-and-per-site-traffic)
+- Apps, Sites and Connections views, and grouping by registrable domain; [Network](../docs/network/#views-and-ranges)
+- Site names only from this Mac; no reverse DNS; site history Off, 24 h, 7 or 30 days, Clear, Exclude; [Network](../docs/network/#privacy-settings)
+- Link quality to the router: latency, jitter, loss and a rating; [Network](../docs/network/#quality)
+- Speed test through macOS's `networkQuality`, only when you ask; [Network](../docs/network/#speed-test)
+- Wi-Fi signal, noise, channel, router, DNS, and VPN or tunnel detection; [Network](../docs/network/#link-details)
+- Public address lookup at a service you choose, off by default; [Network](../docs/network/#public-address-lookup)
+
+## Disk
+
+- Volumes with used, free and purgeable space; [Disk panel](../docs/panel-disk/)
+- Read and write rates, and the owners reading and writing; [Disk panel](../docs/panel-disk/)
+- Findings for a disk filling up and for idle cost; [Insights and Why](../docs/insights-and-why/#elsewhere)
+
+## Power and heat
+
+- Battery charge, time left or to full, health, cycles and adapter; [Power and heat panel](../docs/panel-power-and-heat/#battery)
+- System power from the SMC; [Power and heat panel](../docs/panel-power-and-heat/#system-power)
+- CPU, GPU, SSD and battery temperatures and fan speeds, read only; [Power and heat panel](../docs/panel-power-and-heat/#temperatures)
+- Owners by energy, and battery impact as an estimated time per owner; [Power and heat panel](../docs/panel-power-and-heat/#using-energy)
+
+## Developer
+
+- Git worktrees: changes, ahead and behind as of the last fetch, merged, size, Xcode DerivedData, processes; [Developer tools](../docs/developer-tools/#worktrees)
+- Open a worktree in your editor, terminal or Finder; remove a merged, clean, idle worktree after confirmation; [Developer tools](../docs/developer-tools/#actions)
+- Coding-agent sessions (Claude Code, Codex, Gemini CLI, Cursor Agent, Aider, opencode) with an estimate of working or waiting; [Developer tools](../docs/developer-tools/#coding-agent-sessions)
+- Containers from Docker Desktop, OrbStack, Colima, Rancher Desktop, Podman and Apple's `container`; [Developer tools](../docs/developer-tools/#containers-and-runtimes)
+- Start, stop, restart, copy ID and open logs, with the exact request shown first; [Developer tools](../docs/developer-tools/#actions-1)
+- Runtime disk use with what is reclaimable; [Developer tools](../docs/developer-tools/#what-is-shown-1)
+- Listening ports with their owner and reach; open, copy URL, or quit the process after confirmation; [Developer tools](../docs/developer-tools/#listening-ports)
+- Units of work: builds, tests, installs, pulls, simulator runs and agent sessions; [Developer tools](../docs/developer-tools/#units-of-work)
+- Package managers, shared caches, dependency folders and toolchains across eleven ecosystems, sized; [Developer tools](../docs/developer-tools/#packages-and-toolchains)
+- Guarded clean-up: tool commands for caches, the Bin for rebuildable folders, never on its own; [Developer tools](../docs/developer-tools/#clean-up)
+
+## AI
+
+- Plan limits for Claude Code and Codex with countdowns, marked stale when old; [AI](../docs/ai/#coding-tool-usage)
+- Token counts from this Mac's logs, always marked as estimates; [AI](../docs/ai/#what-is-shown-1)
+- Live limits for Claude Code (status line) and Codex (its own command), off by default; [AI](../docs/ai/#live-limits)
+- Local model servers: Ollama, LM Studio, MLX, llama.cpp and any OpenAI-compatible server, loopback only; [AI](../docs/ai/#local-model-servers)
+- Model speed test on demand, and unloading Ollama models; [AI](../docs/ai/#speed-test-for-models)
+- Agents running now; [AI panel](../docs/panel-ai/#agents-now)
+- Provider status pages for Anthropic, OpenAI, Cursor and GitHub, off by default; [AI](../docs/ai/#provider-status-pages)
+- Coding-tool files read only after you allow each tool (*main*); [Changelog](../changelog/)
+
+## History, Rewind and receipts
+
+- The last hour in memory and up to a year on disk, thinned by age without losing totals; [History and Rewind](../docs/history-and-rewind/#tiers-and-retention)
+- Per-owner, per-worktree and per-process history, markers and gaps; [History and Rewind](../docs/history-and-rewind/#what-is-recorded-on-disk)
+- Rewind: replay the last hour at ×30 or ×120; [History and Rewind](../docs/history-and-rewind/#rewind)
+- Timeline with stacked lanes over 1 h to 90 days, events and the previous period; [Main window](../docs/main-window/#timeline)
+- Receipts for work units, worktrees and owners, beside the span before; [Receipts, Share and Export](../docs/receipts-share-and-export/#receipts)
+- Share a moment as an image or JSON, with app names hidden if you like; [Receipts, Share and Export](../docs/receipts-share-and-export/#share)
+- Export a stretch as CSV or JSON; [Receipts, Share and Export](../docs/receipts-share-and-export/#timeline-export-json-or-csv)
+
+## Insights, Why and alerts
+
+- Why is it slow, hot, draining or filling: cause chains of measured facts; [Insights and Why](../docs/insights-and-why/#why-cause-chains)
+- Findings from fixed rules, with evidence and a link to the Timeline; [Insights and Why](../docs/insights-and-why/#the-rules)
+- Normal for this Mac: usual ranges by hour, and marks like "2.1× its usual memory"; [Insights and Why](../docs/insights-and-why/#normal-for-this-mac)
+- Lens: a card for the app in front, ⌃⌥⌘L; [Quick start](../docs/quick-start/#6-lens-and-search)
+- Search across apps, processes, containers, ports, worktrees, models, findings and actions, ⌃⌥⌘K; [Keyboard shortcuts](../docs/keyboard-shortcuts/)
+- Alert rules with quiet hours and a minimum interval, replayed over the last 7 days; [Alerts and notifications](../docs/alerts-and-notifications/)
+- Notifications for alert rules, critical findings and provider incidents; [Alerts and notifications](../docs/alerts-and-notifications/#notifications)
+
+## Main window
+
+- Overview, Timeline, Apps, Insights, Developer, Packages, AI, Network and Alerts, ⌘1 to ⌘9; [Main window](../docs/main-window/)
+- Apps table with an inspector and Quit after confirmation; [Main window](../docs/main-window/#apps)
+- Pause and resume recording; [Main window](../docs/main-window/)
+
+## Appearance and settings
+
+- Glass or solid theme, Spectrum, Mono or Accent palette, graph style, density, figure font; [Appearance and styles](../docs/appearance-and-styles/)
+- Light and dark, and the system's Reduce Motion, Reduce Transparency and Increase Contrast settings; VoiceOver labels on controls, rows and graphs; [Appearance and styles](../docs/appearance-and-styles/#accessibility-settings)
+- Right-to-left layouts checked; strings localisable through a String Catalog (English only so far); [Appearance and styles](../docs/appearance-and-styles/#right-to-left)
+- Performance modes Efficient, Balanced, Detailed, and per-module update rates; [Performance modes and own cost](../docs/performance-modes-and-own-cost/)
+- Export and import settings to move them to another Mac; [Receipts, Share and Export](../docs/receipts-share-and-export/#settings-export-and-import)
+- Update check once a day that downloads nothing; [Installation](../docs/installation/#updating)
+- Changeable Search and Lens shortcuts (*main*); [Changelog](../changelog/)
+
+## Command-line tool
+
+- `vitals`, `top`, `ports`: the machine now and who is using it; [Command-line tool](../docs/command-line-tool/)
+- `net`: apps, sites, connections, quality, speed test, verify; [Command-line tool](../docs/command-line-tool/#net)
+- `worktrees`, `agents`, `containers`, `units`, `deps`, `caches`, `toolchains`; [Command-line tool](../docs/command-line-tool/#worktrees)
+- `ai`: models, usage, status, and the Claude Code status line; [Command-line tool](../docs/command-line-tool/#ai)
+- `history`, `receipt`, `insights`, `why`, `alerts` over recorded history; [Command-line tool](../docs/command-line-tool/#history)
+- JSON with a state on every reading, so unknown is never zero; [Command-line tool](../docs/command-line-tool/#json-output)
+
+## Trust
+
+- Three value states everywhere: measured, estimated (≈), unavailable (—); [Accuracy](../docs/accuracy/#three-value-states)
+- An independent verifier against macOS's own tools: 240 of 243 checks pass at 0.1.0-beta.2; [Accuracy](../docs/accuracy/#results-at-010-beta2)
+- Own cost published per release with the method; [Benchmarks](../benchmarks/)
+- No telemetry; every outbound connection listed with its switch; [Privacy and permissions](../docs/privacy-and-permissions/)
+- An optional read-only root helper for other accounts' processes, never required; [Optional helper](../docs/optional-helper/)
+- MIT licence, no third-party code; [Licence](../licence/)
+
+## What Sightglass does not do
+
+- **No fan control.** Fans and temperatures are read, never written; nothing is written to hardware.
+- **No Intel Macs and no macOS before 27.** It is built for Apple silicon only.
+- **No notarisation.** It is signed ad hoc, so a browser download needs one approval on first open.
+- **No per-app GPU.** macOS reports GPU use for the whole machine only.
+- **No CPU power figure.** macOS 27 does not report CPU power to apps; it shows a dash.
+- **No other accounts' processes by default.** They are a remainder row unless you install the optional helper.
+- **No automatic updates or clean-ups.** It tells you; you decide.
