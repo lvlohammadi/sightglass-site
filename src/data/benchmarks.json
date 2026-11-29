@@ -110,14 +110,34 @@
           "peakMB": 22,
           "load1Start": 25.04,
           "load1End": 41.41
+        },
+        {
+          "label": "AirStats run 2",
+          "app": "AirStats",
+          "start": "2026-11-29T22:27:45Z",
+          "seconds": 303,
+          "cpu": 0.45,
+          "peakMB": 22,
+          "load1Start": 41.41,
+          "load1End": 67.96
+        },
+        {
+          "label": "AirStats run 3",
+          "app": "AirStats",
+          "start": "2026-11-29T22:32:50Z",
+          "seconds": 303,
+          "cpu": 0.46,
+          "peakMB": 22,
+          "load1Start": 67.96,
+          "load1End": 22.81
         }
       ],
-      "cpuMedian": 0.51,
-      "cpuMin": 0.51,
+      "cpuMedian": 0.46,
+      "cpuMin": 0.45,
       "cpuMax": 0.51,
       "peakMB": 22,
       "loadMin": 25.04,
-      "loadMax": 41.41
+      "loadMax": 67.96
     },
     {
       "app": "Sightglass(owner copy, alongside AirStats)",
@@ -135,14 +155,34 @@
           "peakMB": 45,
           "load1Start": 25.04,
           "load1End": 41.41
+        },
+        {
+          "label": "Sightglass(owner copy, alongside AirStats) run 2",
+          "app": "Sightglass(owner copy, alongside AirStats)",
+          "start": "2026-11-29T22:27:45Z",
+          "seconds": 304,
+          "cpu": 2.07,
+          "peakMB": 49,
+          "load1Start": 41.41,
+          "load1End": 67.96
+        },
+        {
+          "label": "Sightglass(owner copy, alongside AirStats) run 3",
+          "app": "Sightglass(owner copy, alongside AirStats)",
+          "start": "2026-11-29T22:32:50Z",
+          "seconds": 303,
+          "cpu": 1.76,
+          "peakMB": 49,
+          "load1Start": 67.96,
+          "load1End": 22.81
         }
       ],
-      "cpuMedian": 2.22,
-      "cpuMin": 2.22,
+      "cpuMedian": 2.07,
+      "cpuMin": 1.76,
       "cpuMax": 2.22,
-      "peakMB": 45,
+      "peakMB": 49,
       "loadMin": 25.04,
-      "loadMax": 41.41
+      "loadMax": 67.96
     }
   ]
 }

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AirStatsAnnouncedVersion</key>
+	<string>1.7</string>
+	<key>AirStatsPendingUpdate</key>
+	<dict>
+		<key>build</key>
+		<string>12</string>
+		<key>version</key>
+		<string>1.7</string>
+	</dict>
+	<key>NSWindow Frame SUUpdateAlert2</key>
+	<string>634 565 532 402 0 0 1800 1130 </string>
+	<key>SUHasLaunchedBefore</key>
+	<true/>
+	<key>SULastCheckTime</key>
+	<date>2026-11-29T22:22:09Z</date>
+	<key>SUUpdateGroupIdentifier</key>
+	<integer>2121618469</integer>
+</dict>
+</plist>
