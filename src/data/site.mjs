@@ -1,0 +1,10 @@
+import data from './releases.json' with { type: 'json' };
+export const repo = 'https://github.com/lvlohammadi/sightglass';
+export const tap = 'https://github.com/lvlohammadi/homebrew-tap';
+export const brew = 'brew install lvlohammadi/tap/sightglass';
+export const latest = data.releases[0];
+export const latestZip = latest.assets.find((a) => a.name.endsWith('.zip'));
+export const version = latest.tag.replace(/^v/, '');
+export const mb = (bytes) => `${(bytes / 1e6).toFixed(1)} MB`;
+export const releases = data.releases;
+export const fetched = data.fetched;

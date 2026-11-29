@@ -25,5 +25,15 @@ async function one(file, sub) {
 }
 for (const f of fs.readdirSync(src).filter(f => f.endsWith('.jpg'))) await one(f, '');
 for (const f of fs.readdirSync(path.join(src, 'wiki')).filter(f => f.endsWith('.jpg'))) await one(f, 'wiki');
+// The hero poster carries its own wordmark at the bottom; the landing page sets the words in
+// type, so it uses the part above it (menu bar and panels) as its own image.
+for (const theme of ['dark', 'light']) {
+  const input = path.join(src, `hero-${theme}.jpg`);
+  const name = `hero-panel-${theme}`;
+  const crop = { left: 0, top: 0, width: 2400, height: 1280 };
+  await sharp(input).extract(crop).resize({ width: 2000 }).webp({ quality: 82, effort: 6 }).toFile(path.join(out, `${name}.webp`));
+  await sharp(input).extract(crop).resize({ width: 1000 }).webp({ quality: 80, effort: 6 }).toFile(path.join(out, `${name}-sm.webp`));
+  manifest[name] = { width: 2000, height: 1067, small: 1000 };
+}
 fs.writeFileSync('src/data/images.json', JSON.stringify(manifest, null, 2) + '\n');
 console.log(`${Object.keys(manifest).length} images written to public/img`);

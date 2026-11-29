@@ -273,5 +273,15 @@
     "width": 944,
     "height": 2066,
     "small": 472
+  },
+  "hero-panel-dark": {
+    "width": 2000,
+    "height": 1067,
+    "small": 1000
+  },
+  "hero-panel-light": {
+    "width": 2000,
+    "height": 1067,
+    "small": 1000
   }
 }

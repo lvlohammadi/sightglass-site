@@ -1,0 +1,49 @@
+{
+  "fetched": "2026-11-29T22:13:45.729Z",
+  "releases": [
+    {
+      "tag": "v0.1.0-beta.2",
+      "name": "Sightglass 0.1.0-beta.2",
+      "prerelease": true,
+      "published": "2026-11-29T19:09:07Z",
+      "url": "https://github.com/lvlohammadi/sightglass/releases/tag/v0.1.0-beta.2",
+      "assets": [
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 94,
+          "url": "https://github.com/lvlohammadi/sightglass/releases/download/v0.1.0-beta.2/SHA256SUMS.txt",
+          "sha256": "0f46e3c7d086eeec1cbe27848ebb8e19f3f62f9b76e6f69f56fd060ef43117f6"
+        },
+        {
+          "name": "Sightglass-0.1.0-beta.2.zip",
+          "size": 10152877,
+          "url": "https://github.com/lvlohammadi/sightglass/releases/download/v0.1.0-beta.2/Sightglass-0.1.0-beta.2.zip",
+          "sha256": "c8915da1bca2ad5b4101e958466d37176525458822818dd0b5fb48e0db8023f5"
+        }
+      ],
+      "sha256sums": "c8915da1bca2ad5b4101e958466d37176525458822818dd0b5fb48e0db8023f5  Sightglass-0.1.0-beta.2.zip"
+    },
+    {
+      "tag": "v0.1.0-beta.1",
+      "name": "Sightglass 0.1.0-beta.1",
+      "prerelease": true,
+      "published": "2026-11-29T15:08:42Z",
+      "url": "https://github.com/lvlohammadi/sightglass/releases/tag/v0.1.0-beta.1",
+      "assets": [
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 94,
+          "url": "https://github.com/lvlohammadi/sightglass/releases/download/v0.1.0-beta.1/SHA256SUMS.txt",
+          "sha256": "894cdef823263aae4e957282258831acce5b15bbc03f60038d66c46b1982fe48"
+        },
+        {
+          "name": "Sightglass-0.1.0-beta.1.zip",
+          "size": 9506867,
+          "url": "https://github.com/lvlohammadi/sightglass/releases/download/v0.1.0-beta.1/Sightglass-0.1.0-beta.1.zip",
+          "sha256": "4e7e97701442d7d3955b00455eeacc456238def26cc3ac2c8eec31ef6e2e1440"
+        }
+      ],
+      "sha256sums": "4e7e97701442d7d3955b00455eeacc456238def26cc3ac2c8eec31ef6e2e1440  Sightglass-0.1.0-beta.1.zip"
+    }
+  ]
+}

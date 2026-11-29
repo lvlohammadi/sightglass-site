@@ -9,7 +9,9 @@
     "dev": "npm run docs && astro dev",
     "build": "npm run docs && astro build",
     "preview": "astro preview",
-    "check": "node scripts/check-site.mjs"
+    "check": "node scripts/check-site.mjs",
+    "releases": "node scripts/refresh-releases.mjs",
+    "images": "node scripts/optimise-images.mjs"
   },
   "engines": {
     "node": ">=22.12"

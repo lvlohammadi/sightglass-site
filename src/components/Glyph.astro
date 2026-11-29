@@ -1,0 +1,10 @@
+---
+// The Sightglass glyph (DESIGN.md section 5): a ring with one wave just below centre.
+interface Props { size?: number; class?: string; title?: string; }
+const { size = 24, class: cls, title } = Astro.props;
+---
+<svg class:list={['sg-glyph', cls]} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.6" stroke-linecap="round" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'}>
+  <circle cx="12" cy="12" r="8.5" />
+  <path class="sg-wave" d="M4.4 13.36C7.2 11.36 9.5 11.36 12 13.36S16.8 15.36 19.6 13.36" />
+</svg>
