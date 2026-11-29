@@ -1,0 +1,64 @@
+---
+title: The optional helper
+description: What the optional privileged helper adds, how it is kept safe, how to install and remove it, and why Sightglass works fully without it.
+sidebar: { order: 13 }
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="sg-lede">Without help, Sightglass can read every process you own. Processes of root and other accounts (WindowServer, kernel tasks) cannot be read without privileges, so their share appears in the <em>Kernel and other accounts</em> remainder. The optional helper, <code>sightglass-helper</code>, is a small read-only root daemon that measures them instead. <strong>You do not need it.</strong></p>
+
+<Aside type="caution" title="Not yet tried by hand">
+The helper ships in 0.1.0-beta.2 but has never been installed by the project. The code paths that run as root are covered by unit tests only, not by a run as root on a real Mac. Install it only if you are comfortable being among the first.
+</Aside>
+
+## What it adds
+
+With the helper running, each process sweep that finds unreadable processes asks the helper for them. It answers with only what the figures need: process id, parent, user id, start time, name, executable path, CPU time, footprint, disk bytes, energy, wakeups and thread count. **No arguments, no environment, no working directory.** If it is missing or silent, the sweep is exactly what it would be without it.
+
+## How it is kept safe
+
+- **A socket only you can open.** It listens on a Unix socket owned by the installing user, mode 0600.
+- **Your user id, from the kernel.** Each connection's user id must equal the one the helper was installed for, or it is refused.
+- **The caller's signing identifier**, looked up from its audit token (which, unlike a process id, cannot be reused), must be the Sightglass app's or its command-line tool's.
+- **A read-only protocol.** Two requests exist, `hello` and `otherProcesses`. Nothing in it writes, signals or runs anything. Request lines over 512 bytes are refused unread.
+- **The ad-hoc limit, stated plainly.** Without a Developer ID there is no team to check, so any validly signed program can carry Sightglass's identifier. What keeps other accounts out is the user id and the socket's mode; within your own account, a program claiming the identifier could ask the same read-only question.
+
+It is a plain launchd daemon rather than one registered through `SMAppService`, because that service ties a daemon to a Team ID that an ad-hoc-signed app does not have.
+
+## Install it
+
+<div class="sg-steps">
+
+1. Make sure Sightglass runs from **Applications** (install and remove work only from the app bundle).
+2. Open **Settings › Privacy › Privileged helper** and read what it does.
+3. Under **Administrator**, click **Install…**. macOS shows its own administrator prompt; nothing is installed without your password, and cancelling changes nothing.
+4. Check **Status**: **Running, version 1** means it answers.
+
+</div>
+
+From Terminal instead:
+
+```bash
+sudo "/Applications/Sightglass.app/Contents/Resources/helper/install-helper.sh" "$(id -u)"
+```
+
+The script refuses to run unless it is root and the user id is 500 or more, checks the helper's signature, copies it to `/Library/PrivilegedHelperTools/io.github.lvlohammadi.sightglass.helper`, writes `/Library/LaunchDaemons/io.github.lvlohammadi.sightglass.helper.plist` and loads it.
+
+## Remove it
+
+Settings › Privacy › Privileged helper › **Remove…**, or:
+
+```bash
+sudo "/Applications/Sightglass.app/Contents/Resources/helper/remove-helper.sh"
+```
+
+It stops the job and deletes the program, the launchd file and the socket. Remove it **before** deleting the app, because the script is inside the app.
+
+| Status | Meaning |
+|---|---|
+| Not installed | No answer and no launchd file |
+| Running, version *n* | Answering with the same protocol |
+| Installed version *n* is out of date | After an app update; **Update…** |
+| Installed, not answering | The launchd file exists but the helper does not answer; **Remove…** |
+
+**Reference:** [Optional helper](../../docs/optional-helper/) · [Privacy and permissions](../../docs/privacy-and-permissions/)

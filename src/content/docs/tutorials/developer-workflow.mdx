@@ -1,0 +1,77 @@
+---
+title: The developer workflow
+description: Worktrees, coding agents, containers and ports in one place, receipts for builds, and reclaiming disk from caches and dependency folders safely.
+sidebar: { order: 8 }
+---
+import Shot from '../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="sg-lede">The Developer panel and the main window's <strong>Developer</strong> (⌘5) and <strong>Packages</strong> (⌘6) areas read only while one of them is open. Everything is read-only except the few actions below, and every action that changes something is shown in full and needs your confirmation.</p>
+
+## See your worktrees
+
+<div class="sg-steps">
+
+1. Open the main window's **Developer** area (⌘5). For the same in brief, open the Developer panel from a **Developer** summary card in **This Mac** (add one with **Edit this panel**).
+2. Read **Worktrees**. Sightglass finds repositories in `~/Developer` (three levels down) and in the working folder of every process you run, then lists every worktree `git worktree list` knows.
+3. Read each line: a dot (green: something is running in it; amber: uncommitted changes; red: the folder is gone; hollow: clean or merged), the status ("3 changed · ↑2 ↓1", "merged", "default") and the size on disk.
+4. **Ahead and behind are as of the last fetch.** Sightglass never fetches.
+5. Right-click a line for **Open in Editor**, **Open in Terminal** or **Reveal in Finder**.
+
+</div>
+
+<Shot name="panel-developer" class="narrow" alt="The Developer panel: three agents (Claude Code working, Codex and another Claude Code waiting), five worktrees, five containers and listening ports, with Reclaim space at the bottom." sizes="24rem" />
+
+<Aside>In 0.1.0-beta.2 the scanned folder is fixed at <code>~/Developer</code>. On the command line, <code>sightglass worktrees --folder &lt;path&gt;</code> scans other folders, and <code>--exclude &lt;path&gt;</code> keeps a folder out.</Aside>
+
+### Remove a merged worktree
+
+**Remove…** appears only for a linked worktree (never the main one) that is merged, idle, not locked and measured clean. The confirmation shows the exact command, `git worktree remove <path>`, says "Branch *name* is kept" and is marked **Cannot be undone**. It is never forced: if git refuses, its message is shown.
+
+## Watch your coding agents
+
+**Agents** lists each running session of Claude Code, Codex, Gemini CLI, Cursor Agent, Aider or opencode, with the folder it runs in, its CPU and memory (the session's whole process tree), and a state chip: **≈ working** or **≈ waiting for you**. The state is always an estimate: for Claude Code it comes from Claude Code's own session status file; for the others, more than 5% of a core over the window counts as working.
+
+## Containers and ports
+
+<div class="sg-steps">
+
+1. **Containers** shows up to six, running first, with memory against its limit, CPU and restarts, computed the way `docker stats` computes them. Sightglass finds Docker Desktop, OrbStack, Colima, Rancher Desktop and Podman by their sockets, and Apple's `container` through its command line (that adapter is tested against recorded output only).
+2. Right-click a container for **Restart…**, **Stop…** (or **Start**), **Copy ID** and **Open Logs in Terminal**. The confirmation card names the exact request and the runtime it goes to.
+3. **Listening ports** shows each port with its process. A port reachable from the network is drawn in amber; one bound to this Mac only is outlined.
+4. Right-click a port for **Open in Browser**, **Copy URL** or **Quit *process*…**, which shows `kill -TERM <pid>` and "Frees port *n*" before it runs.
+
+</div>
+
+<Shot name="area-developer" alt="The Developer area: worktrees with changes, ahead and behind, last commit, size and processes; agent sessions; containers grouped by Compose project; and listening ports." />
+
+## Read the receipt for a build
+
+When a build, test run, install or agent session ends inside a git worktree, the Developer panel's **Recent work** shows a receipt card: **This run** against **Previous** (the last similar unit, or the same length of time just before), with duration, core time, peak memory, energy and bytes written, and a chip such as "+12% core time vs previous". The figures are charged to the whole worktree over the unit's span, so they carry ≈.
+
+```bash
+sightglass receipt --worktree ~/Developer/project --last 2h
+```
+
+<Shot name="feature-receipt" alt="A receipt for swift build -c release: 4 m 12 s, about 23 m 32 s of core time, 6.4 GB peak memory, about 2.3 Wh, 1.8 GB written, +18% core time vs previous." />
+
+## Reclaim disk, safely
+
+<div class="sg-steps">
+
+1. Open the main window's **Packages** area (⌘6), or press **Reclaim space** at the bottom of the Developer panel. The scan runs when the area opens and when you press **Refresh**.
+2. Read the total in caches, dependency folders and toolchains, split by language, then the lists: package managers and **shared caches**, **dependency folders** in your projects (with the lockfile that can rebuild each, and when the project was last used), and **toolchains**.
+3. Tick what you want to clean and press **Clean selected (*size*)…**.
+4. Read the confirmation. It lists each exact command or each path, every item that will be skipped and why, and the space expected to be freed. Nothing runs until you confirm, and every guard is checked again right before running.
+
+</div>
+
+<Shot name="area-packages" alt="The Packages area: 33.4 GB in caches, dependency folders and toolchains split by language, package managers and shared caches with their clean commands, dependency folders with the command that rebuilds each, and toolchains." />
+
+**Shared caches are cleaned only with the tool's own command**, such as `npm cache clean --force`, `pnpm store prune`, `go clean -modcache`, `uv cache clean` or `brew cleanup --prune=all`. A cache whose tool has no safe offline command (the Cargo registry, Gradle caches, Xcode caches and others) is offered nothing, with the reason.
+
+**A dependency folder is moved to the Bin only when all of these hold:** a lockfile or manifest that can rebuild it exists; no process is working in the project or has a file open in it; it is a real folder (not a link) with the expected name; it lies strictly inside the selected root; and no other volume is mounted inside it.
+
+**It never deletes** your source files, lockfiles or manifests, anything reached through a link, anything outside the listed folder or on another volume, and it never cleans anything on its own. The `sightglass caches` command only prints the commands; it never runs them.
+
+**Next:** [AI usage and limits](../ai-usage-and-limits/) · Reference: [Developer tools](../../docs/developer-tools/), [Developer panel](../../docs/panel-developer/)

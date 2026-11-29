@@ -1,0 +1,206 @@
+---
+title: Install Sightglass
+description: Every way to install Sightglass (Homebrew, the release zip, or from source), the first open of an app not notarised by Apple, updating, uninstalling, the files it keeps, and first-launch troubleshooting.
+tableOfContents: { maxHeadingLevel: 3 }
+---
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+import { brew, latest, latestZip, version, mb } from '../../data/site.mjs';
+export const zipName = latestZip.name;
+export const sha = latestZip.sha256;
+
+<p class="sg-lede">Sightglass runs on Apple silicon Macs with macOS 27 or later. The current release is the pre-release <strong>{version}</strong>. Pick one route below; all three give the same app and the same <code>sightglass</code> command-line tool.</p>
+
+## Requirements
+
+| Requirement | Detail |
+|---|---|
+| Mac | Apple silicon. The app is built for `arm64` only; Intel Macs are not supported. |
+| macOS | 27 or later. |
+| To build from source | The Swift 6.4 toolchain. The Xcode Command Line Tools are enough; Xcode adds the layered app icon. |
+
+## Choose a route
+
+| Route | Best when | First open |
+|---|---|---|
+| [Homebrew](#homebrew) | You use Homebrew. It builds on your Mac (about two minutes) and links `sightglass` onto your `PATH`. | Opens directly |
+| [Release zip](#release-zip) | You want the prebuilt app. | One approval in System Settings, or download with `curl` |
+| [From source](#from-source) | You want to read or change the code. | Opens directly |
+
+## Homebrew
+
+```bash
+brew install lvlohammadi/tap/sightglass
+```
+
+The formula lives in the tap [lvlohammadi/homebrew-tap](https://github.com/lvlohammadi/homebrew-tap). It downloads the tagged source of the current release, builds it with `scripts/make-app.sh --disable-sandbox --no-launch`, installs `Sightglass.app` in its keg and links `sightglass` into Homebrew's `bin`.
+
+| What | Where |
+|---|---|
+| The app | `$(brew --prefix)/opt/sightglass/Sightglass.app` |
+| The command-line tool | `sightglass`, on your `PATH` |
+
+To find the app in Launchpad and Spotlight, link it into Applications:
+
+```bash
+ln -sf "$(brew --prefix)/opt/sightglass/Sightglass.app" /Applications/Sightglass.app
+```
+
+Then open it from Applications. A copy built on your Mac carries no quarantine flag, so it opens without the approval described below. That is why Sightglass is a formula and not a cask: it is signed ad hoc and not notarised, and a cask of the prebuilt zip would arrive quarantined.
+
+## Release zip
+
+The [download page](../download/) lists every release with its files and checksums. For {version} the release has two files: <code>{zipName}</code> ({mb(latestZip.size)}), the app zipped with `ditto` so its signature survives, and `SHA256SUMS.txt`.
+
+### Fastest: with curl
+
+A file downloaded with `curl` carries no quarantine flag, so macOS opens the app without the approval steps.
+
+<pre><code>{`curl -fLO ${latestZip.url}
+ditto -x -k ${zipName} /Applications
+open /Applications/Sightglass.app`}</code></pre>
+
+### Check the download (optional)
+
+In the folder where you saved the files:
+
+<pre><code>{`grep ' ${zipName}$' SHA256SUMS.txt | shasum -a 256 -c`}</code></pre>
+
+It prints <code>{zipName}: OK</code> when the zip matches. The expected SHA-256 for {version} is:
+
+<pre><code>{sha}</code></pre>
+
+<span id="first-open"></span>
+
+### First open of an app that is not notarised
+
+Sightglass is signed **ad hoc** and is **not notarised**: the project has no Apple Developer ID. macOS therefore cannot vouch for a copy downloaded with a browser, and the first open needs your approval, once per downloaded version.
+
+<div class="sg-steps">
+
+1. Open the zip and move **Sightglass** to your **Applications** folder.
+2. Open Sightglass. macOS says it could not verify the app is free of malware. Click **Done**. (Do not move it to the Bin.)
+3. Open **System Settings › Privacy & Security** and scroll down to the message about Sightglass.
+4. Click **Open Anyway**, then confirm with your password or Touch ID.
+5. Sightglass opens and shows its first-run screen once. From then on it lives in the menu bar. Continue with [your first five minutes](../tutorials/first-five-minutes/).
+
+</div>
+
+If you prefer Terminal, removing the quarantine attribute has the same effect as steps 3 and 4:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Sightglass.app
+```
+
+<Aside type="caution" title="Why macOS may ask again">
+Every build has its own ad-hoc identity, so after you install a new version macOS may ask again for permissions you gave before (Location, used only for the Wi-Fi network name, and Notifications).
+</Aside>
+
+## From source
+
+A copy built on your own Mac opens without the approval above.
+
+```bash
+git clone https://github.com/lvlohammadi/sightglass.git
+cd sightglass
+git checkout v0.1.0-beta.2     # or stay on main for the newest code
+make app                       # builds build/Sightglass.app, signed and checked
+cp -R build/Sightglass.app /Applications/
+```
+
+`make app` runs `scripts/make-app.sh`. It builds the app, the command-line tool and the optional helper in release mode for `arm64`, assembles and signs `build/Sightglass.app` ad hoc with the hardened runtime, checks the signature, and then **launches the built app once for five seconds** (without touching a running copy or writing history) to prove it starts. That step needs a logged-in desktop session; run `scripts/make-app.sh --no-launch` instead of `make app` to skip it.
+
+To build only the command-line tool: `swift build -c release --product sightglass` (the result is `.build/release/sightglass`). Details: [Building from source and contributing](../docs/building-from-source-and-contributing/).
+
+## The command-line tool on your PATH
+
+Homebrew links it for you. For a zip or source install, link the copy inside the app:
+
+```bash
+ln -s /Applications/Sightglass.app/Contents/Helpers/sightglass /usr/local/bin/sightglass
+```
+
+Then `sightglass --version` prints the version. See the [command-line tutorial](../tutorials/command-line/).
+
+## Updating
+
+Sightglass never downloads or installs anything by itself. Once a day it asks `api.github.com` whether a newer release exists (switch: **Check for updates once a day** in Settings › General, on by default). When one exists, the main window shows a banner with **Later** and **Open Release Page**, and Settings › General says which version is available. **Check Now** asks at once. A pre-release install is offered pre-releases too.
+
+<Tabs>
+<TabItem label="Homebrew">
+
+```bash
+brew update
+brew upgrade sightglass
+```
+
+Quit Sightglass first (right-click its menu bar item › **Quit Sightglass**), then open it again.
+
+</TabItem>
+<TabItem label="Release zip">
+
+1. Quit Sightglass (right-click its menu bar item › **Quit Sightglass**).
+2. Download the new zip and replace `/Applications/Sightglass.app` with the new one.
+3. Approve the first open again, as above. It is needed once per downloaded version.
+
+</TabItem>
+<TabItem label="From source">
+
+```bash
+cd sightglass
+git pull
+make app
+# quit the running copy, then:
+cp -R build/Sightglass.app /Applications/
+```
+
+</TabItem>
+</Tabs>
+
+Settings and recorded history are kept across updates: they live outside the app bundle.
+
+## Uninstalling
+
+<div class="sg-steps">
+
+1. **Undo what Sightglass set up outside its own files**, if you turned any of it on:
+   - **Optional helper**: Settings › Privacy › Privileged helper › **Remove…** (macOS asks for an administrator password). Do this before deleting the app, because the remove script is inside the bundle. By hand: `sudo "/Applications/Sightglass.app/Contents/Resources/helper/remove-helper.sh"`.
+   - **Open at login**: turn it off in the menu bar item's right-click menu, or in Settings › General.
+   - **Claude Code live limits**: turn the switch off in the AI panel. That removes the `statusLine` entry it added to `~/.claude/settings.json`, and only that entry.
+2. **Quit** Sightglass: right-click its menu bar item › **Quit Sightglass**.
+3. **Delete the app**: move `/Applications/Sightglass.app` to the Bin. With Homebrew, run `brew uninstall sightglass` and remove the link in Applications if you made one.
+4. **Delete the files it keeps**:
+
+   ```bash
+   rm -rf ~/Library/Application\ Support/Sightglass
+   defaults delete io.github.lvlohammadi.sightglass
+   ```
+
+</div>
+
+## Files Sightglass keeps
+
+| What | Where |
+|---|---|
+| Recorded history (SQLite) | `~/Library/Application Support/Sightglass/history.sqlite`, with `history.sqlite-wal` and `history.sqlite-shm` |
+| A damaged history file, if one was ever moved aside | `~/Library/Application Support/Sightglass/history.damaged.sqlite` |
+| Single-instance lock | `~/Library/Application Support/Sightglass/instance.lock` |
+| Claude Code limits (only with Claude Code live limits on) | `~/Library/Application Support/Sightglass/claude-rate-limits.json` |
+| Every setting, window position, pinned panel and the last update check | The defaults domain `io.github.lvlohammadi.sightglass` |
+| The optional helper (only if installed) | `/Library/PrivilegedHelperTools/io.github.lvlohammadi.sightglass.helper`, `/Library/LaunchDaemons/io.github.lvlohammadi.sightglass.helper.plist`, and its socket in `/var/run` |
+
+History is 90 days by default and capped at 200 MB; both are set in Settings › History. Files you saved yourself (settings exports, shared images, Timeline exports) stay where you saved them. macOS keeps its own record of the permissions you gave; those are changed in System Settings.
+
+## First launch troubleshooting
+
+**"macOS could not verify Sightglass".** Expected for a browser download: follow [the first-open steps](#first-open), or download with `curl`.
+
+**The menu bar item does not appear.** macOS has the final say over the menu bar.
+- Check **System Settings › Menu Bar › Allow in the Menu Bar** and turn Sightglass on.
+- The menu bar may be full, so macOS hides items behind the notch. Hold ⌘ and drag other items aside, or make Sightglass narrower: Settings › Menu bar › **Glyph only**, the **Tight** gap, or fewer module items.
+- To reach the app without the item, open it with a panel: `open /Applications/Sightglass.app --args --open cpu`. Opening the app a second time while it runs brings up its main window, with Settings one click away.
+
+**Dashes (—) instead of numbers.** A dash means the reading is unavailable; it is never shown as zero. Hover it for the reason: "Waiting for a second sample" in the first moments of a rate, a figure macOS did not report, a battery figure on a desktop Mac, or the Wi-Fi name without Location access.
+
+**Two items, or two copies?** Only one copy runs per bundle identifier; a second launch brings the first copy's main window forward and exits. Several items in the menu bar usually mean **Group** is off in Settings › Menu bar, so each module has its own item.
+
+More answers: [Troubleshooting and FAQ](../docs/troubleshooting-and-faq/).

@@ -1,0 +1,81 @@
+---
+title: Find who is using the network
+description: See which app and which site is using the network, now and today, check the quality of the link, and run a speed test.
+sidebar: { order: 4 }
+---
+import Shot from '../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="sg-lede">The Network panel and the main window's Network area read per-app traffic, link quality and link details <em>only while one of them is open</em>. Open one, and give it a few seconds.</p>
+
+## Who is using it right now
+
+<div class="sg-steps">
+
+1. Click a network cell in the menu bar (or the Network card in **This Mac**) to open the Network panel.
+2. Read the two large figures: the whole Mac's **download** and **upload** rate now, summed over the physical interfaces.
+3. Scroll to **Who is using it**. With **Apps** selected, each row shows an app's current download rate, its total today and its share of today's total.
+4. **Click an app** to see the sites it talked to (up to five). Switch to **Sites** and click a site to see which apps used it.
+
+</div>
+
+<Shot name="panel-network" class="narrow" alt="The Network panel: 298 KB/s down and 73 KB/s up, the mirrored graph, quality and speed cards, apps by traffic, usage and link facts." sizes="24rem" />
+
+## Today, this week, this month
+
+<div class="sg-steps">
+
+1. Open the main window's **Network** area (⌘8), or click the window button in the panel's header.
+2. Choose **Apps**, **Sites** or **Connections**, and a range: **Live**, **Today**, **Week** or **Month**.
+3. In **Sites**, turn on **Group by domain** to fold host names under their registrable domain (shown with ≈, because the grouping is derived).
+
+</div>
+
+<Shot name="area-network" alt="The Network area: apps by today's traffic with Exclude buttons, quality, speed, usage, interfaces, link and public address cards." />
+
+<Aside type="caution" title="What these totals count">
+Per-app and per-site totals cover the time a network view was open and are kept in the running app's memory; they start again when Sightglass restarts. Whole-Mac traffic is recorded in history with the other vitals.
+</Aside>
+
+## Why a site shows as an address
+
+Sightglass never uses reverse DNS and never looks names up to label traffic. A site gets a name only when this Mac already knows it: an entry in `/etc/hosts`, or a name Sightglass itself resolved to that exact address. Otherwise you see the address, with a role where one is known: (router), (DNS server), (this Mac), (tunnel server). Site names never leave the Mac.
+
+With a full-tunnel VPN on, a line "≈ Sites via …" warns that apps' sites become stand-in addresses or the tunnel server.
+
+## What is not attributed
+
+Per-app traffic comes from the kernel's statistics for TCP and UDP flows of processes run by **your user**. Flows of root and other accounts, and those carried by Network.framework's own user-space stack, cannot be seen without privileges. The difference between the interface counters and the attributed flows is shown as **not attributed** in the Interfaces card, never hidden.
+
+## Check the quality of the link
+
+<div class="sg-steps">
+
+1. Keep the panel open. The **Quality** card says "Probe runs while open", then shows a rating (**Good**, **Fair**, **Poor**, **Down**) with **Latency**, **Jitter** and **Loss** to your router.
+2. A slow router figure means the problem is your Wi-Fi or local network; a good router figure with slow sites points past the router.
+3. To time DNS too, enter a **DNS test host** in the Network area. It is off until you do, because a lookup sends a query to your DNS servers.
+
+</div>
+
+## Run a speed test
+
+<div class="sg-steps">
+
+1. Press **Run test** on the **Speed** card. It runs macOS's own `networkQuality` tool, which loads the connection for about 15 seconds and sends real traffic to Apple's servers.
+2. Read ↓ and ↑ in Mb/s, and the link rate beside them. A note appears if the test went through a proxy or the loopback interface.
+
+</div>
+
+The test never runs on a schedule; only when you press the button (or run `sightglass net speedtest`).
+
+## Keep site history short, or off
+
+At the bottom of the Network area:
+
+- **Site history**: **Off**, **24 h** (default), **7 days** or **30 days**. Off shows sites live and keeps none.
+- **Clear sites** forgets all per-site detail now; totals stay.
+- **Exclude** on an app row keeps its sites out; its bytes still count under one "Excluded apps" row.
+
+<Aside>In 0.1.0-beta.2 the site history choice and the excluded apps are not saved: they return to 24 h and no exclusions when the app restarts.</Aside>
+
+**Next:** [Rewind, export and share](../rewind-and-share/) · Reference: [Network panel](../../docs/panel-network/), [Network](../../docs/network/)

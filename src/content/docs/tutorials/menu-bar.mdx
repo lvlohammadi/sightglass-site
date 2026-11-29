@@ -1,0 +1,96 @@
+---
+title: Set up the menu bar
+description: Choose the items, group or separate them, set spacing, width and labels, pick a style for each cell, and choose the refresh rate.
+sidebar: { order: 2 }
+---
+import Shot from '../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="sg-lede">Everything here is in <strong>Settings › Menu bar</strong>, which draws a live preview of your items with the same renderer the menu bar uses. Changes show in the preview and the menu bar at once.</p>
+
+<Shot name="area-settings" alt="Settings › Menu bar: the preview at the top, the list of items with switches and arrows, and the combined item's four cells open in the editor." />
+
+## Choose the items
+
+<div class="sg-steps">
+
+1. Open Settings (right-click the item › **Settings…**) and choose **Menu bar**.
+2. Under **Items**, turn on the switch of each item you want: **Combined** (on by default), **CPU**, **Memory**, **Network**, **Disk**, **Power and heat**. You cannot turn off the last item that is on, so there is always a way back into the app.
+3. Use the **‹ ›** arrows to move an item left or right. This is the order within Sightglass; to move Sightglass among other apps' items, hold **⌘** and drag it in the menu bar.
+
+</div>
+
+You can also turn items on and off from the right-click menu › **Show in menu bar**.
+
+| Item | Can show | Opens |
+|---|---|---|
+| Combined | one to four cells, each any metric | the **This Mac** panel |
+| CPU | CPU or GPU | CPU and GPU panel |
+| Memory | memory | Memory panel |
+| Network | download, network (both), or upload | Network panel |
+| Disk | free space on the start-up disk | Disk panel |
+| Power and heat | temperature, power or battery | Power and heat panel |
+
+## Grouped or separate
+
+<div class="sg-steps">
+
+1. In **Layout**, leave **Group** on to draw every enabled item as cells of **one** menu bar item, with Sightglass's own tight spacing. A click still opens the panel of the cell under the pointer.
+2. Turn **Group** off to get one menu bar item per module, with the wider gap macOS puts between items.
+
+</div>
+
+## Spacing, width and labels
+
+| Setting | Choices (default first) | What it does |
+|---|---|---|
+| **Gap** | Tight 4 pt, Regular 8 pt, Wide 14 pt, or 0–20 pt on the slider | Space between cells |
+| **Padding** | 1 pt, 0–8 pt | Space on each side of a cell's content |
+| **Width** | Fit value, Widest value | *Fit value* is tightest: digits are tabular, so a change moves the cells to its right by at most one digit. *Widest value* never moves |
+| **Labels** | Short, Off, Icon | *Short* draws CPU, MEM, NET, SSD, TMP, PWR, BAT; *Icon* draws the metric's symbol; *Off* removes labels |
+
+**Reset styles** puts the cells, the module items' styles and the layout back to their defaults, without changing which items are on.
+
+## Give each cell a style
+
+<div class="sg-steps">
+
+1. Click the disclosure arrow beside an item to open its editor. The combined item shows one editor per cell, numbered.
+2. Pick the **metric** (combined item only) and the **style**. Each metric offers only the styles that suit it.
+3. Tick **Label**, **Unit**, **Number** (graphic styles only) and **Compact** as you like.
+4. Choose a colour: **Mono** (tinted by macOS like any menu bar icon), **Tint** (the graphic in its resource's hue) or **Alerts** (mono until something needs a look, then amber or red; the default).
+5. In the combined item, **Add cell** adds a cell (up to four) and the minus button removes one (one must remain).
+
+</div>
+
+| Style | Drawing | Offered for |
+|---|---|---|
+| Value | label and number, such as `CPU 23%` | every metric except overall and network |
+| Graph | a sparkline of the last minute; network is mirrored | CPU, GPU, memory, download, upload, network, temperature, power |
+| Bars | CPU: a bar per core; memory and disk: one level | CPU, memory, free disk |
+| Ring | a small ring filled to the value | CPU, GPU, memory, free disk, battery |
+| Split | download over upload as two lines of digits | network |
+| Segments | memory's five parts, or a battery outline | memory, battery |
+| Level | the glyph as a gauge | overall, CPU, GPU, memory |
+| Dot | one state mark | every metric |
+
+## Choose the refresh rate
+
+<div class="sg-steps">
+
+1. In **Layout › Refresh**, choose **1 s**, **2 s** (default) or **5 s**.
+2. Prefer 2 s or 5 s. On macOS 27.2, AppKit spends about 12 ms redrawing a menu bar item each time it changes, so an item that changes every second costs about 1% of a core before anything is measured.
+
+</div>
+
+<Aside>In the <strong>Efficient</strong> performance mode (the default), items redraw at most every 3 s whatever you choose here; a 5 s choice stays 5 s. Opening a panel or a value starting to need attention still redraws at once, and panels update every second regardless.</Aside>
+
+## A quiet menu bar
+
+For the least space and cost, turn on **Glyph only** under Items: the combined item becomes the glyph alone, which changes only when the health state does. It was measured at 0.38% of a core against 0.98% for the full combined item at a 2 s refresh (before performance modes were added).
+
+## When the item is missing
+
+If macOS has hidden the item behind the notch, make Sightglass narrower (Group on, Tight gap, Glyph only, fewer items), drag other items aside with ⌘, and check **System Settings › Menu Bar › Allow in the Menu Bar**. To get in without the item: `open /Applications/Sightglass.app --args --open overview`.
+
+**Next:** [Build your own panel layout](../build-your-panel/) · Reference: [Menu bar](../../docs/menu-bar/), [Appearance and styles](../../docs/appearance-and-styles/)

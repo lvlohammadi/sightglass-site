@@ -1,0 +1,79 @@
+---
+title: Find what is slowing the Mac
+description: Read the CPU and Memory panels, follow an owner down to its processes, look back at the moment it started, and ask Why.
+sidebar: { order: 3 }
+---
+import Shot from '../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="sg-lede">When the Mac feels slow, the cause is nearly always one of two things: the processor is busy, or memory is under pressure. This tutorial reads both panels and ends with an answer that names who.</p>
+
+## Start with the glyph
+
+The glyph in the menu bar rises with overall pressure: the highest of CPU, memory pressure and the thermal state. An **amber dot** means something needs a look; a **red triangle** means it is critical. Either way, the next step is a panel.
+
+## Read the CPU panel
+
+<div class="sg-steps">
+
+1. Open the CPU panel: click a CPU cell in the menu bar, or a CPU card in **This Mac**.
+2. Read the **headline**. The gauge is the CPU total as a share of *all* cores (100% means every core is busy). Under it, the same total as busy cores, such as "3.9 of 11". The small tick on the arc is the highest total in the last hour.
+3. Look at **User**, **System** and **Idle**. A high System share points at the kernel and drivers rather than an app.
+4. Scan **Cores**: performance cores first in the CPU hue, then efficiency cores. Everything on the efficiency cores and little on the performance cores usually means background work, not what you are waiting for.
+5. Read **Using the CPU**. Each row is an **owner**: an app with all its helpers, a coding-agent session, a container runtime, a model server, or macOS. The figure is a share of *one* core by default, as Activity Monitor shows it, so an owner can show more than 100%.
+6. **Click a row** to open it in place to its busiest processes. Switch **Apps | Processes** to see single processes instead.
+7. Note the **Kernel and other accounts** row at the bottom. It is the measured total minus every listed owner: work by processes Sightglass cannot read without elevated access (WindowServer, Spotlight, the kernel). It is a remainder, not a guess.
+
+</div>
+
+<Shot name="panel-cpu" class="narrow" alt="The CPU panel: 31% total, user, system and idle bars, the core map, facts, the apps using the CPU with Xcode first, and the GPU card." sizes="24rem" />
+
+<Aside>Prefer per-app CPU as a share of the whole Mac? Settings › General › Figures › <strong>CPU per app</strong> › <em>Share of the whole Mac</em>.</Aside>
+
+## Read the Memory panel
+
+<div class="sg-steps">
+
+1. Open the Memory panel from a memory cell or card.
+2. Read the **ring**: App, Wired, Compressed and Cached, with Free as the empty track. The figure in the centre is App + Wired + Compressed, Activity Monitor's "Memory Used". A Mac with little free memory is normal; macOS uses spare memory as cache.
+3. Read the **pressure chip** and the outer arc: **Normal**, **Pressure** or **Critical**. Pressure, not the used figure, is what makes a Mac slow.
+4. Check **swap** in the facts: "Swap used", and "growing …/s" when it rises by at least 100 kB/s. Growing swap under pressure is the classic slow Mac.
+5. Read **Holding memory**. Each owner's figure is its physical footprint, the number Activity Monitor shows. A chip marks an owner that has grown or shrunk by at least 100 MB over the last ten minutes.
+
+</div>
+
+<Shot name="panel-memory" class="narrow" alt="The Memory panel: a 12.5 GB of 18 GB ring under normal pressure, the graph of the last two minutes, swap and compression facts, and the apps holding memory." sizes="24rem" />
+
+## Go back to when it started
+
+<div class="sg-steps">
+
+1. In either panel, switch the range at the bottom from **Live** to **1 h**. Both panels show the last hour with an activity strip per owner under the graph; in the CPU panel the graph itself is stacked by owner.
+2. **Hover** the graph to move the playhead; the panel shows that moment. **Click** to pin it ("At …"). The owner list now ranks owners at that moment.
+3. For longer ago, choose **6 h**, **24 h** or **7 d**: these read Sightglass's recorded history on disk.
+4. Press **Now** (or Esc) to return to the present.
+
+</div>
+
+The shaded band behind the Live graph, "Usual for this hour on this Mac", is the usual range for that hour of the day over the last week. A line well above it is unusual for *this* Mac.
+
+## Ask Why
+
+<div class="sg-steps">
+
+1. In **This Mac**, press **Why?** in the **Sightglass itself** block. It answers "Why is it slow?" and "Why is it hot?" from the last ten minutes of history.
+2. Read the chain left to right, effect first: for example, *CPU busy ← Safari 114% of a core over 10 m*. Every link is a measured fact with its number and time.
+3. If the data does not support an answer, it says so: not enough recorded, nothing to explain, or no single cause.
+4. For all four questions (slow, hot, battery draining, disk filling), open the main window's **Insights** (⌘4). Click a chip to open its stretch in the Timeline.
+
+</div>
+
+<Shot name="area-insights" alt="The Insights area: Why buttons, a Possible leak finding for Safari that grew from 1.5 GB to 2.3 GB, and the rule switches." />
+
+On the command line, `sightglass why slow` gives the same chain. See [the command-line tutorial](../command-line/).
+
+## What to do about it
+
+Sightglass shows; it does not quit apps on its own. In the main window's **Apps** area, select an owner and use **Quit *name*…**, which asks for confirmation and then asks the app to quit the way the Dock does, so unsaved work prompts as usual.
+
+**Next:** [Find who is using the network](../network-by-app-and-site/) · Reference: [CPU and GPU panel](../../docs/panel-cpu-and-gpu/), [Memory panel](../../docs/panel-memory/), [Insights and Why](../../docs/insights-and-why/)

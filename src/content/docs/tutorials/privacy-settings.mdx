@@ -1,0 +1,61 @@
+---
+title: Privacy settings, walked through
+description: Every connection Sightglass can make, every permission it can ask for, every file it keeps, and where each is switched off.
+sidebar: { order: 12 }
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="sg-lede">Sightglass has no telemetry, no analytics, no crash upload and no server run by the project. Measurements, history, settings and site names stay on this Mac. This tutorial goes through what can leave it, and where you control it.</p>
+
+## 1. Check the connections
+
+<div class="sg-steps">
+
+1. Open **Settings › Privacy**. It starts with "No telemetry. Nothing else leaves this Mac."
+2. **Check for updates** is the one connection on by default: `api.github.com`, at most once a day, with the user agent `Sightglass` and no identifier. It shows that a release exists and never downloads anything. Turn it off here or in Settings › General.
+3. Note where the other connections are switched. In 0.1.0-beta.2 the **Connections** list also shows Public address lookup, AI provider status pages and Coding-tool limits, but those three rows are stored and not yet read; the switches that take effect are in the views that use them (below). All of them are off by default.
+
+</div>
+
+| Connection | Default | Switch that takes effect |
+|---|---|---|
+| Update check | **On** | Settings › General or Privacy |
+| Public address lookup | Off | **Public address** card in the main window's Network area |
+| AI provider status pages | Off | **Provider status** in the AI panel or area |
+| Codex live limits (runs your `codex`, which contacts its own service) | Off | **Live limits** on the Codex card |
+| Claude Code live limits (no connection of Sightglass's own) | Off | **Live limits** on the Claude Code card |
+| Speed test (Apple's servers via `networkQuality`) | Only when you press it | **Run test** |
+| Router probe (your router only) | While a network view is open | Close the view |
+| DNS lookup timing (your DNS servers) | Off | **DNS test host** in the Network area |
+| Local model servers | On | Loopback only; endpoints can be added and removed |
+
+<Aside>On <code>main</code>, the AI rows in Settings › Privacy and the AI panel's switches are one and the same setting.</Aside>
+
+## 2. Decide on permissions when asked
+
+Sightglass asks for a permission only when a feature first needs it, with an in-app prompt that says why and offers **Not now** and **Allow**. "Not now" is remembered.
+
+| Permission | Why | Where to see or change it |
+|---|---|---|
+| Location | macOS gives the Wi-Fi network's name only to apps with Location access. Sightglass never reads, keeps or sends your location. | Settings › Privacy › Permissions › **Wi-Fi network name** |
+| Notifications | Alert rules, critical findings, provider incidents | Settings › Notifications › Permission |
+| Local Network | Asked by macOS when Sightglass first pings your router | System Settings |
+
+The app is not sandboxed, because it reads the process table, hardware sensors and local files that a sandboxed app cannot. It reads other processes through public, unprivileged calls, and it writes nothing to hardware: temperatures and fans are read only.
+
+## 3. Limit network site history
+
+In the main window's **Network** area, at the bottom: **Site history** (Off, 24 h, 7 days, 30 days), **Clear sites**, and **Exclude** on an app row. Site names come only from this Mac (`/etc/hosts`, or names Sightglass itself resolved) and never leave it. See [Find who is using the network](../network-by-app-and-site/).
+
+## 4. Know which files it keeps
+
+| What | Where |
+|---|---|
+| Settings | defaults domain `io.github.lvlohammadi.sightglass` |
+| History | `~/Library/Application Support/Sightglass/history.sqlite` (90 days and 200 MB by default; Settings › History) |
+| Claude Code limits, only with its Live limits on | `~/Library/Application Support/Sightglass/claude-rate-limits.json` |
+| Claude Code's settings, only when you switch its Live limits | the `statusLine` entry in `~/.claude/settings.json` |
+
+To share figures without names, use **Hide app names** in Share. To remove everything, see [Install › Uninstalling](../../install/#uninstalling).
+
+**Next:** [The optional helper](../optional-helper/) · Reference: [Privacy and permissions](../../docs/privacy-and-permissions/)

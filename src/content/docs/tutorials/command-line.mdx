@@ -1,0 +1,102 @@
+---
+title: The command-line tool
+description: Put sightglass on your PATH and use it for vitals, owners, ports, network, developer tools, history, receipts, findings and Why, as text or JSON.
+sidebar: { order: 10 }
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="sg-lede"><code>sightglass</code> ships inside the app and prints the same figures the app shows, as text tables or JSON. It does not need the app to be running; when the app is recording, <code>vitals</code> and <code>top</code> read its history instead of sampling.</p>
+
+## 1. Put it on your PATH
+
+Homebrew links it for you. For a zip or source install:
+
+```bash
+ln -s /Applications/Sightglass.app/Contents/Helpers/sightglass /usr/local/bin/sightglass
+sightglass --version
+```
+
+## 2. Read the conventions once
+
+- A dash (`—`) means unavailable, never zero. A leading `≈` marks an estimate.
+- CPU in `top`, `agents` and `units` is a share of **one** core (100% = one core busy); `vitals` gives a share of **all** cores.
+- Disk sizes are decimal, as Finder shows them. Times are local in text and ISO 8601 UTC in JSON.
+- Exit codes: `0` success, `1` the command ran but failed (for example no recorded history), `64` a usage error.
+
+## 3. The machine right now
+
+```bash
+sightglass vitals --sample
+```
+
+```text
+CPU       12%   user 8%  system 4%   load 2.10 2.35 2.40
+Memory    62%   11.2 GB of 18 GB   pressure normal   swap 0 bytes
+GPU       4%   0.6 GB in use
+Network   ↓ 12 KB/s  ↑ 3.0 KB/s   Wi-Fi (en0)
+Disk      120 GB free of 494 GB   read 1.1 MB/s  write 0.4 MB/s
+```
+
+(An example from the documentation, shortened.) `--sample` samples here even while the app records; `--interval <s>` sets the window a rate is measured over.
+
+## 4. Who is using the Mac
+
+```bash
+sightglass top --by memory --count 4
+sightglass top --worktrees          # slice by git worktree instead of by owner
+sightglass top --processes          # one row per process, with its owner
+```
+
+The output ends with a remainder row, so the rows add up to the machine's total, and a line such as `busy 52% (0.52 cores) · 80% of CPU activity attributed · 520 processes, 190 not readable without elevated access`.
+
+## 5. Ports, network and developer tools
+
+```bash
+sightglass ports                    # listening TCP ports and the owner behind each
+sightglass net apps                 # traffic by app, with each app's sites
+sightglass net sites --group-domains
+sightglass net quality --rounds 10  # latency, jitter, loss to the router
+sightglass worktrees --folder ~/code
+sightglass agents
+sightglass containers
+sightglass caches                   # prints clean-up commands; never runs them
+```
+
+`net speedtest` runs `networkQuality` and loads your connection for about 15 seconds; `net quality --target <host>` also probes a public host you name. Nothing else here sends anything off the Mac.
+
+## 6. History, receipts and findings
+
+These read only recorded history; they never sample.
+
+```bash
+sightglass history --last 2h --step 300
+sightglass receipt --worktree ~/Developer/project --last 1h
+sightglass receipt --owner Safari --owner Docker --last 1d
+sightglass insights --lookback 180
+sightglass why hot
+sightglass alerts --days 14
+```
+
+`why` takes `slow`, `hot`, `battery` or `disk` and prints a chain of measured facts, or says why it cannot.
+
+## 7. Script it with JSON
+
+Every command takes `--json`. Every reading carries its state, so "unknown" can never be mistaken for zero:
+
+```json
+{ "state": "measured", "value": 0.42 }
+{ "state": "estimated", "value": 1.5 }
+{ "state": "unavailable", "reason": "Needs two samples to see whether it is busy" }
+```
+
+For example, the busiest owner's name with `jq`:
+
+```bash
+sightglass top --sample --json | jq -r '.owners[0].owner.name'
+```
+
+The sampled `top` JSON has `owners` (each with `owner`, `cpu`, `memoryBytes`, `energyWatts`, `processCount` and more), `remainder`, `busyCores`, `coreCount`, the window, and `cpuConvention`, which says that 1.0 is one core fully busy. Byte counts are exact integers.
+
+<Aside type="caution">Pass <code>--sample</code> when a script needs that shape. While the app is recording, <code>top</code> reads its history instead, and its JSON is a shorter list of owners with their average.</Aside>
+
+**Next:** [Performance modes and own cost](../performance-and-own-cost/) · Reference: [Command-line tool](../../docs/command-line-tool/)

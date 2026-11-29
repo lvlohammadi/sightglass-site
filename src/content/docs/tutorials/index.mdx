@@ -1,0 +1,47 @@
+---
+title: Tutorials
+description: Task-based walk-throughs of Sightglass, each with numbered steps and pictures, written for 0.1.0-beta.2.
+sidebar:
+  hidden: true
+---
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+<p class="sg-lede">Each tutorial is one task from start to finish, with numbered steps. They are written for the published pre-release <strong>0.1.0-beta.2</strong> and checked against the <a href="../docs/">documentation</a>, which is generated from the project's wiki. Where <code>main</code> already behaves differently, the tutorial says so. Pictures are drawn by the app from demo data.</p>
+
+## Start here
+
+<CardGrid>
+  <LinkCard title="Your first five minutes" href="first-five-minutes/" description="The first-run screen, the menu bar item, panels, pinning, the main window, Lens and Search." />
+  <LinkCard title="Set up the menu bar" href="menu-bar/" description="Items, grouping, spacing, labels, cell styles and the refresh rate." />
+</CardGrid>
+
+## Find out what is happening
+
+<CardGrid>
+  <LinkCard title="Find what is slowing the Mac" href="find-what-is-slowing-the-mac/" description="Read the CPU and Memory panels, follow an owner down to its processes, and ask Why." />
+  <LinkCard title="Find who is using the network" href="network-by-app-and-site/" description="Traffic by app and by site, link quality, and the speed test." />
+  <LinkCard title="Rewind, export and share" href="rewind-and-share/" description="Go back to a moment, replay the last hour, and export or share a stretch." />
+  <LinkCard title="Alerts and notifications" href="alerts/" description="Rules for when to tell you, replayed over the last week before you trust them." />
+</CardGrid>
+
+## Make it yours
+
+<CardGrid>
+  <LinkCard title="Build your own panel layout" href="build-your-panel/" description="Blocks, sizes and module panel sections." />
+  <LinkCard title="Performance modes and own cost" href="performance-and-own-cost/" description="Keep Sightglass's own use of the Mac low, and see what it costs." />
+</CardGrid>
+
+## Developers and AI
+
+<CardGrid>
+  <LinkCard title="The developer workflow" href="developer-workflow/" description="Worktrees, agents, containers, ports, and reclaiming disk safely." />
+  <LinkCard title="AI usage and limits" href="ai-usage-and-limits/" description="Coding-tool limits, local models, and exactly what Live limits changes." />
+  <LinkCard title="The command-line tool" href="command-line/" description="Real examples of sightglass for scripts and terminals." />
+</CardGrid>
+
+## Trust
+
+<CardGrid>
+  <LinkCard title="Privacy settings, walked through" href="privacy-settings/" description="Every connection, permission and file, and how to turn each off." />
+  <LinkCard title="The optional helper" href="optional-helper/" description="What it adds, its security model, and why you do not need it." />
+</CardGrid>

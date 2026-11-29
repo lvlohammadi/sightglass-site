@@ -1,0 +1,90 @@
+---
+title: Your first five minutes
+description: From the first-run screen to the menu bar item, panels, pinning, the main window, Lens, Search and Settings.
+sidebar: { order: 1 }
+---
+import Shot from '../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="sg-lede">You have installed Sightglass (if not, see <a href="../../install/">Install</a>). This tutorial takes you through what you see on the first launch and the handful of places you will use every day.</p>
+
+## 1. Answer the first-run screen
+
+<div class="sg-steps">
+
+1. Open Sightglass from Applications. The first time, it shows **one screen**, and never again (closing the window counts as done).
+2. Under **Menu bar**, choose which items to show. **This Mac**, the combined item, is on; the module items (CPU, Memory, Network, Disk, Power and heat) are off. If your menu bar is crowded, turn on **Glyph only** to show just the Sightglass glyph.
+3. Under **Connections**, read the list of every connection Sightglass can make to another machine. Only **Check for updates** is on (`api.github.com`, once a day). Leave the others off unless you want them; you can change all of this later.
+4. Click **Start** (or press Return).
+
+</div>
+
+Sightglass asks for permissions only when a feature first needs one: Location when the Network panel wants to show the Wi-Fi name, Notifications when you turn on an alert. Nothing is asked at launch.
+
+## 2. Read the menu bar item
+
+<Shot name="menu-bar" alt="Five variants of the Sightglass menu bar item: the combined item with the glyph, per-core CPU bars, memory segments and a network graph, then module items with values." caption="The combined item (top row) and the same figures as separate module items." />
+
+From left to right, the combined item shows:
+
+<div class="sg-steps">
+
+1. **The glyph**, a ring with a liquid line that rises with overall pressure (the highest of CPU, memory pressure and the thermal state). It stays in the menu bar's text colour while all is well, gains an **amber dot** when something needs a look, and a **red triangle** when it is critical.
+2. **CPU**, one small bar per core, performance cores first, with the total.
+3. **Memory**, a five-part bar of its composition (app, wired, compressed, cached, free), with the used share.
+4. **Network**, a mirrored graph of the last minute: download above the line, upload below.
+
+</div>
+
+A reading Sightglass cannot trust is drawn as a dash or an empty track, never as zero. If you cannot see the item at all, macOS may have hidden it behind the notch; see [Install › troubleshooting](../../install/#first-launch-troubleshooting).
+
+## 3. Open a panel, and pin one
+
+<div class="sg-steps">
+
+1. **Click the item.** The combined item opens **This Mac**, the overview panel. If you have turned on module items too, a click on a module's cells opens that module's panel (with **Group** on, they share one menu bar item and the click goes to the cell under the pointer).
+2. In **This Mac**, click a vitals card (CPU, Memory, GPU, Network) to open that module's panel.
+3. Close a panel by clicking elsewhere, pressing **Esc**, or clicking the item again.
+4. In a module panel, click the **pin** in its header. The panel becomes a small floating window that stays above other windows on every Space; drag its background to move it. It comes back where you left it at the next launch.
+5. Click the pin again to make it an ordinary panel. (Closing a pinned panel with Esc also unpins it.)
+
+</div>
+
+<Shot name="panel-overview" class="narrow" alt="The This Mac panel: CPU, Memory, GPU and Network cards, the essentials line, apps by CPU, and the Sightglass itself block with Rewind." caption="The This Mac panel, opened from the combined item." sizes="24rem" />
+
+## 4. Open the main window (optional)
+
+Everything in the main window is also reachable from a panel. Open it with the right-click menu › **Open Sightglass**, the window button in a panel's header, or by launching Sightglass again while it runs.
+
+- The sidebar lists **Overview**, **Timeline**, **Apps**, **Insights**, then under **Work**: **Developer**, **Packages**, **AI**, **Network**, and **Alerts** and **Settings** at the bottom. **⌘1** to **⌘9** switch areas.
+- While the window is open, Sightglass has a Dock icon. Close the window and it goes back to the menu bar only.
+- The card at the bottom of the sidebar shows whether Sightglass is **Sampling** or **Paused**, and its own CPU and memory.
+
+<Shot name="area-overview" alt="The main window's Overview: CPU, GPU, memory, disk, network and power cards, the owner table by CPU, and the core map." />
+
+## 5. Try Lens and Search
+
+| Shortcut | Opens |
+|---|---|
+| **⌃⌥⌘L** | **Lens**: a small card for the app in front, with its CPU, memory, energy and network now, its last hour, and whether now is usual for it. Esc closes it. |
+| **⌃⌥⌘K** | **Search**: apps, processes, containers, ports, worktrees, models, findings and actions. ↑ ↓ choose, Return runs the first action, Esc closes. Inside the main window, **⌘K** also opens it. |
+
+<Aside>If another app already holds one of these key combinations, macOS refuses it and the shortcut does nothing. In 0.1.0-beta.2 they cannot be changed; on <code>main</code> they can, in Settings › General.</Aside>
+
+## 6. Three settings worth a look
+
+Open Settings from the right-click menu › **Settings…**, the gear in **This Mac**, or **⌘,** in the main window.
+
+<div class="sg-steps">
+
+1. **General › Open at login**, if you want Sightglass to start with your Mac (off by default).
+2. **Menu bar**, to choose items and how they are drawn, with a live preview. See [Set up the menu bar](../menu-bar/).
+3. **Performance**: **Efficient** is the default and the cheapest. See [Performance modes and own cost](../performance-and-own-cost/).
+
+</div>
+
+## The right-click menu
+
+Right-click (or Control-click) the item for **Open Sightglass**, **Search…**, **Pause recording**, **Show in menu bar** (turn items on and off), **Settings…**, **Open at Login**, **Restart Sightglass** and **Quit Sightglass**.
+
+**Next:** [Set up the menu bar](../menu-bar/) · Reference: [Quick start](../../docs/quick-start/)

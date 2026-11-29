@@ -117,3 +117,5 @@ h1#_top { letter-spacing: -0.025em; }
 .sg-figure.over .v { color: var(--sl-color-orange); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+.sg-shot-pair { display: grid; gap: 1rem; }
+@media (min-width: 50rem) { .sg-shot-pair { grid-template-columns: 1fr 1fr; align-items: start; } .sg-shot-pair .sg-shot { margin: 0; } }

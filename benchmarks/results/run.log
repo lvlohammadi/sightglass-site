@@ -7,3 +7,9 @@
 01:41:51 run 2:  1:41  up 1 day, 14:14, 1 user, load averages: 42.96 26.89 15.04
 01:46:59 windows after run 2: 
 01:46:59 run 3:  1:46  up 1 day, 14:19, 1 user, load averages: 54.70 38.39 23.03
+01:52:03 windows after run 3: 
+01:52:08 owner prefs for eu.exelban.Stats restored
+01:52:08 == AirStats (com.airstat.AirStats) 1.6 build 11
+01:52:08 owner prefs backed up to a private backup file
+01:52:39 AirStats pid 85944; windows: 
+01:52:39 run 1:  1:52  up 1 day, 14:25, 1 user, load averages: 25.04 31.00 24.61

@@ -1,0 +1,80 @@
+---
+title: AI usage and limits
+description: Read your coding tools' plan limits and token counts, watch local model servers, and know exactly what turning on Live limits changes.
+sidebar: { order: 9 }
+---
+import Shot from '../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="sg-lede">The AI panel and the main window's <strong>AI</strong> area (⌘7) show your coding tools' plan limits, local model servers and the agents running now. Everything is read from this Mac unless you switch on one of the outbound reads, and all of them are off by default.</p>
+
+## Read your coding tools' limits
+
+<div class="sg-steps">
+
+1. Open the main window's **AI** area (⌘7), or the AI panel from an **AI** summary card in **This Mac**.
+2. Each installed tool (Claude Code, Codex, Cursor) has a card: a ring with the first limit window's used share, a chip saying where the figure came from (**Live**, **CLI**, **Local files**, **Estimate**), the countdown to the reset, a **Week** bar if the tool has a weekly window, and a line per window ("5-hour: 38% used · resets in 2 h 10 m").
+3. If the card says **Not current · written … ago** in amber, the figure is older than 15 minutes or the read failed. Hover for the last known figure. An ended window is never shown as current.
+4. **Cursor** always says **Limit not reported locally**: Cursor keeps its usage on its server.
+
+</div>
+
+<Shot name="area-ai" alt="The AI area: Claude Code with Live limits, 2 h 10 m to its five-hour reset; Codex from its CLI; Cursor not reported locally; two local models; agents now; and token counts from this Mac's logs." />
+
+## Read the token counts
+
+The **Tokens** section in the AI area counts messages and tokens from this Mac's own logs: the current 5-hour block, today, and the last 7 days. They are always marked **≈**, because your plan also counts other devices. Input, output, cache-write and cache-read tokens are counted separately, never summed into one "tokens used".
+
+What is read, and nothing more: for Claude Code, the usage fields of assistant lines in its project logs and the one cached limit field in `~/.claude.json`; for Codex, the `token_count` events in its session logs; for Cursor, the plan row and the request counts in its local databases, opened read-only. **Message content, code, file names and sign-in data are never read.**
+
+<Aside>On <code>main</code> (after 0.1.0-beta.2), each tool's files are read only after you allow it on that tool's card.</Aside>
+
+## Turn on Live limits, knowing what changes
+
+Without Live limits, limits come from each tool's own local files and can be minutes or days old. The **Live limits** switch on a tool's card gets the exact figure from the tool itself. Both are **off by default**.
+
+### Claude Code
+
+Claude Code hands its 5-hour and 7-day windows only to a *status-line command*, after each response. Turning on **Live limits** on the Claude Code card:
+
+<div class="sg-steps">
+
+1. Adds one entry to Claude Code's own settings file, `~/.claude/settings.json`: `"statusLine": {"type": "command", "command": "\"…/Sightglass.app/Contents/Helpers/sightglass\" ai statusline"}`.
+2. From then on, after each response, Claude Code runs `sightglass ai statusline`. It keeps only the two limit windows, in `~/Library/Application Support/Sightglass/claude-rate-limits.json` (readable by you only), and prints a short line such as `5h 38% · 7d 12%` in Claude Code's status line. Every other field Claude Code passes is ignored.
+3. Makes **no network connection** of Sightglass's own.
+
+</div>
+
+It never replaces a status line you already have: the card then says **Status line in use** instead of offering the switch. If `~/.claude/settings.json` is not valid JSON, nothing is written and the problem is shown. **Turning it off** removes the `statusLine` entry, and only if it is Sightglass's own.
+
+### Codex
+
+Turning on **Live limits** on the Codex card lets Sightglass run your installed `codex` as `codex app-server` and ask it for the plan's limits and usage. It runs at most every 5 minutes, only while the AI panel or area is open, only when `codex` is installed, at background priority, with a 20-second timeout. **Codex makes the network request itself, with its own sign-in**; Sightglass sees only the answer and does not log it.
+
+## Watch local models
+
+<div class="sg-steps">
+
+1. Start your model server as usual. Sightglass finds Ollama, LM Studio, MLX servers and llama.cpp by their processes or default ports (11434, 1234, 8080; port 5000 is skipped because the AirPlay Receiver listens there).
+2. Read **Local models**: each model, whether it is loaded, the memory it holds and its server.
+3. Press **Test speed** on a model to send one request ("Write a short paragraph about the sea.", 128 tokens) and read tokens per second and time to first token. It runs only when pressed.
+4. For a loaded Ollama model, **Unload** asks Ollama to keep it for zero seconds.
+5. For another server, add it under **Model server endpoints** in the AI area: choose the kind, a host and a port. Only `localhost`, `127.0.0.1` and `::1` are accepted; any other host is refused before connecting.
+
+</div>
+
+## Provider status (optional)
+
+The **Provider status** switch reads the public status pages of Anthropic, OpenAI, Cursor and GitHub every 5 minutes while it is on, and can notify you of a new incident. It is off by default, and no page is contacted while it is off.
+
+## From the command line
+
+```bash
+sightglass ai usage                     # limits and ≈ token counts
+sightglass ai models --speed-test llama3.2
+sightglass ai status --provider anthropic
+```
+
+`sightglass ai status` contacts only the providers you name.
+
+**Next:** [The command-line tool](../command-line/) · Reference: [AI](../../docs/ai/), [AI panel](../../docs/panel-ai/)

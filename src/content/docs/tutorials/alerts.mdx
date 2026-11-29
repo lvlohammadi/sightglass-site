@@ -1,0 +1,78 @@
+---
+title: Alerts and notifications
+description: Turn on alert rules, write your own, replay them over the last week before you trust them, and allow notifications.
+sidebar: { order: 7 }
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="sg-lede">An alert rule reads like a sentence: <em>When</em> something is above or below a threshold <em>for at least</em> a while, <em>then</em> notify, <em>but not</em> in quiet hours, <em>at most every</em> so often. Rules are judged on one-minute steps of recorded history, so you can see how often a rule would have fired before you rely on it.</p>
+
+## See the rules you start with
+
+<div class="sg-steps">
+
+1. Open the main window (right-click the item › **Open Sightglass**) and choose **Alerts** (⌘9).
+2. Read **Rules**. Five are on from the start:
+
+   | Rule | When | For at least | Quiet hours | At most every |
+   |---|---|---|---|---|
+   | CPU busy | CPU above 80% of all cores | 5 min | 22:00–07:00 | 1 h |
+   | Memory pressure | warning or worse | 2 min | none | 1 h |
+   | Throttling | thermal state serious or worse | 1 min | none | 1 h |
+   | CPU hot | CPU temperature above 90 °C | 5 min | none | 1 h |
+   | Swap large | swap above 8 GB | 10 min | none | 6 h |
+
+3. Under each rule, read its **replay**: "would have fired *n* times in the last 7 days". A rule that would have fired every few hours will be noise; change it before it reaches you.
+4. Use a rule's **switch** to turn it off; that takes effect at once, and a rule that is off costs nothing.
+
+</div>
+
+## Allow notifications
+
+<div class="sg-steps">
+
+1. While any rule is on, the Alerts area shows a prompt: "Alerts — To tell you when something needs attention." Press **Allow**, then allow in macOS's own prompt.
+2. If you press **Not now**, Sightglass remembers and does not ask again by itself. Allow later in **Settings › Notifications › Permission**, which shows **Allow**, **Allowed** or **Open System Settings**.
+
+</div>
+
+Refused notifications are not queued: a firing while they are refused is not shown later.
+
+## Write your own rule
+
+<div class="sg-steps">
+
+1. Press **New rule**. It starts as CPU above 4 cores busy for 5 minutes.
+2. Give it a **name**, choose **When** (the subject) and **is above** or **below**, and type the threshold in the unit shown: cores busy for CPU, GB for memory and swap, °C, W, MB/s. You can also watch one app's CPU (% of a core) or memory (GB), for up to twelve owners running when the area opened.
+3. Set **for at least** (1 to 240 minutes).
+4. Optionally tick **But not between** for quiet hours, and set **At most every** (15 minutes to 24 hours).
+5. Check the **Notification preview**, then press **Save and replay** (Return). The rule is saved and its replay over the last 7 days appears.
+
+</div>
+
+<Aside>In 0.1.0-beta.2 a firing posts a notification only. Despite the editor's "Then" line, nothing is marked on the Timeline yet.</Aside>
+
+## How a rule decides
+
+- A minute counts when its level is past the threshold and at least half of the minute was recorded. The run must continue without a gap; a gap starts it again.
+- A rule fires once per run, at the end of the step where the condition has held for the duration.
+- In quiet hours nothing fires; a condition still holding when they end fires then.
+- Rules are checked once a minute in the background, whether or not the window is open, as long as Sightglass records history.
+
+## Other notifications
+
+| Kind | When | Turn it off |
+|---|---|---|
+| Critical finding | Memory pressure at critical, thermal throttling at critical, or the disk filling within a day; once per finding | **Notify for critical findings** in Insights |
+| Provider incident | Only if you switched on **Provider status** in the AI panel; once per incident | **Notify on incidents**, or Provider status off |
+
+## Replay rules from the command line
+
+```bash
+sightglass alerts --days 14
+sightglass alerts --rules my-rules.json --json
+```
+
+The command replays the built-in example rules (or a JSON file you give) over recorded history; it does not read the rules saved in the app. The easiest way to write a rules file is to start from the `rule` objects that `sightglass alerts --json` prints.
+
+**Next:** [The developer workflow](../developer-workflow/) · Reference: [Alerts and notifications](../../docs/alerts-and-notifications/)

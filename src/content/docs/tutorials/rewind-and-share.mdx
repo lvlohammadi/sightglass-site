@@ -1,0 +1,75 @@
+---
+title: Rewind, export and share
+description: Go back to a past moment in any panel, replay the last hour with Rewind, and export or share a stretch as an image, JSON or CSV.
+sidebar: { order: 5 }
+---
+import Shot from '../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="sg-lede">Sightglass keeps the last hour in memory and records history to a file on this Mac while it runs: 90 days by default, capped at 200 MB. Nothing in this tutorial uploads anything; every file is written only where you choose.</p>
+
+## Look at a past moment in a panel
+
+<div class="sg-steps">
+
+1. Open the CPU, Memory, Disk, Network or Power and heat panel.
+2. **Hover** over the graph: the playhead follows the pointer and the panel shows that moment.
+3. **Click** to pin the moment. The panel says "At *time*", and in the CPU and Memory panels the process list shows the processes recorded then (the busiest ten per interval).
+4. Choose a longer **range** at the bottom: **1 h** from memory, **6 h**, **24 h** or **7 d** from the file on disk.
+5. Press **Now**, or Esc, to return to live.
+
+</div>
+
+## Replay the last hour with Rewind
+
+<div class="sg-steps">
+
+1. Open **This Mac** and find the **Sightglass itself** block (it is in the default layout), or open the main window's **Timeline** (⌘2), where Rewind sits at the top.
+2. Press **Play the last hour**. Rewind plays from the start of the hour ending when you pressed play.
+3. Choose the **replay speed**: **×30** (default) or **×120**.
+4. Watch the clock time of the playhead, how far it is from the end, **CPU**, **Memory**, **Power**, **Down** and the three busiest owners, all moving together.
+5. Use **Step back** and **Step forward** to move one recorded frame and pause, or click and drag the track to jump.
+
+</div>
+
+<Shot name="feature-rewind" alt="Rewind at 11:52:10, 37 minutes back, at ×30: CPU 71%, memory 13.4 GB, power 38.5 W, down 2.4 MB/s, with swift-build, Xcode and Safari as the busiest owners." />
+
+A stopped Rewind costs nothing: its pacing exists only while it plays, and closing the panel stops it.
+
+## Select a stretch, and export it
+
+<div class="sg-steps">
+
+1. In a panel graph, **drag** across the stretch you care about. A bar appears under the graph with the span.
+2. Press **CSV** or **JSON** to save one row per step with every lane's average: start (UTC), seconds, busy cores, memory, swap, system power, network and CPU temperature. An empty value means nothing was recorded, never 0.
+3. Or press **Timeline** to open the stretch in the main window, where **Export › JSON…** or **CSV…** does the same from **Selected stretch**.
+4. Press Esc to clear the selection.
+
+</div>
+
+## Share a moment as an image
+
+<div class="sg-steps">
+
+1. With a stretch selected, press the share icon (**Share this moment**). In the Timeline it shares the selection, else the visible range, else the last hour; on a receipt card it shares the receipt.
+2. Tick **Hide app names** if the picture is going somewhere public: owners become "Owner 1", "Owner 2"… and keep their rank and share.
+3. Choose **Image…** or **JSON…** and pick where to save. The image is drawn at 2× in the app's current light or dark appearance.
+
+</div>
+
+<Shot name="feature-share-card" alt="A share card titled Build spike: the CPU graph over an hour, CPU average 26%, peak 91%, 4 h 19 m of core time, about 18.2 Wh, and who used the CPU: swift-build 58%, Xcode 17%, Safari 9%." caption="A shared moment: the graph, the figures and who used the CPU." />
+
+## From the command line
+
+```bash
+sightglass history --last 2h --step 300      # a recorded range as text
+sightglass history --last 1d --json          # the same with a per-step export
+```
+
+`history` opens the file read-only and never samples. See [the command-line tutorial](../command-line/).
+
+<Aside title="How long history is kept">
+Settings › History › <strong>Keep</strong> (7, 30, 90 or 365 days) and <strong>Largest file</strong> (50 MB to 1 GB) apply at the next launch. Moving Keep to or from 7 days changes the file's layout, so the existing file is moved aside and a new one started.
+</Aside>
+
+**Next:** [Alerts and notifications](../alerts/) · Reference: [History and Rewind](../../docs/history-and-rewind/), [Receipts, Share and Export](../../docs/receipts-share-and-export/)

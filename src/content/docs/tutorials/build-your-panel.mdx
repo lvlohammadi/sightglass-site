@@ -1,0 +1,66 @@
+---
+title: Build your own panel layout
+description: Choose, size and arrange the blocks of the This Mac panel, and hide or reorder the sections of the module panels.
+sidebar: { order: 6 }
+---
+import Shot from '../../../components/Shot.astro';
+
+<p class="sg-lede">The <strong>This Mac</strong> panel, opened by the combined item, is a list of up to 16 blocks that you choose. The CPU, Memory, Disk and Power and heat panels let you hide and reorder their sections.</p>
+
+## Edit the This Mac panel
+
+<div class="sg-steps">
+
+1. Open **This Mac** and click **Edit this panel** (the slider icon in the header, beside "Open the main window" and "Settings").
+2. Each block becomes a row with a **drag handle**, its title, a size control (**S**, **M**, **L**) where it has sizes, an options button for graphs and owner lists, and a red remove button.
+3. Drag rows to reorder them. With VoiceOver, each row offers **Move up** and **Move down**.
+4. Press **Add** to open the picker, grouped by module and then **General**. The counter shows "N of 16".
+5. Press **Done** (Return) to save, or **Cancel** (Esc) to discard. **Reset to default** puts the default layout in the editor; it is saved only when you press Done.
+
+</div>
+
+<div class="sg-shot-pair">
+<Shot name="panel-layout-edit" class="narrow" alt="The This Mac panel in edit mode: rows for Disk, Power and heat, CPU use, Download, CPU temperature, Apps by Memory, CPU facts and Sightglass itself, each with a handle, S M L sizes and a remove button; 8 of 16." caption="Editing: drag, size, remove, add." sizes="24rem" />
+<Shot name="panel-layout-custom" class="narrow" alt="A custom This Mac panel: disk and power summaries side by side, CPU use, download and CPU temperature graphs, apps by memory, CPU facts and Rewind." caption="The result." sizes="24rem" />
+</div>
+
+## Choose blocks
+
+| Block | Options | Sizes |
+|---|---|---|
+| Summary card for CPU, GPU, Memory, Network, Disk, Power and heat, Developer, AI | — | S, M, L |
+| Graph (CPU use, GPU use, memory, swap, download, upload, disk reads and writes, system power, CPU temperature) | Series, Style, Range (Live, 1 h, 6 h, 24 h, 7 d) | S, M, L |
+| Top apps or top processes | By (CPU, memory, network, energy), apps or processes, 3 to 10 rows | one |
+| Facts, for each module | — | one |
+| Current finding, Internet quality, the essentials line, Sightglass itself | — | one |
+
+Two **S** summary or graph blocks next to each other share a row; everything else takes the full width.
+
+## Mind what a block costs
+
+Only the blocks in the layout exist, so a removed block reads nothing. A few start a feed while the panel is on screen and stop it when the panel closes: graphs over 6 h, 24 h or 7 d (they load recorded history), process lists, network blocks (the network probe and per-app traffic), Developer and AI facts, and the current finding. Summary cards and the essentials line read only what the panel already has.
+
+## Edit in Settings instead
+
+**Settings › Menu bar › Panel** holds the same editor beside a live preview of the panel, drawn from the running app's figures. There, **Reset to default** saves at once. The layout travels with **Settings › General › Export…** to another Mac.
+
+## Hide or reorder module panel sections
+
+<div class="sg-steps">
+
+1. Open **Settings › Menu bar › Module panels**.
+2. For **CPU**, **Memory**, **Disk** or **Power and heat**, untick a section to hide it, and use the arrows to move it.
+3. **Reset panels to default** resets the module panels' sections and the This Mac layout.
+
+</div>
+
+| Panel | Sections, default order |
+|---|---|
+| CPU | Graph, Cores, Facts, Apps and processes, GPU |
+| Memory | Graph, Facts, Apps and processes |
+| Disk | Volumes, Activity, Apps and processes |
+| Power and heat | Battery, Graph, Temperatures, Apps and processes |
+
+The headline figure always shows. The Network, Developer and AI panels have fixed layouts.
+
+**Next:** [Performance modes and own cost](../performance-and-own-cost/) · Reference: [Customising the panel](../../docs/customising-the-panel/)

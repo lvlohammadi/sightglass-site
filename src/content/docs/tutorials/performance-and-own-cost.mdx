@@ -1,0 +1,73 @@
+---
+title: Performance modes and own cost
+description: Choose a performance mode, slow individual modules down, keep the menu bar cheap, and see what Sightglass itself costs.
+sidebar: { order: 11 }
+---
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="sg-lede">A monitor should not be what slows the Mac. Sightglass reads only what something on screen needs, and the performance mode decides how often it reads the rest. Anything an open panel or the main window shows is always read at full rate.</p>
+
+## 1. Choose a mode
+
+<div class="sg-steps">
+
+1. Open **Settings › Performance**.
+2. Choose a mode:
+
+   | Mode | What Settings says |
+   |---|---|
+   | **Efficient** (default) | Reads what the menu bar shows; the rest every 10 to 30 s. History has 10-second points until a panel opens. |
+   | **Balanced** | Reads everything every 2 s and apps every 10 s. History has 2-second points. |
+   | **Detailed** | Reads everything every second and apps every 5 s. History has 1-second points. |
+
+3. Leave it on **Efficient** unless you want finer history while no panel is open.
+
+</div>
+
+On battery, in Low Power Mode, or when macOS reports serious or critical thermal pressure, the mode in effect steps one notch toward Efficient (Detailed → Balanced → Efficient), and Settings says so under the picker.
+
+## 2. Slow down one module
+
+<div class="sg-steps">
+
+1. In **Settings › Performance › Update rate**, find the module: CPU, Memory, GPU, Network, Disk, Power and heat, or Apps and processes.
+2. Change **Auto** to 1, 2, 5, 10 or 30 s.
+
+</div>
+
+A number can only slow a module down, never read it faster than the mode would, and it applies even while that module's panel is open.
+
+## 3. Keep the menu bar cheap
+
+On macOS 27.2, AppKit spends about 12 ms of main-thread time each time a menu bar item changes. A bare test app that changes one item once a second measured 1.17% of a core, so no item that changes every second can be cheap on this macOS.
+
+<div class="sg-steps">
+
+1. Leave **Settings › Menu bar › Layout › Refresh** at **2 s**, or choose **5 s**. (In Efficient mode items redraw at most every 3 s anyway.)
+2. For the least cost, turn on **Glyph only**: the item then changes only when the health state does.
+3. Close panels you are not reading. A pinned CPU panel is the dearest thing to keep on screen; hide sections you do not need in **Settings › Menu bar › Module panels**.
+
+</div>
+
+## 4. See what it costs, live
+
+Every panel's footer, and the card at the bottom of the main window's sidebar, shows **Sightglass itself**: its own CPU (share of one core) and memory footprint, now.
+
+## What it was measured to cost
+
+Five minutes per state at commit 0b35681 (0.1.0-beta.2), on one MacBook Pro with an M3 Pro (11 cores, 18 GB, macOS 27.2.1), on AC power with other apps running. CPU is the change in CPU time from `ps` over wall time; memory is the peak footprint from `footprint(1)`.
+
+<div class="sg-figures">
+  <div class="sg-figure"><div class="v">0.21<small>%</small></div><div class="l">Menu bar only, Efficient. 21 MB. Budget 0.5%.</div></div>
+  <div class="sg-figure"><div class="v">0.75<small>%</small></div><div class="l">Menu bar only, Balanced. 21 MB.</div></div>
+  <div class="sg-figure over"><div class="v">3.45<small>%</small></div><div class="l">CPU panel pinned. 44 MB. <strong>Over its 2% budget.</strong></div></div>
+  <div class="sg-figure"><div class="v">4.79<small>%</small></div><div class="l">Main window open. 62 MB. Budget 5%.</div></div>
+</div>
+
+<Aside type="caution" title="The CPU panel is an open item">
+Later three-minute runs of the pinned CPU panel on a busy Mac ranged from 1.86% to 3.46% of a core, so whether it meets its 2% budget is open until it is measured on a quiet Mac with three runs per build. Not measured yet: on battery, in Low Power Mode, or on any chip other than M3 Pro.
+</Aside>
+
+In 0.1.0-beta.2 the "Measured:" line under the mode picker still quotes earlier runs (0.28%, 0.62%, 0.79%); `main` shows the beta.2 figures. The full method and every run: [Benchmarks](../../benchmarks/) and [Performance modes and own cost](../../docs/performance-modes-and-own-cost/).
+
+**Next:** [Privacy settings, walked through](../privacy-settings/)
