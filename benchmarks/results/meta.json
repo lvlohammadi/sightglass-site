@@ -1,0 +1,16 @@
+{
+  "common": {
+    "date": "2026-11-30",
+    "machine": "MacBook Pro (Mac15,6), Apple M3 Pro, 11 cores, 18 GB, macOS 27.2.1 (26B131), on AC power",
+    "conditions": "The Mac was busy: other development work (builds and tests) ran throughout, and the 1-minute load average ranged from about 17 to 55 during the runs. Figures on a quiet Mac may be lower.",
+    "method": "benchmarks/measure-monitor.sh: CPU is the change in the process's CPU time (user + system, from ps) over the wall time, as a share of one core; memory is the peak physical footprint from footprint(1), read every 10 s. Three consecutive five-minute windows per app, starting 30 s after launch."
+  },
+  "apps": {
+    "Stats": { "name": "Stats", "version": "3.1.2", "settings": "Default settings (the owner's preferences were moved aside, then restored), menu bar only, no window open. Launched as 3.0.26; with default settings its own updater installed 3.1.2 nine seconds after launch, so the measured process is 3.1.2.", "kind": "alternative" },
+    "AirStats": { "name": "AirStats", "version": "1.6", "settings": "Default settings (the owner's preferences were moved aside, then restored), menu bar only, no window open. 1.6 is the installed version; 1.7 is the latest.", "kind": "alternative" },
+    "htop": { "name": "htop", "version": "3.4.1 (Homebrew)", "settings": "Default settings (no htoprc), running in a pseudo-terminal of 80 × 24, default delay of 1.5 s. A terminal app: compare it with an open window, not with a menu bar item.", "kind": "alternative" },
+    "Activity Monitor": { "name": "Activity Monitor", "version": "included with macOS 27.2.1", "settings": "Default settings (preferences moved aside, then restored), its window open on the CPU tab, in the background. A window app: compare it with an open window, not with a menu bar item.", "kind": "alternative" },
+    "Sightglass(owner copy, alongside Stats)": { "name": "Sightglass, alongside Stats", "version": "0.1.0-beta.2 + main (df6fc92)", "settings": "Not the default: the owner's running copy, in Balanced mode with a small window open. Measured in the same windows as Stats for same-conditions context only.", "kind": "context" },
+    "Sightglass(owner copy, alongside AirStats)": { "name": "Sightglass, alongside AirStats", "version": "0.1.0-beta.2 + main (df6fc92)", "settings": "Not the default: the owner's running copy, in Balanced mode with a small window open. Measured in the same windows as AirStats for same-conditions context only.", "kind": "context" }
+  }
+}

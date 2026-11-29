@@ -1,0 +1,38 @@
+---
+import data from '../data/comparison.json';
+const base = import.meta.env.BASE_URL;
+const href = (u: string) => (u.startsWith('/') ? base + u.slice(1) : u);
+---
+<div class="sg-compare" role="region" aria-label="Feature comparison table, scrolls sideways" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Feature</th>
+        {data.products.map((p) => <th scope="col">{p.name}<br /><span class="v">{p.version}</span></th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {data.rows.map((r) => (
+        <tr>
+          <th scope="row">{r.label}</th>
+          {data.products.map((p) => {
+            const [text, url] = r.cells[p.key];
+            const muted = /^Not stated/.test(text);
+            return <td class:list={[{ muted, own: p.key === 'sightglass' }]}><a href={href(url)}>{text}</a></td>;
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="sg-source">Checked {data.checked}. {data.note} Each cell links to its source.</p>
+<style>
+  .sg-compare { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--sl-color-hairline); border-radius: var(--sg-r3); }
+  .sg-compare table { display: table; margin: 0; min-width: 62rem; font-size: 0.8125rem; }
+  .sg-compare th[scope='row'] { text-transform: none; letter-spacing: 0; font-size: 0.8125rem; color: var(--sg-text1); position: sticky; left: 0; background: var(--sl-color-bg); min-width: 10rem; }
+  .sg-compare thead th { color: var(--sg-text1); font-size: 0.75rem; }
+  .sg-compare .v { font-weight: 500; color: var(--sg-text3); text-transform: none; }
+  .sg-compare td a { color: var(--sg-text1); text-decoration-color: var(--sl-color-hairline-light); }
+  .sg-compare td.muted a { color: var(--sg-text3); }
+  .sg-compare td.own { background: var(--sg-card); }
+</style>

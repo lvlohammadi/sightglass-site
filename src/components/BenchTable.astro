@@ -1,0 +1,46 @@
+---
+import data from '../data/benchmarks.json';
+const base = import.meta.env.BASE_URL;
+const alts = data.apps.filter((a) => a.kind === 'alternative');
+const ctx = data.apps.filter((a) => a.kind === 'context');
+const f = (n: number) => n.toFixed(2);
+---
+<table>
+  <thead><tr><th>App and version</th><th>CPU, share of one core<br />(median of 3 runs, range)</th><th>Peak footprint</th><th>Load average during runs</th><th>Settings</th></tr></thead>
+  <tbody>
+    {alts.map((a) => (
+      <tr>
+        <td><strong>{a.name}</strong><br /><span class="sg-dim">{a.version}</span></td>
+        <td><strong>{f(a.cpuMedian)}%</strong><br /><span class="sg-dim">{f(a.cpuMin)}–{f(a.cpuMax)}%</span></td>
+        <td>{Math.round(a.peakMB)} MB</td>
+        <td>{a.loadMin.toFixed(0)}–{a.loadMax.toFixed(0)}</td>
+        <td class="sg-dim">{a.settings}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+{ctx.length > 0 && (
+  <>
+    <p>For context, the owner's own running copy of Sightglass was measured in the same five-minute windows. It is <strong>not</strong> in its default configuration, so read it as same-conditions context, not as Sightglass's figure:</p>
+    <table>
+      <thead><tr><th>Run alongside</th><th>CPU (median, range)</th><th>Peak footprint</th><th>Settings</th></tr></thead>
+      <tbody>
+        {ctx.map((a) => (
+          <tr><td>{a.name.replace('Sightglass, alongside ', '')}</td><td><strong>{f(a.cpuMedian)}%</strong> <span class="sg-dim">({f(a.cpuMin)}–{f(a.cpuMax)}%)</span></td><td>{Math.round(a.peakMB)} MB</td><td class="sg-dim">{a.settings}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </>
+)}
+<details>
+  <summary>Every run</summary>
+  <table>
+    <thead><tr><th>Run</th><th>Start (UTC)</th><th>Seconds</th><th>CPU</th><th>Peak</th><th>Load at start → end</th></tr></thead>
+    <tbody>
+      {data.apps.flatMap((a) => a.runs).map((r) => (
+        <tr><td>{r.label}</td><td>{r.start.replace('T', ' ').replace('Z', '')}</td><td>{r.seconds}</td><td>{f(r.cpu)}%</td><td>{Math.round(r.peakMB)} MB</td><td>{r.load1Start} → {r.load1End}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</details>
+<style>.sg-dim { color: var(--sg-text2); font-size: 0.85em; }</style>
