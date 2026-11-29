@@ -4,7 +4,7 @@ The website for [Sightglass](https://github.com/lvlohammadi/sightglass), a macOS
 
 ## Build and preview
 
-Needs Node.js 22.12 or later and git.
+Needs Node.js 22.23.4 or later (Astro 7's minimum) and git.
 
 ```bash
 npm ci && npm run build      # builds the whole site into dist/
