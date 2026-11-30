@@ -2,7 +2,7 @@
   "checked": "2026-11-30",
   "note": "Every cell for another product comes from that product's own website, README, release notes, Mac App Store page or (Activity Monitor) Apple's user guide. 'Not stated' means the vendor's own documentation does not say; it does not mean the product lacks the feature. Sightglass cells link to its documentation on this site.",
   "products": [
-    { "key": "sightglass", "name": "Sightglass", "version": "0.1.0-beta.2" },
+    { "key": "sightglass", "name": "Sightglass", "version": "1.0.0" },
     { "key": "stats", "name": "Stats", "version": "3.1.2", "home": "https://github.com/exelban/stats" },
     { "key": "airstats", "name": "AirStats", "version": "1.7", "home": "https://airstats.app/" },
     { "key": "istat", "name": "iStat Menus", "version": "7.5", "home": "https://bjango.com/mac/istatmenus/" },
@@ -92,7 +92,7 @@
       "activity": ["Yes", "https://support.apple.com/guide/activity-monitor/view-information-about-processes-actmntr1001/mac"],
       "htop": ["Yes", "https://github.com/htop-dev/htop"] } },
     { "label": "Network by app", "cells": {
-      "sightglass": ["Yes (your own processes)", "/docs/network/#per-app-and-per-site-traffic"],
+      "sightglass": ["Yes (other accounts' processes with the optional helper)", "/docs/network/#per-app-and-per-site-traffic"],
       "stats": ["Not stated", "https://github.com/exelban/stats/releases/tag/v3.0.8"],
       "airstats": ["Not stated", "https://airstats.app/"],
       "istat": ["Yes, top apps", "https://bjango.com/mac/istatmenus/"],
@@ -124,7 +124,7 @@
       "activity": ["Not stated", "https://support.apple.com/guide/activity-monitor/welcome/mac"],
       "htop": ["Not stated", "https://github.com/htop-dev/htop"] } },
     { "label": "Battery of Bluetooth devices", "cells": {
-      "sightglass": ["Not in 0.1.0-beta.2; on main, not yet seen with a real device", "/docs/bluetooth-batteries/"],
+      "sightglass": ["Yes, not yet tried with a real device", "/docs/bluetooth-batteries/"],
       "stats": ["Yes", "https://mac-stats.com/"],
       "airstats": ["Yes (accessories)", "https://github.com/byrencheema/airstats/releases/tag/v1.5"],
       "istat": ["Yes", "https://bjango.com/mac/istatmenus/"],

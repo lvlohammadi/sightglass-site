@@ -13,57 +13,44 @@ import { Aside } from '@astrojs/starlight/components';
 
 Measured by the project and recorded in [`docs/overhead.md`](https://github.com/lvlohammadi/sightglass/blob/main/docs/overhead.md) in the app repository.
 
-- **Machine:** MacBook Pro (14-inch, Nov 2023), Apple M3 Pro, 11 cores, 18 GB, macOS 27.2.1, on AC power, other apps running as usual. No other chip has been measured.
-- **Method:** `scripts/measure-overhead.sh`. CPU is the change in the process's CPU time (user + system, from `ps`) over the wall time, as a share of one core; memory is the peak physical footprint from `footprint(1)`, read every 10 s. Runs start 15 to 20 s after launch, each with a renamed copy of the app (its own bundle identifier and preferences) started by path and stopped by its process id. `sightglass-verify measure --pid <pid> --seconds 300` reads the same figures through `proc_pid_rusage`.
+- **Machine:** MacBook Pro (14-inch, Nov 2023), Apple M3 Pro, 11 cores, 18 GB, macOS 27.2.1, on AC power. No other chip has been measured.
+- **Method:** `scripts/measure-overhead.sh --pid --budget`. CPU is the change in the process's CPU time (user + system, from `ps`) over the wall time, as a share of one core; memory is the peak physical footprint from `footprint(1)`, read every 10 s. Five-minute runs in default settings (Efficient, background network and quality recording off), each with a renamed copy of the app (its own bundle identifier and preferences, first run done) started by path and stopped by its process id. Each run started with the 1-minute load average under 3, or after waiting; the load at its start is listed.
 
-### At 0.1.0-beta.2 (commit 0b35681, five minutes per state, 2026-11-29)
+### At 1.0.0 (commit 94248b5, 2026-11-30)
 
-| What is open | CPU, share of one core | Peak footprint | Load average at start | Budget | Verdict |
-|---|---|---|---|---|---|
-| Menu bar only, Efficient (the default) | **0.21%** | 21 MB | 6.10 | 0.5%, 40 MB | within |
-| Menu bar only, Balanced | 0.75% | 21 MB | 3.25 | none set | |
-| CPU panel, pinned on screen | **3.45%** | 44 MB | 2.60 | 2%, 120 MB | **CPU over budget** |
-| Main window (Overview) on screen | **4.79%** | 62 MB | 5.39 | 5%, 200 MB | within, close to the limit |
+| What is open | Runs | CPU, share of one core: median (range) | Peak footprint: median (range) | Load average at start | Budget | Verdict |
+|---|---|---|---|---|---|---|
+| Menu bar only | 3 | **0.83%** (0.79–0.85%) | 86 MB (85–87) | 4.57, 2.71, 2.22 | 0.5%, 80 MB | **over** (CPU and memory) |
+| CPU panel pinned | 3 | **4.50%** (4.27–4.51%) | 131 MB (95–132) | 2.73, 2.86, 1.80 | 2%, 120 MB | **over** (CPU and memory) |
+| Main window on Overview | 1 | **11.88%** | 152 MB | 2.58 | 5%, 200 MB | **CPU over**, memory within |
+| Menu bar only, background network recording on | 0 | not measured | | | | |
 
-The commits after 0b35681 in that pre-release were not re-measured.
-
-<Aside type="caution" title="Open item: the CPU panel">
-Three later runs of the pinned CPU panel (180 s each, Efficient, 2026-11-30, while other builds and tests ran on the same Mac) gave **1.86%** (main at 629f15d, load 8.6 at start), **2.03%** and **3.46%** (an experimental branch, loads 46.6 and 5.4). Because the figure ranged from 1.86% to 3.46% across runs, whether the panel meets its 2% budget is **open** until it is measured on a quiet Mac with three runs per build.
+<Aside type="caution" title="Over budget in 1.0.0">
+Sightglass 1.0.0 is over its own CPU budget in every measured state, and over its memory budget with the menu bar only and with the CPU panel pinned. A fix release, 1.0.1, is in progress. The pinned panel's cost is SwiftUI's rendering of its per-second sections, which has no cheap fix; the window's is the Overview's live sections; the menu-bar-only figure was not re-profiled after the fixes in this release. The measuring was cut short for the release, so the window figure rests on one run.
 </Aside>
 
-### Earlier figures
-
-| Build | Menu bar only | CPU panel | Main window |
-|---|---|---|---|
-| 0.1.0-beta.1 (ca7bb87) | 0.50% Efficient, 2.18% Balanced | 4.37% | 3.38% |
-| Performance-mode runs (c17c7cd) | 0.28% Efficient, 0.62% Balanced, 0.79% Detailed | 2.41% | 1.94% |
-
-The engine alone, counted on its own thread over one simulated minute with the menu bar showing CPU, memory and network: 35 ms (Efficient), 58 ms (Balanced) and 98 ms (Detailed), that is 0.06%, 0.10% and 0.16% of a core. The rest of each mode's cost is drawing. Recording history added about 0.2 points of CPU and 5 MB in one five-minute Efficient run.
+**Not measured yet:** with background network recording on, on battery, in Low Power Mode, energy over a run, and any chip other than M3 Pro. Earlier releases' figures are in [`docs/overhead.md`](https://github.com/lvlohammadi/sightglass/blob/main/docs/overhead.md); they are not comparable with 1.0.0, which records more.
 
 **Why the menu bar has a floor.** On macOS 27.2, AppKit spends about 12 ms of main-thread time each time a status item changes. A minimal AppKit app that only changes one item's title once a second measured 1.17% of a core with the same method, so no menu bar item that changes every second can be cheaper than that on this macOS. Sightglass redraws only on change, at most every 3 s in Efficient mode.
 
-**Not measured yet:** on battery, in Low Power Mode, energy over a run, and any chip other than M3 Pro.
-
 ## Accuracy
 
-`sightglass-verify`, a separate package in the repository, runs the release `sightglass` binary and, in the same seconds, reads macOS's own sources: `host_processor_info`, `vm_stat`, `sysctl`, `ps`, `footprint`, `vmmap`, `df`, interface counters and `netstat`, `pmset` and `ioreg`, `lsof`. A check passes when at least 27 of 30 rounds, and the median, are inside its tolerance (for example ±2 points for CPU, ±5% for per-process footprint).
+`sightglass-verify`, a separate package in the repository, runs the release `sightglass` binary and, in the same seconds, reads macOS's own sources: `host_processor_info`, `vm_stat`, `sysctl`, `ps`, `footprint`, `vmmap`, `df`, interface counters and `netstat`, `pmset` and `ioreg`, `lsof`. A check passes when enough rounds, and the median, are inside its tolerance (for example ±2 points for CPU, ±5% for per-process footprint).
 
-**At commit 6ab6552 (0.1.0-beta.2), default rounds (30 idle, 30 under load), on the M3 Pro: 240 of 243 checks pass.** The three failures are all under load, each with 25 of 30 rounds inside tolerance:
+**At 1.0.0 (commit 94248b5), one full run with default rounds (30 idle, 30 under load), on the M3 Pro, starting at a load average of 3.0: 271 of 272 checks pass.** There was no second run to see whether the failure reproduces.
 
 | Check | What happened |
 |---|---|
-| Loopback download rate | At about 48 MB/s from the load generator. Median difference 0.2 KB/s, worst round 1.9 MB/s. |
-| Loopback upload rate | As above. |
-| GPU utilisation | Median difference 3 points, worst 25, against ±15 points; the driver's counter covers the time since any process last read it. |
+| History: core-seconds of a busy child process (under load) | The recorded history held 0.0 s of the child's CPU time against 40.0 s from `proc_pid_rusage`; 0 of 8 rounds inside ±10%. The cause is not yet known. |
 
-What cannot be checked independently without `sudo`: temperatures, fans and system power (checked for consistency, range and a rise under load only), GPU utilisation (the only unprivileged source is the same counter), and per-process energy as an absolute figure. Sleep and wake, battery discharge and critical memory pressure were not exercised. Full record: [Accuracy](../docs/accuracy/) and [`docs/accuracy-audit.md`](https://github.com/lvlohammadi/sightglass/blob/main/docs/accuracy-audit.md).
+What cannot be checked independently without `sudo`: temperatures, fans and system power (checked for consistency, range and a rise under load only), GPU utilisation (the only unprivileged source is the same counter), and per-process energy as an absolute figure. Full record: [Accuracy](../docs/accuracy/) and [`docs/accuracy-audit.md`](https://github.com/lvlohammadi/sightglass/blob/main/docs/accuracy-audit.md).
 
 ## Other monitors, measured on the same Mac
 
-Of the monitors this comparison covers, these were already installed on the Mac used for these runs: **Stats**, **AirStats**, **htop** and Apple's **Activity Monitor**. Nothing was installed for the comparison. htop runs in a terminal and Activity Monitor is a window app, so their rows compare with an open window, not with a menu bar item. Each was measured, and Sightglass with them, with [`benchmarks/measure-monitor.sh`](https://github.com/lvlohammadi/sightglass-site/blob/main/benchmarks/measure-monitor.sh), the same method as Sightglass's own script, in its default settings except where the table says otherwise.
+Of the monitors this comparison covers, these were already installed on the Mac used for these runs: **Stats**, **AirStats**, **htop** and Apple's **Activity Monitor**. Nothing was installed for the comparison. htop runs in a terminal and Activity Monitor is a window app, so their rows compare with an open window, not with a menu bar item. Each was measured with [`benchmarks/measure-monitor.sh`](https://github.com/lvlohammadi/sightglass-site/blob/main/benchmarks/measure-monitor.sh), the same method as Sightglass's own script, in its default settings except where the table says otherwise.
 
 <Aside type="caution" title="Read these numbers with their conditions">
-These runs were on 2026-11-30 while the Mac was busy with other development work; the 1-minute load average was between about 2 and 68 across the runs. Sightglass's published figures above were taken on other days at loads of 2.6 to 6.1. The two sets are therefore **not directly comparable**: a busy Mac makes every app's own cost noisier and usually higher. Sightglass's own row, first in the table below, was measured the same way on the same Mac the same night, in its default state; compare it with the others with their load averages in view. A repeat on a quiet Mac is still to be done.
+The other monitors were measured on 2026-11-30 while the Mac was busy with other development work; the 1-minute load average was between about 2 and 68 across those runs. A busy Mac makes every app's own cost noisier and usually higher. Sightglass's row is its published 1.0.0 figure, measured with the same CPU-time and footprint method but with its own script, at loads of 2.2 to 4.6; the builds of Sightglass measured alongside the others that night were not 1.0.0 and are left out. The rows are therefore **not directly comparable**: compare them with their load averages in view. A repeat of all of them on a quiet Mac is still to be done.
 </Aside>
 
 <BenchTable />
@@ -95,5 +82,5 @@ Sightglass is deliberately narrower in places. If you need one of these, another
 - **Fan control.** Stats (in a legacy, unmaintained mode) and iStat Menus can set fan speeds. Sightglass reads fans and temperatures and never writes to hardware.
 - **Intel Macs and older macOS.** Stats supports macOS 12 and Intel, AirStats macOS 14 and Intel, iStat Menus macOS 13.5 and Intel. Sightglass needs Apple silicon and macOS 27.
 - **A notarised download.** AirStats' releases are signed with a Developer ID and notarised, and iStat Menus is on the Mac App Store. Sightglass is signed ad hoc, so a browser download needs one approval.
-- **Accessory batteries, weather and more sensor types.** Stats, AirStats and iStat Menus show the batteries of Bluetooth devices in a release; Sightglass has them only on `main`, not yet seen with a real device. iStat Menus also has weather, voltages and S.M.A.R.T. status, and Stats shows SMART health per drive; Sightglass's drive health (on `main`) shows the internal SSD only.
-- **Maturity.** These products have years of releases behind them. Sightglass is a pre-release; see [what has not been tried by hand](../#beta).
+- **Accessory batteries, weather and more sensor types.** Stats, AirStats and iStat Menus have shown the batteries of Bluetooth devices for longer; Sightglass's reader has not yet been tried with a real device. iStat Menus also has weather, voltages and S.M.A.R.T. status, and Stats shows SMART health per drive; Sightglass's drive health shows the internal SSD only.
+- **Maturity.** These products have years of releases behind them. Sightglass reached 1.0 in November 2026; see [its known limitations](../#limits).

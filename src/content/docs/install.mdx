@@ -8,7 +8,7 @@ import { brew, latest, latestZip, version, mb } from '../../data/site.mjs';
 export const zipName = latestZip.name;
 export const sha = latestZip.sha256;
 
-<p class="sg-lede">Sightglass runs on Apple silicon Macs with macOS 27 or later. The current release is the pre-release <strong>{version}</strong>. Pick one route below; all three give the same app and the same <code>sightglass</code> command-line tool.</p>
+<p class="sg-lede">Sightglass runs on Apple silicon Macs with macOS 27 or later. The current release is <strong>{version}</strong>. Pick one route below; all three give the same app and the same <code>sightglass</code> command-line tool.</p>
 
 ## Requirements
 
@@ -102,7 +102,7 @@ A copy built on your own Mac opens without the approval above.
 ```bash
 git clone https://github.com/lvlohammadi/sightglass.git
 cd sightglass
-git checkout v0.1.0-beta.2     # or stay on main for the newest code
+git checkout v1.0.0           # or stay on main for the newest code
 make app                       # builds build/Sightglass.app, signed and checked
 cp -R build/Sightglass.app /Applications/
 ```

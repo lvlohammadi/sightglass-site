@@ -7,7 +7,7 @@ import Releases from '../../components/Releases.astro';
 import { Aside } from '@astrojs/starlight/components';
 import { latestZip, version, brew } from '../../data/site.mjs';
 
-<p class="sg-lede">Sightglass needs an Apple silicon Mac with macOS 27 or later. The newest release is the pre-release <strong>{version}</strong>: <a href={latestZip.url}>download {latestZip.name}</a>, or install it with Homebrew, which builds it on your Mac:</p>
+<p class="sg-lede">Sightglass needs an Apple silicon Mac with macOS 27 or later. The newest release is <strong>{version}</strong>: <a href={latestZip.url}>download {latestZip.name}</a>, or install it with Homebrew, which builds it on your Mac:</p>
 
 <pre><code>{brew}</code></pre>
 

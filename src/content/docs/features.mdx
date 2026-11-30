@@ -1,10 +1,10 @@
 ---
 title: Features
-description: Everything Sightglass does, grouped by module, one line each, with a link to its documentation. As of 0.1.0-beta.2.
+description: Everything Sightglass does, grouped by module, one line each, with a link to its documentation. As of 1.0.0.
 tableOfContents: { maxHeadingLevel: 2 }
 ---
 
-<p class="sg-lede">A complete list, one line per feature, each linked to the page that documents it. It describes the published pre-release <strong>0.1.0-beta.2</strong>; items marked <em>main</em> are on the <code>main</code> branch and not yet in a release. Things Sightglass deliberately does not do are at the end.</p>
+<p class="sg-lede">A complete list, one line per feature, each linked to the page that documents it. It describes the published release <strong>1.0.0</strong>; where something has not been tried by hand, the line says so. Things Sightglass deliberately does not do are at the end.</p>
 
 ## Menu bar
 
@@ -23,7 +23,7 @@ tableOfContents: { maxHeadingLevel: 2 }
 - Pin any module panel as a floating window that remembers its place across launches; [Customising the panel](../docs/customising-the-panel/#pinning-a-panel)
 - The This Mac panel built from up to 16 blocks you choose, size and order; [Customising the panel](../docs/customising-the-panel/)
 - Hide and reorder the sections of the CPU, Memory, Disk, and Power and heat panels; [Customising the panel](../docs/customising-the-panel/#module-panel-sections)
-- Network, Developer and AI panel sections hidden and reordered the same way (*main*); [Customising the panel](../docs/customising-the-panel/#module-panel-sections)
+- Network, Developer and AI panel sections hidden and reordered the same way; [Customising the panel](../docs/customising-the-panel/#module-panel-sections)
 - Live, 1 h, 6 h, 24 h and 7 d ranges, a playhead, stretch selection, and the usual range for this hour; [History and Rewind](../docs/history-and-rewind/#history-in-every-panel)
 - Sightglass's own CPU and memory in every panel's footer; [Performance modes and own cost](../docs/performance-modes-and-own-cost/)
 
@@ -48,6 +48,7 @@ tableOfContents: { maxHeadingLevel: 2 }
 
 - Download and upload for the whole Mac, per interface, from 64-bit counters; [Network panel](../docs/panel-network/#rates-and-graph)
 - Traffic by app and by site, live and for today, the week and the month; [Network](../docs/network/#per-app-and-per-site-traffic)
+- Background recording of per-app network use and of internet quality, each a switch in Settings › History, off by default: otherwise recorded only while a Network view is open; [History and Rewind](../docs/history-and-rewind/)
 - Apps, Sites and Connections views, and grouping by registrable domain; [Network](../docs/network/#views-and-ranges)
 - Site names only from this Mac; no reverse DNS; site history Off, 24 h, 7 or 30 days, Clear, Exclude; [Network](../docs/network/#privacy-settings)
 - Link quality to the router: latency, jitter, loss and a rating; [Network](../docs/network/#quality)
@@ -60,8 +61,8 @@ tableOfContents: { maxHeadingLevel: 2 }
 - Volumes with used, free and purgeable space; [Disk panel](../docs/panel-disk/)
 - Read and write rates, and the owners reading and writing; [Disk panel](../docs/panel-disk/)
 - Findings for a disk filling up and for idle cost; [Insights and Why](../docs/insights-and-why/#elsewhere)
-- Drive health (*main*): the internal SSD's own NVMe health log (wear, spare, temperature, hours, data written, unsafe shutdowns, media errors, critical warnings), without administrator rights, every ten minutes while shown. One drive only, read live on one M3 Pro, not tried with an external drive attached; [Drive health](../docs/drive-health/)
-- Time until the startup disk is full, from the forecast, marked ≈ (*main*); [Disk panel](../docs/panel-disk/)
+- Drive health: the internal SSD's own NVMe health log (wear, spare, temperature, hours, data written, unsafe shutdowns, media errors, critical warnings), without administrator rights, every ten minutes while shown. One drive only, read live on one M3 Pro, not tried with an external drive attached; [Drive health](../docs/drive-health/)
+- Time until the startup disk is full, from the forecast, marked ≈; [Disk panel](../docs/panel-disk/)
 
 ## Power and heat
 
@@ -69,8 +70,8 @@ tableOfContents: { maxHeadingLevel: 2 }
 - System power from the SMC; [Power and heat panel](../docs/panel-power-and-heat/#system-power)
 - CPU, GPU, SSD and battery temperatures and fan speeds, read only; [Power and heat panel](../docs/panel-power-and-heat/#temperatures)
 - Owners by energy, and battery impact as an estimated time per owner; [Power and heat panel](../docs/panel-power-and-heat/#using-energy)
-- GPU power from the GPU's own energy counter, read only while shown (*main*); [Power and heat panel](../docs/panel-power-and-heat/)
-- Bluetooth batteries (*main*): keyboards, mice, trackpads and headphones (left, right and case), no permission needed, off until you add it. Not yet seen with a real device; [Bluetooth batteries](../docs/bluetooth-batteries/)
+- GPU power from the GPU's own energy counter, read only while shown; [Power and heat panel](../docs/panel-power-and-heat/)
+- Bluetooth batteries: keyboards, mice, trackpads and headphones (left, right and case), no permission needed, off until you add it. Not yet seen with a real device; [Bluetooth batteries](../docs/bluetooth-batteries/)
 
 ## Developer
 
@@ -84,10 +85,10 @@ tableOfContents: { maxHeadingLevel: 2 }
 - Units of work: builds, tests, installs, pulls, simulator runs and agent sessions; [Developer tools](../docs/developer-tools/#units-of-work)
 - Package managers, shared caches, dependency folders and toolchains across eleven ecosystems, sized; [Developer tools](../docs/developer-tools/#packages-and-toolchains)
 - Guarded clean-up: tool commands for caches, the Bin for rebuildable folders, never on its own; [Developer tools](../docs/developer-tools/#clean-up)
-- App updates (*main*): outdated apps and packages from Homebrew, the App Store, apps' own update feeds and macOS, each source off until you switch it on; updating goes through the source's own way after the exact command is shown; [Updates](../docs/updates/)
-- `sightglass updates` (*main*): the same list with the command or page for each, never run; [Changelog](../changelog/)
-- Kubernetes (*main*): the current `kubectl` context, namespaces and pods with state, restarts, CPU and memory, only for a cluster whose API server is on this Mac; a remote context is named and never queried. Checked against recorded fixtures only, not a live cluster; [Kubernetes](../docs/kubernetes/)
-- Runtime clean-up with the runtime's own prune command, shown before it runs (*main*); remove a worktree with uncommitted changes after two confirmations (*main*); [Changelog](../changelog/)
+- App updates: outdated apps and packages from Homebrew, the App Store, apps' own update feeds and macOS, each source off until you switch it on; updating goes through the source's own way after the exact command is shown; App Store updates verified live; [Updates](../docs/updates/)
+- `sightglass updates`: the same list with the command or page for each, never run; [Changelog](../changelog/)
+- Kubernetes: the current `kubectl` context, namespaces and pods with state, restarts, CPU and memory, only for a cluster whose API server is on this Mac; a remote context is named and never queried. Verified live against a local cluster; [Kubernetes](../docs/kubernetes/)
+- Runtime clean-up with the runtime's own prune command, shown before it runs; remove a worktree with uncommitted changes after two confirmations; [Changelog](../changelog/)
 
 ## AI
 
@@ -98,10 +99,12 @@ tableOfContents: { maxHeadingLevel: 2 }
 - Model speed test on demand, and unloading Ollama models; [AI](../docs/ai/#speed-test-for-models)
 - Agents running now; [AI panel](../docs/panel-ai/#agents-now)
 - Provider status pages for Anthropic, OpenAI, Cursor and GitHub, off by default; [AI](../docs/ai/#provider-status-pages)
-- Coding-tool files read only after you allow each tool (*main*); [AI](../docs/ai/)
-- OpenCode token use from its own `opencode stats --json` (*main*); it has no plan limit, so the limit is a dash; [AI](../docs/ai/)
-- Generation speed and context in use for llama.cpp's server and vLLM from their `/metrics` page (*main*); unloading stays Ollama-only; [AI](../docs/ai/)
-- Provider incidents badged on the AI menu bar item and the Overview panel (*main*); [AI](../docs/ai/)
+- Coding-tool files read only after you allow each tool; [AI](../docs/ai/)
+- OpenCode token use from its own `opencode stats --json`; it has no plan limit, so the limit is a dash; [AI](../docs/ai/)
+- Generation speed and context in use for llama.cpp's server and vLLM from their `/metrics` page (fixtures and mock servers only); unloading stays Ollama-only;
+- Findings worded by a model on this Mac (loopback only), off by default: a worded sentence is shown only when it keeps every number and name, marked as generated; [Insights and Why](../docs/insights-and-why/)
+-  [AI](../docs/ai/)
+- Provider incidents badged on the AI menu bar item and the Overview panel; [AI](../docs/ai/)
 
 ## History, Rewind and receipts
 
@@ -128,9 +131,9 @@ tableOfContents: { maxHeadingLevel: 2 }
 - Overview, Timeline, Apps, Insights, Developer, Packages, AI, Network and Alerts, ⌘1 to ⌘9; [Main window](../docs/main-window/)
 - Apps table with an inspector and Quit after confirmation; [Main window](../docs/main-window/#apps)
 - Pause and resume recording; [Main window](../docs/main-window/)
-- Search field in the sidebar (the same search as ⌘K), back and forward, breadcrumbs, a range control and status chips in the toolbar (*main*); [Main window](../docs/main-window/)
-- Disk and Power detail views, and memory pressure bands in Memory detail (*main*); [Main window](../docs/main-window/)
-- Shortcuts and Spotlight actions (*main*): Get Mac Vitals, Who Is Using the Mac, Open Sightglass Panel, Rewind the Mac, Show App Updates, answered from what the app already measures. Not yet tried in the Shortcuts app, Spotlight or Siri; [Shortcuts and Spotlight](../docs/shortcuts-and-spotlight/)
+- Search field in the sidebar (the same search as ⌘K), back and forward, breadcrumbs, a range control and status chips in the toolbar; [Main window](../docs/main-window/)
+- Disk and Power detail views, and memory pressure bands in Memory detail; [Main window](../docs/main-window/)
+- Shortcuts and Spotlight actions: Get Mac Vitals, Who Is Using the Mac, Open Sightglass Panel, Rewind the Mac, Show App Updates, answered from what the app already measures. Not yet tried in the Shortcuts app, Spotlight or Siri; [Shortcuts and Spotlight](../docs/shortcuts-and-spotlight/)
 
 ## Appearance and settings
 
@@ -140,8 +143,8 @@ tableOfContents: { maxHeadingLevel: 2 }
 - Performance modes Efficient, Balanced, Detailed, and per-module update rates; [Performance modes and own cost](../docs/performance-modes-and-own-cost/)
 - Export and import settings to move them to another Mac; [Receipts, Share and Export](../docs/receipts-share-and-export/#settings-export-and-import)
 - Update check once a day that downloads nothing; [Installation](../docs/installation/#updating)
-- Changeable Search and Lens shortcuts (*main*); [Keyboard shortcuts](../docs/keyboard-shortcuts/)
-- Settings sync through a folder you choose (*main*), off by default: Sightglass sends nothing itself, the last writer wins, and settings from another Mac apply after a restart. Not yet tried between two real Macs; [Settings sync](../docs/settings-sync/)
+- Changeable Search and Lens shortcuts; [Keyboard shortcuts](../docs/keyboard-shortcuts/)
+- Settings sync through a folder you choose, off by default: Sightglass sends nothing itself, the last writer wins, and settings from another Mac apply after a restart. Not yet tried between two real Macs; [Settings sync](../docs/settings-sync/)
 
 ## Command-line tool
 
@@ -151,16 +154,16 @@ tableOfContents: { maxHeadingLevel: 2 }
 - `ai`: models, usage, status, and the Claude Code status line; [Command-line tool](../docs/command-line-tool/#ai)
 - `history`, `receipt`, `insights`, `why`, `alerts` over recorded history; [Command-line tool](../docs/command-line-tool/#history)
 - JSON with a state on every reading, so unknown is never zero; [Command-line tool](../docs/command-line-tool/#json-output)
-- `serve --metrics --port <n>` (*main*): Prometheus text format on 127.0.0.1 only, unavailable readings left out. At this commit three memory gauges (used, compressed, swap) give meaningless values; not yet scraped by a real Prometheus; [Metrics endpoint](../docs/metrics-endpoint/)
-- `capture <file>` (*main*): an anonymised fixture of this Mac's readings for the replay tests; [Capture](../docs/capture/)
+- `serve --metrics --port <n>`: Prometheus text format on 127.0.0.1 only, unavailable readings left out. Not yet scraped by a real Prometheus; [Metrics endpoint](../docs/metrics-endpoint/)
+- `capture <file>`: an anonymised fixture of this Mac's readings for the replay tests; [Capture](../docs/capture/)
 
 ## Trust
 
 - Three value states everywhere: measured, estimated (≈), unavailable (—); [Accuracy](../docs/accuracy/#three-value-states)
-- An independent verifier against macOS's own tools: 240 of 243 checks pass at 0.1.0-beta.2; [Accuracy](../docs/accuracy/#results-at-010-beta2)
-- Own cost published per release with the method; [Benchmarks](../benchmarks/)
+- An independent verifier against macOS's own tools: 271 of 272 checks pass at 1.0.0 (one run); [Accuracy](../docs/accuracy/)
+- Own cost published per release with the method; in 1.0.0 it is over every CPU budget; [Benchmarks](../benchmarks/)
 - No telemetry; every outbound connection listed with its switch; [Privacy and permissions](../docs/privacy-and-permissions/)
-- An optional read-only root helper for other accounts' processes, never required; [Optional helper](../docs/optional-helper/)
+- An optional read-only root helper (protocol 3) for other accounts' processes and their network bytes, never required and never installed by the project; [Optional helper](../docs/optional-helper/)
 - MIT licence, no third-party code; [Licence](../licence/)
 
 ## What Sightglass does not do

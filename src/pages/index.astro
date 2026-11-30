@@ -7,12 +7,12 @@ import { brew, latest, latestZip, version, mb, repo } from '../data/site.mjs';
 const base = import.meta.env.BASE_URL;
 const published = new Date(latest.published).toISOString().slice(0, 10);
 ---
-<Site title="Sightglass: see what your Mac is doing, and who is doing it" description="Sightglass is a menu bar monitor for Apple silicon Macs. Private by design, light by measurement, free under the MIT licence. Every figure names who is using the Mac.">
+<Site title="Sightglass: see what your Mac is doing, and who is doing it" description="Sightglass is a menu bar monitor for Apple silicon Macs. Private by design, its own cost measured in the open, free under the MIT licence. Every figure names who is using the Mac.">
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap narrow-wrap">
       <h1 id="hero-title">See what your Mac is doing, and who is doing it.</h1>
-      <p class="lede">A menu bar monitor for Apple silicon that names the owner behind every figure. Private by design. Light by measurement. Free for good.</p>
+      <p class="lede">A menu bar monitor for Apple silicon that names the owner behind every figure. Private by design. Its own cost, measured in the open. Free for good.</p>
       <div class="cta">
         <a class="btn" href={latestZip.url}>Download {version}</a>
         <a class="btn btn-quiet" href={`${base}install/`}>Install guide</a>
@@ -20,7 +20,7 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
       <div class="cmd-row">
         <div class="cmd"><code id="brew-cmd">{brew}</code><button class="copy noscript-hide" type="button" data-copy="brew-cmd" aria-label="Copy the Homebrew command">Copy</button></div>
       </div>
-      <p class="cta-meta">Free · macOS 27 or later on Apple silicon · pre-release, {published} · {mb(latestZip.size)}</p>
+      <p class="cta-meta">Free · macOS 27 or later on Apple silicon · released {published} · {mb(latestZip.size)}</p>
     </div>
     <div class="stage" role="img" aria-label="The Sightglass This Mac panel: CPU 32%, memory 69% under normal pressure, GPU 22%, network 307 KB/s down, the apps using the CPU with Xcode first, and Rewind.">
       <picture>
@@ -39,9 +39,9 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
         <p>Nothing leaves your Mac unless you switch it on. No account, no analytics.</p>
       </a>
       <a class="pillar" href="#light">
-        <span class="p-num">0.21<small>%</small></span><span class="p-unit">of one core</span>
-        <h2>Light by measurement.</h2>
-        <p>Its own cost with only the menu bar showing, measured and published per release.</p>
+        <span class="p-num">0.83<small>%</small></span><span class="p-unit">of one core, menu bar only</span>
+        <h2>Cost, measured in the open.</h2>
+        <p>Over its own 0.5% budget in 1.0, and published as measured. A fix release is in progress.</p>
       </a>
       <a class="pillar" href="#free">
         <span class="p-num">$0</span><span class="p-unit">MIT licence</span>
@@ -92,19 +92,19 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
     <div class="wrap">
       <header class="tile-head">
         <p class="eyebrow" style="--hue: var(--sg-power)">Light</p>
-        <h2 id="t-light">Measured, not promised.</h2>
-        <p class="sub">A monitor should never be what slows the Mac down. Sightglass reads only what is on screen, redraws only what changed, and publishes its own cost with the method, every release.</p>
+        <h2 id="t-light">Built to be light.<br class="br" /> Measured as it is.</h2>
+        <p class="sub">Sightglass reads only what is on screen, redraws only what changed, and samples less often in Efficient mode, the default. In 1.0 it is still over its own budgets, so here are the figures as measured, with the budgets beside them. A fix release, 1.0.1, is in progress.</p>
       </header>
       <div class="proof">
-        <div><b>0.21<small>%</small></b><span>of one core, menu bar only, Efficient mode (the default)</span></div>
-        <div><b>21<small> MB</small></b><span>peak memory footprint in the same run</span></div>
-        <div><b>4.79<small>%</small></b><span>with the main window open, 62 MB</span></div>
-        <div class="warn"><b>3.45<small>%</small></b><span>with the CPU panel pinned: over its 2% budget, being re-measured</span></div>
+        <div class="warn"><b>0.83<small>%</small></b><span>of one core, menu bar only, 86 MB. Budget 0.5%, 80 MB: over</span></div>
+        <div class="warn"><b>4.50<small>%</small></b><span>with the CPU panel pinned, 131 MB. Budget 2%, 120 MB: over</span></div>
+        <div class="warn"><b>11.9<small>%</small></b><span>with the main window on Overview, 152 MB. Budget 5%: CPU over, memory within</span></div>
+        <div><b>271<small>/272</small></b><span>accuracy checks pass against macOS's own tools</span></div>
       </div>
       <div class="wide-shot reveal">
         <Shot name="menu-bar" alt="Sightglass menu bar items in several styles: the glyph, per-core bars, memory segments and a network graph, then module values." sizes="(min-width: 1240px) 1176px, 100vw" />
       </div>
-      <p class="footnote">Five minutes per state at 0.1.0-beta.2 (commit 0b35681) on a MacBook Pro with M3 Pro, 18 GB, macOS 27.2.1, on AC power. CPU time from <code>ps</code>, footprint from <code>footprint(1)</code>. A later series put the pinned CPU panel between 1.86% and 3.46% on a busy Mac; whether it meets its budget is open. Not yet measured on battery or other chips. Three performance modes (Efficient, Balanced, Detailed) and per-module rates let you trade detail for cost. <a href={`${base}benchmarks/`}>Benchmarks and method</a></p>
+      <p class="footnote">Five-minute runs at 1.0.0 (commit 94248b5), default settings (Efficient, background recording off), on a MacBook Pro with M3 Pro, 18 GB, macOS 27.2.1, on AC power: medians of three runs, the main window one run. CPU time from <code>ps</code> as a share of one core, peak footprint from <code>footprint(1)</code>. The pinned panel's cost is SwiftUI redrawing its per-second sections; the window's is the Overview's live sections. Not measured: with background recording on, on battery, on other chips. <a href={`${base}benchmarks/`}>Benchmarks and method</a></p>
     </div>
   </section>
 
@@ -236,22 +236,22 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
   <section class="tile" id="next" aria-labelledby="t-next">
     <div class="wrap">
       <header class="tile-head">
-        <p class="eyebrow">On main, for the next release</p>
-        <h2 id="t-next">What comes next.</h2>
-        <p class="sub">Merged on the <code>main</code> branch and not yet in a published release. Where something has not been tried yet, it says so.</p>
+        <p class="eyebrow">New in 1.0</p>
+        <h2 id="t-next">More of the Mac, still on the Mac.</h2>
+        <p class="sub">What 1.0 adds since the pre-releases. Where something has not been tried by hand yet, it says so.</p>
       </header>
       <div class="grid6">
-        <div><h3><a href={`${base}docs/updates/`}>App updates</a></h3><p>Newer versions from Homebrew, the App Store, apps' own update feeds and macOS. Each source is off until you switch it on, and updating goes through the source's own way after the exact command is shown.</p></div>
+        <div><h3><a href={`${base}docs/updates/`}>App updates</a></h3><p>Newer versions from Homebrew, the App Store, apps' own update feeds and macOS. Each source is off until you switch it on; updating goes through the source's own way after the exact command is shown. App Store updates were verified live.</p></div>
         <div><h3><a href={`${base}docs/shortcuts-and-spotlight/`}>Shortcuts and Spotlight</a></h3><p>Five actions, from Get Mac Vitals to Rewind the Mac, answered from what the app already measures. Not yet tried in the Shortcuts app, Spotlight or Siri.</p></div>
         <div><h3><a href={`${base}docs/drive-health/`}>Drive health</a></h3><p>The internal SSD's own health log: wear, spare, hours, data written and warnings, without administrator rights. One drive, read live on one Mac so far.</p></div>
         <div><h3><a href={`${base}docs/bluetooth-batteries/`}>Bluetooth batteries</a></h3><p>Keyboards, mice, trackpads and earbuds with their case, with no permission asked. Not yet seen with a real device connected.</p></div>
         <div><h3><a href={`${base}docs/settings-sync/`}>Settings sync through a folder</a></h3><p>Your settings in a folder you choose, such as one a sync service shares. Sightglass sends nothing itself; the last writer wins. Not yet tried between two real Macs.</p></div>
-        <div><h3><a href={`${base}docs/kubernetes/`}>Kubernetes, local only</a></h3><p>Pods with state, restarts, CPU and memory for a cluster on this Mac; a remote context is named and never queried. Checked against recorded output only.</p></div>
-        <div><h3><a href={`${base}docs/ai/`}>More AI tools</a></h3><p>OpenCode token use, generation speed and context for llama.cpp and vLLM, and provider incidents badged in the menu bar.</p></div>
+        <div><h3><a href={`${base}docs/kubernetes/`}>Kubernetes, local only</a></h3><p>Pods with state, restarts, CPU and memory for a cluster on this Mac; a remote context is named and never queried. Verified live against a local cluster.</p></div>
+        <div><h3><a href={`${base}docs/ai/`}>More AI tools</a></h3><p>OpenCode token use, generation speed and context for llama.cpp and vLLM (tested against fixtures only), provider incidents in the menu bar, and findings optionally worded by a model on this Mac, off by default.</p></div>
         <div><h3><a href={`${base}docs/main-window/`}>Search and toolbar</a></h3><p>A search field in the window's sidebar, back and forward, breadcrumbs, a range control, and Disk and Power detail views.</p></div>
-        <div><h3><a href={`${base}docs/metrics-endpoint/`}>Metrics for Prometheus</a></h3><p><code>sightglass serve --metrics</code> on 127.0.0.1 only. Three memory gauges are wrong at this commit, and no real Prometheus has scraped it yet.</p></div>
+        <div><h3><a href={`${base}docs/metrics-endpoint/`}>Metrics for Prometheus</a></h3><p><code>sightglass serve --metrics</code> on 127.0.0.1 only. Unavailable readings are left out, never written as zero. Not yet scraped by a real Prometheus.</p></div>
       </div>
-      <a class="more center" href={`${base}changelog/`}>Everything under Unreleased in the changelog</a>
+      <a class="more center" href={`${base}changelog/`}>Everything in 1.0 in the changelog</a>
     </div>
   </section>
 
@@ -266,11 +266,11 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
         <div><h3>Stays on the machine</h3><p>No telemetry, no account, no server run by the project. Each Mac's data stays on that Mac.</p></div>
         <div><h3>Free for every Mac</h3><p>MIT licence: free for any number of Macs, commercial use included, with the right to modify and redistribute.</p></div>
         <div><h3>Installs with Homebrew</h3><p><code>brew install lvlohammadi/tap/sightglass</code> builds it from tagged source on each Mac, so it opens without an approval prompt.</p></div>
-        <div><h3>One configuration, many Macs</h3><p>Export settings to a file and import it on another Mac: menu bar, panels, alert rules and connections. On <code>main</code>, they can also sync through a shared folder.</p></div>
+        <div><h3>One configuration, many Macs</h3><p>Export settings to a file and import it on another Mac: menu bar, panels, alert rules and connections. They can also sync through a folder your Macs share.</p></div>
         <div><h3>Scriptable</h3><p>The <code>sightglass</code> command reads the same figures as text or JSON, with a state on every reading so unknown is never zero.</p></div>
         <div><h3>A published security policy</h3><p>Report a vulnerability privately through GitHub's private reporting, with an answer within a week.</p></div>
       </div>
-      <p class="footnote center">Sightglass has no fleet management, MDM profile, single sign-on, support contract or certification. It is a pre-release, signed ad hoc.</p>
+      <p class="footnote center">Sightglass has no fleet management, MDM profile, single sign-on, support contract or certification. It is signed ad hoc, not by Apple.</p>
     </div>
   </section>
 
@@ -285,17 +285,19 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
     </div>
   </section>
 
-  <section class="tile alt" id="beta" aria-labelledby="s-beta">
+  <section class="tile alt" id="limits" aria-labelledby="s-limits">
     <div class="wrap">
       <div class="beta">
-        <p class="badge"><span aria-hidden="true">▲</span> Pre-release</p>
-        <h2 id="s-beta">A beta, with its open items in plain sight.</h2>
+        <p class="badge"><span aria-hidden="true">▲</span> Stated plainly</p>
+        <h2 id="s-limits">Known limitations in 1.0.</h2>
         <ul>
-          <li>The optional privileged helper has never been installed by the project; its root code paths are covered by unit tests only.</li>
-          <li>The adapter for Apple's <code>container</code> runtime is tested against recorded output only.</li>
-          <li>Critical memory pressure has not been seen on real hardware; temperatures on chips other than M3 Pro are shown as estimates.</li>
-          <li>Own cost has been measured on one M3 Pro on AC power. The CPU panel is over its budget.</li>
-          <li>In 0.1.0-beta.2, three rows in Settings › Privacy › Connections are stored but not yet connected; the switches in the Network and AI views are the ones that take effect.</li>
+          <li><strong>Not signed by Apple.</strong> There is no Developer ID, so the app is signed ad hoc and the first open of a download needs one approval in System Settings.</li>
+          <li><strong>Verified on one chip.</strong> Every figure was checked on an M3 Pro; on other chips, figures from private sources are marked as estimates (≈).</li>
+          <li><strong>Background recording is off by default.</strong> Per-app network use and internet quality are recorded only while a Network view is open, unless you switch them on in Settings › History.</li>
+          <li><strong>On-device wording is off by default.</strong> Findings are written by fixed rules unless you turn on a local model.</li>
+          <li><strong>Never tried by hand:</strong> the optional helper (protocol 3), Apple's <code>container</code> adapter, llama.cpp, vLLM and Ollama figures, Shortcuts actions in the Shortcuts app, real Bluetooth device levels, drive health on an external drive, settings sync between two Macs. Kubernetes and App Store updates were verified live.</li>
+          <li><strong>Not built:</strong> desktop widgets and Control Center controls (they need a paid Apple Developer membership), per-process network for other accounts in the helper, Cursor's exact plan limits.</li>
+          <li><strong>Own cost is over budget</strong> in every measured state; a fix release is in progress. <strong>Accuracy:</strong> 271 of 272 verifier checks pass.</li>
         </ul>
         <p>Found something? <a href={`${repo}/issues`}>Open an issue</a>, or report a security problem through the <a href={`${repo}/blob/main/SECURITY.md`}>security policy</a>.</p>
       </div>

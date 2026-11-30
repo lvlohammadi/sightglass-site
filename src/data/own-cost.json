@@ -1,0 +1,14 @@
+{
+  "release": "1.0.0",
+  "commit": "94248b5",
+  "date": "2026-11-30",
+  "source": "https://github.com/lvlohammadi/sightglass/blob/main/docs/overhead.md",
+  "method": "scripts/measure-overhead.sh --pid --budget in the app repository: change in CPU time from ps over wall time, as a share of one core; peak footprint from footprint(1) every 10 s; five-minute runs, default settings, a renamed copy started by path and stopped by its pid.",
+  "machine": "MacBook Pro (14-inch, Nov 2023), Apple M3 Pro, 11 cores, 18 GB, macOS 27.2.1, on AC power",
+  "states": [
+    { "state": "Menu bar only", "runs": 3, "cpuMedian": 0.83, "cpuMin": 0.79, "cpuMax": 0.85, "peakMB": 86, "peakMin": 85, "peakMax": 87, "loads": "4.57, 2.71, 2.22", "budget": "0.5%, 80 MB", "verdict": "over (CPU and memory)" },
+    { "state": "CPU panel pinned", "runs": 3, "cpuMedian": 4.50, "cpuMin": 4.27, "cpuMax": 4.51, "peakMB": 131, "peakMin": 95, "peakMax": 132, "loads": "2.73, 2.86, 1.80", "budget": "2%, 120 MB", "verdict": "over (CPU and memory)" },
+    { "state": "Main window on Overview", "runs": 1, "cpuMedian": 11.88, "peakMB": 152, "loads": "2.58", "budget": "5%, 200 MB", "verdict": "CPU over, memory within" },
+    { "state": "Menu bar only, background network recording on", "runs": 0, "verdict": "not measured" }
+  ]
+}

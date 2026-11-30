@@ -8,7 +8,7 @@ import { Aside } from '@astrojs/starlight/components';
 <p class="sg-lede">Without help, Sightglass can read every process you own. Processes of root and other accounts (WindowServer, kernel tasks) cannot be read without privileges, so their share appears in the <em>Kernel and other accounts</em> remainder. The optional helper, <code>sightglass-helper</code>, is a small read-only root daemon that measures them instead. <strong>You do not need it.</strong></p>
 
 <Aside type="caution" title="Not yet tried by hand">
-The helper ships in 0.1.0-beta.2 but has never been installed by the project. The code paths that run as root are covered by unit tests only, not by a run as root on a real Mac. Install it only if you are comfortable being among the first.
+The helper (protocol 3 in 1.0) ships with the app but has never been installed by the project. The code paths that run as root are covered by unit tests only, not by a run as root on a real Mac. Install it only if you are comfortable being among the first.
 </Aside>
 
 ## What it adds

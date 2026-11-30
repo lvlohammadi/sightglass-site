@@ -13,7 +13,8 @@ import { Aside } from '@astrojs/starlight/components';
 
 1. Open **Settings › Privacy**. It starts with "No telemetry. Nothing else leaves this Mac."
 2. **Check for updates** is the one connection on by default: `api.github.com`, at most once a day, with the user agent `Sightglass` and no identifier. It shows that a release exists and never downloads anything. Turn it off here or in Settings › General.
-3. Note where the other connections are switched. In 0.1.0-beta.2 the **Connections** list also shows Public address lookup, AI provider status pages and Coding-tool limits, but those three rows are stored and not yet read; the switches that take effect are in the views that use them (below). All of them are off by default.
+3. Note where the other connections are switched. The **Connections** list has one switch per connection, each with where it goes: Check for updates, Public address lookup, AI provider status pages, Codex live limits, the four App updates sources, and **Word findings with a local model** (a model server on this Mac only). Each is the same stored value as the switch in the view that uses it (below). All but Check for updates are off by default.
+4. In **Settings › History › Background recording**, two more switches stay off unless you turn them on: **Record network usage in the background** and **Record internet quality in the background**. Off, per-app traffic and quality drops are recorded only while a Network panel or window is open. Neither sends anything anywhere.
 
 </div>
 
@@ -29,7 +30,7 @@ import { Aside } from '@astrojs/starlight/components';
 | DNS lookup timing (your DNS servers) | Off | **DNS test host** in the Network area |
 | Local model servers | On | Loopback only; endpoints can be added and removed |
 
-<Aside>On <code>main</code>, the AI rows in Settings › Privacy and the AI panel's switches are one and the same setting.</Aside>
+<Aside>The AI rows in Settings › Privacy and the AI panel's switches are one and the same setting.</Aside>
 
 ## 2. Decide on permissions when asked
 
