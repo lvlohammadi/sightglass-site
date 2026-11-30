@@ -39,9 +39,9 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
         <p>Nothing leaves your Mac unless you switch it on. No account, no analytics.</p>
       </a>
       <a class="pillar" href="#light">
-        <span class="p-num">0.59<small>%</small></span><span class="p-unit">of one core, menu bar only</span>
+        <span class="p-num">0.56<small>%</small></span><span class="p-unit">of one core, menu bar only</span>
         <h2>Cost, measured in the open.</h2>
-        <p>Over its own 0.5% budget in 1.0.1, and published as measured. The work to bring it down continues.</p>
+        <p>Memory is within budget in 1.0.2; CPU is still over its 0.5% budget, published as measured. The work continues.</p>
       </a>
       <a class="pillar" href="#free">
         <span class="p-num">$0</span><span class="p-unit">MIT licence</span>
@@ -93,18 +93,18 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
       <header class="tile-head">
         <p class="eyebrow" style="--hue: var(--sg-power)">Light</p>
         <h2 id="t-light">Built to be light.<br class="br" /> Measured as it is.</h2>
-        <p class="sub">Sightglass reads only what is on screen, redraws only what changed, and samples less often in Efficient mode, the default. In 1.0.1 it is still over its own budgets, so here are the figures as measured, with the budgets beside them. The work to bring them down continues.</p>
+        <p class="sub">Sightglass reads only what is on screen, redraws only what changed, and samples less often in Efficient mode, the default. In 1.0.2 its memory is within budget everywhere, but its CPU is still over, so here are the figures as measured, with the budgets beside them. The work to bring CPU down continues.</p>
       </header>
       <div class="proof">
-        <div class="warn"><b>0.59<small>%</small></b><span>of one core, menu bar only, 117 MB. Budget 0.5%, 80 MB: over</span></div>
-        <div class="warn"><b>3.12<small>%</small></b><span>with the CPU panel pinned, 138 MB. Budget 2%, 120 MB: over</span></div>
-        <div class="warn"><b>11.6<small>%</small></b><span>with the main window on Overview, 158 MB. Budget 5%: CPU over, memory within</span></div>
-        <div><b>271<small>/272</small></b><span>accuracy checks pass against macOS's own tools</span></div>
+        <div class="warn"><b>0.56<small>%</small></b><span>of one core, menu bar only, 23 to 38 MB. Budget 0.5%, 80 MB: CPU over, memory within</span></div>
+        <div class="warn"><b>3.03<small>%</small></b><span>with the CPU panel pinned, 45 MB. Budget 2%, 120 MB: CPU over, memory within</span></div>
+        <div class="warn"><b>11.2<small>%</small></b><span>with the main window on Overview, 122 MB (8.2% on a quiet Mac). Budget 5%: CPU over, memory within</span></div>
+        <div><b>270<small>/273</small></b><span>accuracy checks pass against macOS's own tools</span></div>
       </div>
       <div class="wide-shot reveal">
         <Shot name="menu-bar" alt="Sightglass menu bar items in several styles: the glyph, per-core bars, memory segments and a network graph, then module values." sizes="(min-width: 1240px) 1176px, 100vw" />
       </div>
-      <p class="footnote">Five-minute runs for 1.0.1 (commit 7ce595d), default settings (Efficient, background recording off), each copy recording to its own history file, on a MacBook Pro with M3 Pro, 18 GB, macOS 27.2.1, on AC power: medians of three runs for the menu bar, two for the panel and the window. The figures first published with 1.0.0 were inflated by a second copy sharing the history file and are withdrawn. CPU time from <code>ps</code> as a share of one core, peak footprint from <code>footprint(1)</code>. The pinned panel's cost is SwiftUI redrawing its per-second sections; the window's is the Overview's live sections. Not measured: with background recording on, on battery, on other chips. <a href={`${base}benchmarks/`}>Benchmarks and method</a></p>
+      <p class="footnote">Five-minute runs for 1.0.2, default settings (Efficient, background recording off), each copy recording to its own history file, on a MacBook Pro with M3 Pro, 18 GB, macOS 27.2.1, on AC power. The Mac was in use (music playing, another copy running; load 3.3 to 4.1 at start), so a quiet Mac would give lower figures: the menu bar is the mean of two runs, the panel and the window one run each; the window's 8.2% is one run on a quiet Mac just before the release. CPU time from <code>ps</code> as a share of one core, peak footprint from <code>footprint(1)</code>. The pinned panel's cost is SwiftUI redrawing its per-second sections; the window's is the Overview's live sections. Not measured: with background recording on, on battery, on other chips. <a href={`${base}benchmarks/`}>Benchmarks and method</a></p>
     </div>
   </section>
 
@@ -289,7 +289,7 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
     <div class="wrap">
       <div class="beta">
         <p class="badge"><span aria-hidden="true">▲</span> Stated plainly</p>
-        <h2 id="s-limits">Known limitations in 1.0.1.</h2>
+        <h2 id="s-limits">Known limitations in 1.0.2.</h2>
         <ul>
           <li><strong>Not signed by Apple.</strong> There is no Developer ID, so the app is signed ad hoc and the first open of a download needs one approval in System Settings.</li>
           <li><strong>Verified on one chip.</strong> Every figure was checked on an M3 Pro; on other chips, figures from private sources are marked as estimates (≈).</li>
@@ -297,7 +297,7 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
           <li><strong>On-device wording is off by default.</strong> Findings are written by fixed rules unless you turn on a local model.</li>
           <li><strong>Never tried by hand:</strong> the optional helper (protocol 3), Apple's <code>container</code> adapter, llama.cpp, vLLM and Ollama figures, Shortcuts actions in the Shortcuts app, real Bluetooth device levels, drive health on an external drive, settings sync between two Macs. Kubernetes and App Store updates were verified live.</li>
           <li><strong>Not built:</strong> desktop widgets and Control Center controls (they need a paid Apple Developer membership), per-process network for other accounts in the helper, Cursor's exact plan limits.</li>
-          <li><strong>Own cost is over budget</strong> in every measured state: menu bar only 0.59% of one core and 117 MB (budget 0.5%, 80 MB), CPU panel pinned 3.12% and 138 MB (2%, 120 MB), main window 11.6% (5%). <strong>Accuracy:</strong> 271 of 272 verifier checks pass; per-process CPU at idle fails (179 of 204 rounds within ±2 points).</li>
+          <li><strong>Own CPU cost is over budget; memory is within.</strong> On a Mac in use: menu bar only 0.56% of one core and 23 to 38 MB (budget 0.5%, 80 MB), CPU panel pinned 3.03% and 45 MB (2%, 120 MB), main window 11.2% and 122 MB (5%, 200 MB; 8.2% on a quiet Mac). <strong>Accuracy:</strong> 270 of 273 verifier checks pass; GPU utilisation over its window (26 of 30 rounds, idle and load) and the history core-seconds of a busy short-lived process (34.4 s against 39.4 s) fail.</li>
         </ul>
         <p>Found something? <a href={`${repo}/issues`}>Open an issue</a>, or report a security problem through the <a href={`${repo}/blob/main/SECURITY.md`}>security policy</a>.</p>
       </div>
