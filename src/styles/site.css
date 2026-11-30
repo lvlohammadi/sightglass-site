@@ -157,6 +157,8 @@ pre.term .c { color: #62d9a6; }
 .grid6 { display: grid; margin-top: 72px; border-top: 1px solid var(--sg-line); }
 .grid6 > div { padding: 28px 0; border-bottom: 1px solid var(--sg-line); }
 .grid6 h3 { font-size: 19px; letter-spacing: -0.015em; font-weight: 650; }
+.grid6 h3 a { color: inherit; text-decoration: none; }
+.grid6 h3 a:hover, .grid6 h3 a:focus-visible { text-decoration: underline; }
 .grid6 p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.5; }
 @media (min-width: 760px) { .grid6 { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
 @media (min-width: 1040px) { .grid6 { grid-template-columns: repeat(3, 1fr); column-gap: 56px; } }

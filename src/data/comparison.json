@@ -124,7 +124,7 @@
       "activity": ["Not stated", "https://support.apple.com/guide/activity-monitor/welcome/mac"],
       "htop": ["Not stated", "https://github.com/htop-dev/htop"] } },
     { "label": "Battery of Bluetooth devices", "cells": {
-      "sightglass": ["No", "/docs/panel-power-and-heat/"],
+      "sightglass": ["Not in 0.1.0-beta.2; on main, not yet seen with a real device", "/docs/bluetooth-batteries/"],
       "stats": ["Yes", "https://mac-stats.com/"],
       "airstats": ["Yes (accessories)", "https://github.com/byrencheema/airstats/releases/tag/v1.5"],
       "istat": ["Yes", "https://bjango.com/mac/istatmenus/"],

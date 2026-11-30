@@ -233,7 +233,29 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
     </div>
   </section>
 
-  <section class="tile" id="teams" aria-labelledby="t-teams">
+  <section class="tile" id="next" aria-labelledby="t-next">
+    <div class="wrap">
+      <header class="tile-head">
+        <p class="eyebrow">On main, for the next release</p>
+        <h2 id="t-next">What comes next.</h2>
+        <p class="sub">Merged on the <code>main</code> branch and not yet in a published release. Where something has not been tried yet, it says so.</p>
+      </header>
+      <div class="grid6">
+        <div><h3><a href={`${base}docs/updates/`}>App updates</a></h3><p>Newer versions from Homebrew, the App Store, apps' own update feeds and macOS. Each source is off until you switch it on, and updating goes through the source's own way after the exact command is shown.</p></div>
+        <div><h3><a href={`${base}docs/shortcuts-and-spotlight/`}>Shortcuts and Spotlight</a></h3><p>Five actions, from Get Mac Vitals to Rewind the Mac, answered from what the app already measures. Not yet tried in the Shortcuts app, Spotlight or Siri.</p></div>
+        <div><h3><a href={`${base}docs/drive-health/`}>Drive health</a></h3><p>The internal SSD's own health log: wear, spare, hours, data written and warnings, without administrator rights. One drive, read live on one Mac so far.</p></div>
+        <div><h3><a href={`${base}docs/bluetooth-batteries/`}>Bluetooth batteries</a></h3><p>Keyboards, mice, trackpads and earbuds with their case, with no permission asked. Not yet seen with a real device connected.</p></div>
+        <div><h3><a href={`${base}docs/settings-sync/`}>Settings sync through a folder</a></h3><p>Your settings in a folder you choose, such as one a sync service shares. Sightglass sends nothing itself; the last writer wins. Not yet tried between two real Macs.</p></div>
+        <div><h3><a href={`${base}docs/kubernetes/`}>Kubernetes, local only</a></h3><p>Pods with state, restarts, CPU and memory for a cluster on this Mac; a remote context is named and never queried. Checked against recorded output only.</p></div>
+        <div><h3><a href={`${base}docs/ai/`}>More AI tools</a></h3><p>OpenCode token use, generation speed and context for llama.cpp and vLLM, and provider incidents badged in the menu bar.</p></div>
+        <div><h3><a href={`${base}docs/main-window/`}>Search and toolbar</a></h3><p>A search field in the window's sidebar, back and forward, breadcrumbs, a range control, and Disk and Power detail views.</p></div>
+        <div><h3><a href={`${base}docs/metrics-endpoint/`}>Metrics for Prometheus</a></h3><p><code>sightglass serve --metrics</code> on 127.0.0.1 only. Three memory gauges are wrong at this commit, and no real Prometheus has scraped it yet.</p></div>
+      </div>
+      <a class="more center" href={`${base}changelog/`}>Everything under Unreleased in the changelog</a>
+    </div>
+  </section>
+
+  <section class="tile alt" id="teams" aria-labelledby="t-teams">
     <div class="wrap">
       <header class="tile-head">
         <p class="eyebrow">For teams</p>
@@ -244,7 +266,7 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
         <div><h3>Stays on the machine</h3><p>No telemetry, no account, no server run by the project. Each Mac's data stays on that Mac.</p></div>
         <div><h3>Free for every Mac</h3><p>MIT licence: free for any number of Macs, commercial use included, with the right to modify and redistribute.</p></div>
         <div><h3>Installs with Homebrew</h3><p><code>brew install lvlohammadi/tap/sightglass</code> builds it from tagged source on each Mac, so it opens without an approval prompt.</p></div>
-        <div><h3>One configuration, many Macs</h3><p>Export settings to a file and import it on another Mac: menu bar, panels, alert rules and connections.</p></div>
+        <div><h3>One configuration, many Macs</h3><p>Export settings to a file and import it on another Mac: menu bar, panels, alert rules and connections. On <code>main</code>, they can also sync through a shared folder.</p></div>
         <div><h3>Scriptable</h3><p>The <code>sightglass</code> command reads the same figures as text or JSON, with a state on every reading so unknown is never zero.</p></div>
         <div><h3>A published security policy</h3><p>Report a vulnerability privately through GitHub's private reporting, with an answer within a week.</p></div>
       </div>
@@ -252,7 +274,7 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
     </div>
   </section>
 
-  <section class="tile alt" id="pricing" aria-labelledby="t-price">
+  <section class="tile" id="pricing" aria-labelledby="t-price">
     <div class="wrap">
       <header class="tile-head">
         <p class="eyebrow">Pricing</p>
@@ -263,7 +285,7 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
     </div>
   </section>
 
-  <section class="tile" id="beta" aria-labelledby="s-beta">
+  <section class="tile alt" id="beta" aria-labelledby="s-beta">
     <div class="wrap">
       <div class="beta">
         <p class="badge"><span aria-hidden="true">▲</span> Pre-release</p>
