@@ -4,6 +4,7 @@ description: Turn on alert rules, write your own, replay them over the last week
 sidebar: { order: 7 }
 ---
 import { Aside } from '@astrojs/starlight/components';
+import Shot from '../../../components/Shot.astro';
 
 <p class="sg-lede">An alert rule reads like a sentence: <em>When</em> something is above or below a threshold <em>for at least</em> a while, <em>then</em> notify, <em>but not</em> in quiet hours, <em>at most every</em> so often. Rules are judged on one-minute steps of recorded history, so you can see how often a rule would have fired before you rely on it.</p>
 
@@ -26,6 +27,8 @@ import { Aside } from '@astrojs/starlight/components';
 4. Use a rule's **switch** to turn it off; that takes effect at once, and a rule that is off costs nothing.
 
 </div>
+
+<Shot name="area-alerts" alt="The Alerts area: the rule list with switches, sentences and 7-day replays, and the rule editor." />
 
 ## Allow notifications
 
