@@ -57,6 +57,26 @@ function convert(md, fromIndex) {
   }).join('');
 }
 
+// Wiki images point at the app repository; the site serves its own optimised copies
+// (scripts/sync-images.sh), in the dark or light rendering that matches the reader's setting.
+const images = JSON.parse(fs.readFileSync(path.join(root, 'src/data/images.json'), 'utf8'));
+function localImages(md, fromIndex) {
+  const up = fromIndex ? '../' : '../../';
+  md = md.replace(/<picture>\s*(?:<source[^>]*>\s*)*(<img[^>]*>)\s*<\/picture>/g, '$1');
+  return md.replace(/<img\s+src="https:\/\/raw\.githubusercontent\.com\/lvlohammadi\/sightglass\/[^"]*\/docs\/screenshots\/(?:wiki\/)?([\w-]+)\.jpg"([^>]*)>/g, (m, file, rest) => {
+    const alt = (rest.match(/alt="([^"]*)"/) || [, ''])[1];
+    const width = (rest.match(/width="(\d+)"/) || [, ''])[1];
+    const stem = file.replace(/-(dark|light)$/, '');
+    const light = images[`${stem}-light`] ? `${stem}-light` : images[file] ? file : null;
+    const dark = images[`${stem}-dark`] ? `${stem}-dark` : null;
+    if (!light) return alt;
+    const im = images[light];
+    const style = width ? ` style="max-width:${width}px"` : '';
+    const src = dark ? `<source media="(prefers-color-scheme: dark)" srcset="${up}img/${dark}.webp">` : '';
+    return `<picture class="sg-wiki-img">${src}<img src="${up}img/${light}.webp" width="${im.width}" height="${im.height}" alt="${alt}" loading="lazy" decoding="async"${style}></picture>`;
+  });
+}
+
 function plain(text) {
   return text.replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`_]/g, '').replace(/\s+/g, ' ').trim();
 }
@@ -75,7 +95,7 @@ for (const file of pages) {
   let description = plain(firstPara);
   if (description.length > 200) description = description.slice(0, 197).replace(/\s+\S*$/, '') + '…';
   titles[name] = title;
-  const body = convert(md.trim(), isIndex);
+  const body = localImages(convert(md.trim(), isIndex), isIndex);
   const source = `https://github.com/lvlohammadi/sightglass/wiki/${isIndex ? '' : name}`;
   const front = [
     '---',

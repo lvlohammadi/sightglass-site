@@ -123,3 +123,6 @@ h1#_top { letter-spacing: -0.025em; }
 
 /* Links keep the accent-text colour, also when they wrap code (contrast on the code tint). */
 .sl-markdown-content a, .sl-markdown-content a code { color: var(--sl-color-text-accent); }
+
+.sg-wiki-img { display: block; margin: 1.5rem 0; }
+.sg-wiki-img img { display: block; width: 100%; height: auto; border-radius: var(--sg-r3); box-shadow: 0 0 0 1px var(--sg-line), var(--sg-shadow); }
