@@ -33,3 +33,12 @@
 02:34:05 run 3:  2:34  up 1 day, 15:06, 1 user, load averages: 1.89 2.77 9.30
 02:39:13 owner prefs for com.apple.ActivityMonitor restored
 02:39:13 activity monitor done
+05:41:58 == Sightglass (renamed copy SightglassBench of the owner's df6fc92 build, own bundle id and preferences, default settings, --no-history)
+05:42:28 pid 90522; windows: 
+05:42:28 run 1:  5:42  up 1 day, 18:15, 1 user, load averages: 21.82 41.81 42.89
+05:47:31 windows after run 1: 
+05:47:31 run 2:  5:47  up 1 day, 18:20, 1 user, load averages: 48.50 34.24 37.97
+05:52:33 windows after run 2: 
+05:52:33 run 3:  5:52  up 1 day, 18:25, 1 user, load averages: 11.31 19.22 29.85
+05:57:36 windows after run 3: 
+05:57:39 sightglass copy stopped by pid; its preferences and lock removed

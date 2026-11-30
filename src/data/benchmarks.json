@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "machine": "MacBook Pro (Mac15,6), Apple M3 Pro, 11 cores, 18 GB, macOS 27.2.1 (26B131), on AC power",
-  "conditions": "The Mac was busy: other development work (builds and tests) ran throughout, and the 1-minute load average ranged from about 17 to 55 during the runs. Figures on a quiet Mac may be lower.",
+  "conditions": "The Mac was busy: other development work (builds and tests) ran throughout, and the 1-minute load average ranged from about 2 to 68 during the runs. Figures on a quiet Mac may be lower.",
   "method": "benchmarks/measure-monitor.sh: CPU is the change in the process's CPU time (user + system, from ps) over the wall time, as a share of one core; memory is the peak physical footprint from footprint(1), read every 10 s. Three consecutive five-minute windows per app, starting 30 s after launch.",
   "apps": [
     {
@@ -98,7 +98,7 @@
       "app": "AirStats",
       "name": "AirStats",
       "version": "1.6",
-      "settings": "Default settings (the owner's preferences were moved aside, then restored), menu bar only, no window open. 1.6 is the installed version; 1.7 is the latest.",
+      "settings": "Not its defaults: AirStats keeps its settings in its own settings.json, which was not moved aside, so it ran with the Mac owner's settings: three menu bar items (CPU and memory as bars, network as text), 2 s updates. Menu bar only, no window open. 1.6 is the installed version; 1.7 is the latest.",
       "kind": "alternative",
       "runs": [
         {
@@ -273,6 +273,51 @@
       "peakMB": 93,
       "loadMin": 1.89,
       "loadMax": 3.66
+    },
+    {
+      "app": "Sightglass",
+      "name": "Sightglass",
+      "version": "0.1.0-beta.2 + main (df6fc92)",
+      "settings": "Default settings: Efficient mode, the combined menu bar item only, no window open. A renamed copy (own bundle identifier and preferences, first-run screen marked done) started with --no-history so it could not touch the owner's history file; recording history adds about 0.2 points of CPU in the project's own measurement, so this is a slight under-count. Stopped by its pid.",
+      "kind": "own",
+      "runs": [
+        {
+          "label": "Sightglass run 1",
+          "app": "Sightglass",
+          "start": "2026-11-30T02:12:28Z",
+          "seconds": 303,
+          "cpu": 0.46,
+          "peakMB": 20,
+          "load1Start": 21.82,
+          "load1End": 48.5
+        },
+        {
+          "label": "Sightglass run 2",
+          "app": "Sightglass",
+          "start": "2026-11-30T02:17:31Z",
+          "seconds": 302,
+          "cpu": 0.46,
+          "peakMB": 20,
+          "load1Start": 48.5,
+          "load1End": 11.31
+        },
+        {
+          "label": "Sightglass run 3",
+          "app": "Sightglass",
+          "start": "2026-11-30T02:22:33Z",
+          "seconds": 303,
+          "cpu": 0.48,
+          "peakMB": 20,
+          "load1Start": 11.31,
+          "load1End": 6.43
+        }
+      ],
+      "cpuMedian": 0.46,
+      "cpuMin": 0.46,
+      "cpuMax": 0.48,
+      "peakMB": 20,
+      "loadMin": 11.31,
+      "loadMax": 48.5
     }
   ]
 }

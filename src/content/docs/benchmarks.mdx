@@ -60,13 +60,15 @@ What cannot be checked independently without `sudo`: temperatures, fans and syst
 
 ## Other monitors, measured on the same Mac
 
-Of the monitors this comparison covers, these were already installed on the Mac used for these runs: **Stats**, **AirStats**, **htop** and Apple's **Activity Monitor**. Nothing was installed for the comparison. htop runs in a terminal and Activity Monitor is a window app, so their rows compare with an open window, not with a menu bar item. Each was measured with [`benchmarks/measure-monitor.sh`](https://github.com/lvlohammadi/sightglass-site/blob/main/benchmarks/measure-monitor.sh), the same method as Sightglass's own script, in its default settings.
+Of the monitors this comparison covers, these were already installed on the Mac used for these runs: **Stats**, **AirStats**, **htop** and Apple's **Activity Monitor**. Nothing was installed for the comparison. htop runs in a terminal and Activity Monitor is a window app, so their rows compare with an open window, not with a menu bar item. Each was measured, and Sightglass with them, with [`benchmarks/measure-monitor.sh`](https://github.com/lvlohammadi/sightglass-site/blob/main/benchmarks/measure-monitor.sh), the same method as Sightglass's own script, in its default settings except where the table says otherwise.
+
+<Aside type="caution" title="Read these numbers with their conditions">
+These runs were on 2026-11-30 while the Mac was busy with other development work; the 1-minute load average was between about 2 and 68 across the runs. Sightglass's published figures above were taken on other days at loads of 2.6 to 6.1. The two sets are therefore **not directly comparable**: a busy Mac makes every app's own cost noisier and usually higher. Sightglass's own row, first in the table below, was measured the same way on the same Mac the same night, in its default state; compare it with the others with their load averages in view. A repeat on a quiet Mac is still to be done.
+</Aside>
 
 <BenchTable />
 
-<Aside type="caution" title="Read these numbers with their conditions">
-These runs were on 2026-11-30 while the Mac was busy with other development work; the 1-minute load average was between about 17 and 55. Sightglass's published figures above were taken on other days at loads of 2.6 to 6.1. The two sets are therefore **not directly comparable**: a busy Mac makes every app's own cost noisier and usually higher. The same-conditions Sightglass rows are the owner's copy in Balanced mode with a window open, which is not its default. A comparison on a quiet Mac, with every app including Sightglass in its default state, is still to be done.
-</Aside>
+
 
 **Not measured:** iStat Menus and MenuMeters (not installed on this Mac, and nothing was installed for this page). Their cost is unknown here; the feature comparison below uses their own documentation only.
 

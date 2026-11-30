@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 // Keep personal paths out of the published raw files.
 for (const f of ['benchmarks/results/raw.txt', 'benchmarks/results/run.log']) {
-  const t = fs.readFileSync(f, 'utf8').replace(/\/Users\/[^/ ]+\/Applications\//g, '~/Applications/').replace(/to \/Users\/\S.*?\.plist/g, 'to a private backup file');
+  const t = fs.readFileSync(f, 'utf8').replace(/\/Users\/[^/ ]+\/Applications\//g, '~/Applications/').replace(/to \/Users\/\S.*?\.plist/g, 'to a private backup file').replace(/\/private\/tmp\/\S*?\/(SightglassBench\.app)/g, 'a-temporary-folder/$1');
   fs.writeFileSync(f, t);
 }
 

@@ -33,7 +33,7 @@ await sleep(2500);
 const H = (await send('Runtime.evaluate', { expression: 'document.documentElement.scrollHeight', returnByValue: true })).result.value;
 // Capture one viewport at a time after scrolling to it, as a visitor would see it; sticky
 // bars are taken out of the flow so they appear once, at the top.
-await send('Runtime.evaluate', { expression: `document.head.insertAdjacentHTML('beforeend', '<style>.top, header.header { position: absolute !important; }</style>'); 1` });
+await send('Runtime.evaluate', { expression: `document.head.insertAdjacentHTML('beforeend', '<style>.top, header.header, .sidebar-pane, .right-sidebar { position: absolute !important; }</style>'); 1` });
 const IH = (await send('Runtime.evaluate', { expression: 'window.innerHeight', returnByValue: true })).result.value;
 const strips = [];
 for (let y = 0; y < H; y += IH) {

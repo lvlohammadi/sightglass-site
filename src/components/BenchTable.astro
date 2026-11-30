@@ -1,7 +1,7 @@
 ---
 import data from '../data/benchmarks.json';
 const base = import.meta.env.BASE_URL;
-const alts = data.apps.filter((a) => a.kind === 'alternative');
+const alts = [...data.apps.filter((a) => a.kind === 'own'), ...data.apps.filter((a) => a.kind === 'alternative')];
 const ctx = data.apps.filter((a) => a.kind === 'context');
 const f = (n: number) => n.toFixed(2);
 ---
@@ -9,7 +9,7 @@ const f = (n: number) => n.toFixed(2);
   <thead><tr><th>App and version</th><th>CPU, share of one core<br />(median of 3 runs, range)</th><th>Peak footprint</th><th>Load average during runs</th><th>Settings</th></tr></thead>
   <tbody>
     {alts.map((a) => (
-      <tr>
+      <tr class:list={[{ own: a.kind === 'own' }]}>
         <td><strong>{a.name}</strong><br /><span class="sg-dim">{a.version}</span></td>
         <td><strong>{f(a.cpuMedian)}%</strong><br /><span class="sg-dim">{f(a.cpuMin)}–{f(a.cpuMax)}%</span></td>
         <td>{Math.round(a.peakMB)} MB</td>
@@ -43,4 +43,4 @@ const f = (n: number) => n.toFixed(2);
     </tbody>
   </table>
 </details>
-<style>.sg-dim { color: var(--sg-text2); font-size: 0.85em; }</style>
+<style>tr.own td { background: var(--sg-card-strong); } .sg-dim { color: var(--sg-text2); font-size: 0.85em; }</style>
