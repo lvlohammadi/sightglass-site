@@ -183,6 +183,96 @@
       "peakMB": 49,
       "loadMin": 25.04,
       "loadMax": 67.96
+    },
+    {
+      "app": "htop",
+      "name": "htop",
+      "version": "3.4.1 (Homebrew)",
+      "settings": "Default settings (no htoprc), running in a pseudo-terminal of 80 × 24, default delay of 1.5 s. A terminal app: compare it with an open window, not with a menu bar item.",
+      "kind": "alternative",
+      "runs": [
+        {
+          "label": "htop run 1",
+          "app": "htop",
+          "start": "2026-11-29T22:38:19Z",
+          "seconds": 303,
+          "cpu": 0.24,
+          "peakMB": 7.6,
+          "load1Start": 18.8,
+          "load1End": 14.13
+        },
+        {
+          "label": "htop run 2",
+          "app": "htop",
+          "start": "2026-11-29T22:43:22Z",
+          "seconds": 301,
+          "cpu": 0.37,
+          "peakMB": 7.5,
+          "load1Start": 14.13,
+          "load1End": 2.96
+        },
+        {
+          "label": "htop run 3",
+          "app": "htop",
+          "start": "2026-11-29T22:48:23Z",
+          "seconds": 302,
+          "cpu": 0.48,
+          "peakMB": 7.5,
+          "load1Start": 2.96,
+          "load1End": 2.84
+        }
+      ],
+      "cpuMedian": 0.37,
+      "cpuMin": 0.24,
+      "cpuMax": 0.48,
+      "peakMB": 7.6,
+      "loadMin": 2.96,
+      "loadMax": 18.8
+    },
+    {
+      "app": "Activity Monitor",
+      "name": "Activity Monitor",
+      "version": "included with macOS 27.2.1",
+      "settings": "Default settings (preferences moved aside, then restored), its window open on the CPU tab, in the background. A window app: compare it with an open window, not with a menu bar item.",
+      "kind": "alternative",
+      "runs": [
+        {
+          "label": "Activity Monitor run 1",
+          "app": "Activity Monitor",
+          "start": "2026-11-29T22:54:00Z",
+          "seconds": 302,
+          "cpu": 4.17,
+          "peakMB": 93,
+          "load1Start": 2.67,
+          "load1End": 2.36
+        },
+        {
+          "label": "Activity Monitor run 2",
+          "app": "Activity Monitor",
+          "start": "2026-11-29T22:59:02Z",
+          "seconds": 303,
+          "cpu": 4.15,
+          "peakMB": 93,
+          "load1Start": 2.36,
+          "load1End": 1.89
+        },
+        {
+          "label": "Activity Monitor run 3",
+          "app": "Activity Monitor",
+          "start": "2026-11-29T23:04:05Z",
+          "seconds": 303,
+          "cpu": 4.15,
+          "peakMB": 93,
+          "load1Start": 1.89,
+          "load1End": 3.66
+        }
+      ],
+      "cpuMedian": 4.15,
+      "cpuMin": 4.15,
+      "cpuMax": 4.17,
+      "peakMB": 93,
+      "loadMin": 1.89,
+      "loadMax": 3.66
     }
   ]
 }

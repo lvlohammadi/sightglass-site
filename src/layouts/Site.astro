@@ -11,11 +11,12 @@ const { title, description } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const nav = [
+  { href: `${base}features/`, label: 'Features' },
   { href: `${base}install/`, label: 'Install' },
   { href: `${base}tutorials/`, label: 'Tutorials' },
-  { href: `${base}features/`, label: 'Features' },
   { href: `${base}docs/`, label: 'Docs' },
   { href: `${base}benchmarks/`, label: 'Benchmarks' },
+  { href: `${base}pricing/`, label: 'Pricing' },
 ];
 ---
 <!doctype html>
@@ -67,12 +68,13 @@ const nav = [
       <div class="wrap foot-inner">
         <div class="foot-brand">
           <a class="brand" href={base}><Glyph size={22} /><span>Sightglass</span></a>
-          <p>A macOS menu bar monitor. Free and open source under the MIT licence. No telemetry.</p>
+          <p>See what your Mac is doing, and who is doing it. Private by design, light by measurement, free under the MIT licence.</p>
         </div>
         <nav aria-label="Footer" class="foot-cols">
           <div><h2>Get it</h2><ul>
             <li><a href={`${base}download/`}>Download</a></li>
             <li><a href={`${base}install/`}>Install</a></li>
+            <li><a href={`${base}pricing/`}>Pricing: free</a></li>
             <li><a href={`${base}changelog/`}>Changelog</a></li>
           </ul></div>
           <div><h2>Learn</h2><ul>

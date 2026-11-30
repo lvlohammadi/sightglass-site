@@ -47,6 +47,7 @@ export default defineConfig({
             { label: 'Download', link: '/download/' },
             { label: 'Features', link: '/features/' },
             { label: 'Benchmarks and comparison', link: '/benchmarks/' },
+            { label: 'Pricing', link: '/pricing/' },
           ],
         },
         { label: 'Tutorials', items: [{ label: 'All tutorials', link: '/tutorials/' }, { autogenerate: { directory: 'tutorials' } }] },

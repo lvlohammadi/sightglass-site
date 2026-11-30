@@ -2,6 +2,12 @@
 // src/data/benchmarks.json for the Benchmarks page. Run: node benchmarks/summarise.mjs
 import fs from 'node:fs';
 
+// Keep personal paths out of the published raw files.
+for (const f of ['benchmarks/results/raw.txt', 'benchmarks/results/run.log']) {
+  const t = fs.readFileSync(f, 'utf8').replace(/\/Users\/[^/ ]+\/Applications\//g, '~/Applications/').replace(/to \/Users\/\S.*?\.plist/g, 'to a private backup file');
+  fs.writeFileSync(f, t);
+}
+
 const unq = (v) => v.replace(/\\(.)/g, '$1').replace(/^'|'$/g, '');
 const runs = fs.readFileSync('benchmarks/results/raw.txt', 'utf8').trim().split('\n').map((line) => {
   const o = {};

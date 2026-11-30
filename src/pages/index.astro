@@ -2,280 +2,289 @@
 import Site from '../layouts/Site.astro';
 import Shot from '../components/Shot.astro';
 import Glyph from '../components/Glyph.astro';
+import Pricing from '../components/Pricing.astro';
 import { brew, latest, latestZip, version, mb, repo } from '../data/site.mjs';
 const base = import.meta.env.BASE_URL;
 const published = new Date(latest.published).toISOString().slice(0, 10);
 ---
-<Site title="Sightglass: see what your Mac is doing, and who is doing it" description="Sightglass is a free, open-source menu bar monitor for Apple silicon Macs. Every figure names who is using the Mac and why. No telemetry.">
+<Site title="Sightglass: see what your Mac is doing, and who is doing it" description="Sightglass is a menu bar monitor for Apple silicon Macs. Private by design, light by measurement, free under the MIT licence. Every figure names who is using the Mac.">
+
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <p class="wordmark"><Glyph size={44} class="mark" /><span>Sightglass</span></p>
-      <p class="eyebrow">Free and open source · macOS menu bar monitor</p>
+    <div class="wrap narrow-wrap">
+      <p class="wordmark"><Glyph size={30} class="mark" /><span>Sightglass</span></p>
       <h1 id="hero-title">See what your Mac is doing, and who is doing it.</h1>
-      <p class="lede">A menu bar monitor for Apple silicon Macs that names the owner behind every figure: the app with its helpers, the coding agent, the container runtime or the model server. When the Mac is slow, hot, draining or filling up, it can say why, from measured facts.</p>
+      <p class="lede">A menu bar monitor for Apple silicon that names the owner behind every figure. Private by design. Light by measurement. Free for good.</p>
       <div class="cta">
-        <a class="btn" href={latestZip.url}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
-          Download {version}
-        </a>
-        <div class="cmd">
-          <code id="brew-cmd">{brew}</code>
-          <button class="copy noscript-hide" type="button" data-copy="brew-cmd" aria-label="Copy the Homebrew command">Copy</button>
-        </div>
+        <a class="btn" href={latestZip.url}>Download {version}</a>
+        <a class="btn btn-quiet" href={`${base}install/`}>Install guide</a>
       </div>
-      <p class="cta-meta">Pre-release, {published} · {mb(latestZip.size)} zip · macOS 27 or later on Apple silicon · signed ad hoc, so the first open needs <a href={`${base}install/#first-open`}>one approval</a>. Homebrew builds it on your Mac instead.</p>
+      <div class="cmd-row">
+        <div class="cmd"><code id="brew-cmd">{brew}</code><button class="copy noscript-hide" type="button" data-copy="brew-cmd" aria-label="Copy the Homebrew command">Copy</button></div>
+      </div>
+      <p class="cta-meta">Free · macOS 27 or later on Apple silicon · pre-release, {published} · {mb(latestZip.size)}</p>
     </div>
     <div class="hero-shot">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset={`${base}img/hero-panel-dark-sm.webp 1000w, ${base}img/hero-panel-dark.webp 2000w`} sizes="(min-width: 1180px) 1116px, 100vw" />
-        <img src={`${base}img/hero-panel-light.webp`} srcset={`${base}img/hero-panel-light-sm.webp 1000w, ${base}img/hero-panel-light.webp 2000w`} sizes="(min-width: 1180px) 1116px, 100vw"
+        <source media="(prefers-color-scheme: dark)" srcset={`${base}img/hero-panel-dark-sm.webp 1000w, ${base}img/hero-panel-dark.webp 2000w`} sizes="(min-width: 1240px) 1176px, 100vw" />
+        <img src={`${base}img/hero-panel-light.webp`} srcset={`${base}img/hero-panel-light-sm.webp 1000w, ${base}img/hero-panel-light.webp 2000w`} sizes="(min-width: 1240px) 1176px, 100vw"
           width="2000" height="1067" fetchpriority="high" decoding="async"
-          alt="The Sightglass menu bar item and its This Mac panel: CPU 31%, memory 69% under normal pressure, GPU 23%, network 298 KB/s down, and the apps using the CPU, with Xcode first at 82.4%." />
+          alt="The Sightglass menu bar item and its This Mac panel: CPU, memory under normal pressure, GPU and network, and the apps using the CPU, Xcode first." />
       </picture>
     </div>
   </section>
 
-  <section class="facts" aria-label="At a glance">
-    <ul class="wrap">
-      <li><strong>Apple silicon, macOS 27</strong>Built for arm64 only. Intel Macs and older macOS are not supported.</li>
-      <li><strong>0.21% of one core</strong>Its own cost with only the menu bar showing, measured at 0.1.0-beta.2.</li>
-      <li><strong>No telemetry</strong>Nothing leaves the Mac unless you switch a connection on. One is on: the update check.</li>
-      <li><strong>MIT, no dependencies</strong>Swift and Apple's frameworks only. Read it, build it, change it.</li>
-    </ul>
+  <section class="pillars" aria-label="Three things Sightglass stands for">
+    <div class="wrap pillars-grid">
+      <a class="pillar" href="#private">
+        <span class="p-num">0</span><span class="p-unit">telemetry</span>
+        <h2>Private by design.</h2>
+        <p>Nothing leaves your Mac unless you switch it on. No account, no analytics.</p>
+      </a>
+      <a class="pillar" href="#light">
+        <span class="p-num">0.21<small>%</small></span><span class="p-unit">of one core</span>
+        <h2>Light by measurement.</h2>
+        <p>Its own cost with only the menu bar showing, measured and published per release.</p>
+      </a>
+      <a class="pillar" href="#free">
+        <span class="p-num">$0</span><span class="p-unit">MIT licence</span>
+        <h2>Free for good.</h2>
+        <p>Every feature, every Mac, personal or commercial. One plan, and it is free.</p>
+      </a>
+    </div>
   </section>
 
-  <section class="section" id="menu-bar" aria-labelledby="s-menu">
+  <section class="tile" id="private" aria-labelledby="t-private">
     <div class="wrap">
-      <p class="label"><i></i>Menu bar first</p>
-      <h2 id="s-menu">Every module, one click from the menu bar.</h2>
-      <p class="intro">One combined item shows the glyph, a bar per CPU core, memory's composition and a minute of network. Click any part and its full panel opens under it. Turn on an item per module if you prefer, and pin any module panel as a small floating window. The main window is a larger view of the same things, never a requirement.</p>
-      <ul class="modules">
-        <li style="--hue: var(--sg-cpu)"><b>CPU and GPU</b><span>Load per core, performance cores first, and who is using it.</span></li>
-        <li style="--hue: var(--sg-memory)"><b>Memory</b><span>Composition, pressure, swap and who holds it.</span></li>
-        <li style="--hue: var(--sg-network)"><b>Network</b><span>Rates, link quality, and traffic by app and site.</span></li>
-        <li style="--hue: var(--sg-disk)"><b>Disk</b><span>Volumes, reads and writes, and who is writing.</span></li>
-        <li style="--hue: var(--sg-power)"><b>Power and heat</b><span>Battery, system power, temperatures and fans, read only.</span></li>
-        <li style="--hue: var(--sg-gpu)"><b>Developer</b><span>Worktrees, agents, containers and ports.</span></li>
-        <li style="--hue: var(--sg-accent)"><b>AI</b><span>Coding-tool limits, local models and agents now.</span></li>
-      </ul>
-      <div class="wide-shot reveal">
-        <Shot name="modules" alt="Seven Sightglass module panels side by side, each opened from its own menu bar item." sizes="(min-width: 1180px) 1116px, 100vw" />
+      <header class="tile-head">
+        <p class="eyebrow" style="--hue: var(--sg-ok)">Private</p>
+        <h2 id="t-private">Nothing leaves your Mac<br class="br" /> unless you say so.</h2>
+        <p class="sub">Measurements, history, settings and the names of the sites you visit stay on this Mac. Every connection to another machine is listed, has its own switch, and starts off, except one: the daily check for a new release.</p>
+      </header>
+      <div class="proof">
+        <div><b>0</b><span>telemetry, analytics or crash uploads</span></div>
+        <div><b>0</b><span>accounts or sign-ins</span></div>
+        <div><b>1</b><span>connection on by default: the update check, which downloads nothing</span></div>
+        <div><b>0</b><span>files deleted on its own. It suggests; you confirm</span></div>
       </div>
-      <a class="more" href={`${base}tutorials/menu-bar/`}>Set up the menu bar</a>
-    </div>
-  </section>
-
-  <section class="section" id="attribution" aria-labelledby="s-who">
-    <div class="wrap split">
-      <div>
-        <p class="label"><i style="--hue: var(--sg-cpu)"></i>Attribution</p>
-        <h2 id="s-who">Who is using the Mac, and why.</h2>
-        <p class="intro">A list of processes says <code>node</code>. Sightglass says which agent session, worktree or app it belongs to, and adds it up.</p>
-        <ul class="points">
-          <li><strong>One owner per process.</strong> An app with all its helpers, a coding-agent session, a container runtime, a model server or macOS itself. Panels, the main window and the command line use the same table, so they never disagree.</li>
-          <li><strong>Nothing hidden in the totals.</strong> What cannot be read without elevated access is shown as <em>Kernel and other accounts</em>: the measured total minus every listed owner, not a guess.</li>
-          <li><strong>Three value states.</strong> A figure is measured, estimated (marked ≈) or unavailable (a dash, never a zero).</li>
-          <li><strong>Why.</strong> “Why is it slow?”, “hot?”, “draining?”, “filling?” Each answer is a chain of measured facts with their numbers and times, built by fixed rules over recorded history. When the data does not support an answer, it says so.</li>
-          <li><strong>Normal for this Mac.</strong> Graphs carry a band of the usual range for that hour on this machine, and Lens (⌃⌥⌘L) shows the app in front against its own usual.</li>
+      <div class="two">
+        <ul class="conns" aria-label="Outbound connections and their defaults">
+          <li><b>Update check</b><small>api.github.com, once a day</small><span class="state on">On</span></li>
+          <li><b>Public address lookup</b><small>A service you choose</small><span class="state">Off</span></li>
+          <li><b>AI provider status pages</b><small>Public status pages</small><span class="state">Off</span></li>
+          <li><b>Codex live limits</b><small>Your <code>codex</code> asks its own service</small><span class="state">Off</span></li>
+          <li><b>Claude Code live limits</b><small>A status line; no connection of its own</small><span class="state">Off</span></li>
+          <li><b>Speed test</b><small>Apple's <code>networkQuality</code></small><span class="state ask">On request</span></li>
         </ul>
-        <a class="more" href={`${base}tutorials/find-what-is-slowing-the-mac/`}>Find what is slowing the Mac</a>
-      </div>
-      <div class="reveal">
-        <Shot name="feature-lens" alt="Lens over Xcode: CPU 82.4%, memory 2.7 GB, energy 2.1 W, and a chip that says Higher than usual." sizes="(min-width: 960px) 560px, 100vw" />
-        <div style="margin-top: 20px"><Shot name="area-insights" alt="The Insights area: Why buttons for slow, hot, battery and disk, a Possible leak finding for Safari with its numbers, and the rule switches." sizes="(min-width: 960px) 560px, 100vw" /></div>
+        <div class="facts-list">
+          <h3>What it is, exactly</h3>
+          <ul>
+            <li><strong>Runs as you, with no administrator rights.</strong> Other processes are read through public, unprivileged calls; sensors are read, never written.</li>
+            <li><strong>Hardened runtime, one entitlement.</strong> Location, used only so macOS will name the Wi-Fi network. Your location is never read.</li>
+            <li><strong>Not sandboxed, and why.</strong> The process table and the sensors it measures cannot be read from inside the App Sandbox.</li>
+            <li><strong>Open to inspection.</strong> Every line is public under the MIT licence, with no third-party code to audit.</li>
+            <li><strong>Signed ad hoc, not notarised by Apple.</strong> The project has no Apple Developer membership, so a downloaded copy needs one approval on first open. Homebrew and source builds are compiled on your Mac and open directly.</li>
+          </ul>
+          <a class="more" href={`${base}tutorials/privacy-settings/`}>Every connection and permission</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="developer" aria-labelledby="s-dev">
+  <section class="tile alt" id="light" aria-labelledby="t-light">
     <div class="wrap">
-      <p class="label"><i style="--hue: var(--sg-gpu)"></i>Developer tools</p>
-      <h2 id="s-dev">Your worktrees, agents and containers, in one place.</h2>
-      <div class="split">
-        <ul class="points" style="--hue: var(--sg-gpu)">
-          <li><strong>Git worktrees</strong> with changes, ahead and behind as of the last fetch (Sightglass never fetches), whether the branch is merged, size on disk and what is running in each.</li>
-          <li><strong>Coding agents</strong>: Claude Code, Codex, Gemini CLI, Cursor Agent, Aider and opencode, each session with its processes, CPU, memory, energy and an estimate of working or waiting.</li>
-          <li><strong>Containers</strong> from Docker Desktop, OrbStack, Colima, Rancher Desktop and Podman, figured as <code>docker stats</code> figures them, plus the runtime's own cost on the Mac.</li>
-          <li><strong>Listening ports</strong> with the process and the owner behind each, and whether it is reachable from the network.</li>
-        </ul>
-        <ul class="points" style="--hue: var(--sg-gpu)">
-          <li><strong>Receipts</strong> for builds, tests, installs and agent sessions: duration, core time, peak memory, energy and bytes written, beside the previous similar run.</li>
-          <li><strong>Reclaim disk safely.</strong> Caches are cleaned only with the tool's own command; dependency folders go to the Bin only when a lockfile can rebuild them and nothing is using them. Every action is shown in full and waits for your confirmation. It never deletes by itself.</li>
-        </ul>
+      <header class="tile-head">
+        <p class="eyebrow" style="--hue: var(--sg-power)">Light</p>
+        <h2 id="t-light">Measured, not promised.</h2>
+        <p class="sub">A monitor should never be what slows the Mac down. Sightglass reads only what is on screen, redraws only what changed, and publishes its own cost with the method, every release.</p>
+      </header>
+      <div class="proof">
+        <div><b>0.21<small>%</small></b><span>of one core, menu bar only, Efficient mode (the default)</span></div>
+        <div><b>21<small> MB</small></b><span>peak memory footprint in the same run</span></div>
+        <div><b>4.79<small>%</small></b><span>with the main window open, 62 MB</span></div>
+        <div class="warn"><b>3.45<small>%</small></b><span>with the CPU panel pinned: over its 2% budget, being re-measured</span></div>
       </div>
       <div class="wide-shot reveal">
-        <Shot name="developer-ai" alt="The Developer area with worktrees, agent sessions, containers and listening ports, beside the Developer and AI panels." sizes="(min-width: 1180px) 1116px, 100vw" />
+        <Shot name="menu-bar" alt="Sightglass menu bar items in several styles: the glyph, per-core bars, memory segments and a network graph, then module values." sizes="(min-width: 1240px) 1176px, 100vw" />
       </div>
-      <a class="more" href={`${base}tutorials/developer-workflow/`}>The developer workflow, step by step</a>
+      <p class="footnote">Five minutes per state at 0.1.0-beta.2 (commit 0b35681) on a MacBook Pro with M3 Pro, 18 GB, macOS 27.2.1, on AC power. CPU time from <code>ps</code>, footprint from <code>footprint(1)</code>. A later series put the pinned CPU panel between 1.86% and 3.46% on a busy Mac; whether it meets its budget is open. Not yet measured on battery or other chips. Three performance modes (Efficient, Balanced, Detailed) and per-module rates let you trade detail for cost. <a href={`${base}benchmarks/`}>Benchmarks and method</a></p>
     </div>
   </section>
 
-  <section class="section" id="ai" aria-labelledby="s-ai">
-    <div class="wrap split flip">
+  <section class="tile" id="free" aria-labelledby="t-free">
+    <div class="wrap two two-center">
       <div>
-        <p class="label"><i style="--hue: var(--sg-gpu)"></i>AI</p>
-        <h2 id="s-ai">Plan limits, local models and the agents running now.</h2>
-        <ul class="points" style="--hue: var(--sg-gpu)">
-          <li><strong>Coding-tool limits</strong> for Claude Code and Codex: the share of each window used and the countdown to its reset, with a chip that says where the figure came from. A stale figure is shown as stale, never as current.</li>
-          <li><strong>Token counts</strong> from this Mac's own logs, always marked ≈ because the plan counts other devices too. Message content is never read.</li>
-          <li><strong>Local model servers</strong> (Ollama, LM Studio, MLX, llama.cpp, any OpenAI-compatible server): loaded models, memory held, the server's own cost, and a speed test when you press it. Only this Mac is contacted.</li>
-          <li><strong>Live limits are off by default.</strong> Turning one on is a choice with a stated effect; the tutorial says exactly what changes.</li>
-        </ul>
+        <p class="eyebrow">Open source</p>
+        <h2 id="t-free" class="left">Free. Every feature.<br class="br" /> Every Mac.</h2>
+        <p class="sub left">MIT licensed, with no paid tier, no trial and no account. Use it at home or across a company; read the code, change it, ship your own build. Issues and contributions are welcome on GitHub.</p>
+        <div class="proof proof-tight">
+          <div><b>$0</b><span>forever, personal or commercial</span></div>
+          <div><b>0</b><span>third-party dependencies</span></div>
+          <div><b>3</b><span>commands to build it yourself</span></div>
+        </div>
+        <a class="more" href={`${base}pricing/`}>Pricing</a>
+      </div>
+      <pre class="term reveal" aria-label="Build Sightglass from source"><span class="p">$</span> git clone https://github.com/lvlohammadi/sightglass.git
+<span class="p">$</span> cd sightglass
+<span class="p">$</span> make app
+<span class="c">  build/Sightglass.app, signed and checked</span></pre>
+    </div>
+  </section>
+
+  <section class="tile alt" id="attribution" aria-labelledby="t-who">
+    <div class="wrap">
+      <header class="tile-head">
+        <p class="eyebrow" style="--hue: var(--sg-cpu)">Attribution</p>
+        <h2 id="t-who">Not just how busy. Who.</h2>
+        <p class="sub">A process list says <code>node</code>. Sightglass says which app, coding agent, container runtime or model server it belongs to, and adds it up. What it cannot read is shown as a remainder, never hidden. When the Mac is slow, hot, draining or filling, it answers why with measured facts.</p>
+      </header>
+      <div class="pair reveal">
+        <Shot name="panel-cpu" class="framed" alt="The CPU panel: total, user, system and idle, the core map, and the apps using the CPU." sizes="(min-width: 760px) 560px, 100vw" />
+        <Shot name="area-insights" class="framed" alt="The Insights area: Why buttons for slow, hot, battery and disk, and a finding with its numbers." sizes="(min-width: 760px) 560px, 100vw" />
+      </div>
+      <a class="more center" href={`${base}tutorials/find-what-is-slowing-the-mac/`}>Find what is slowing the Mac</a>
+    </div>
+  </section>
+
+  <section class="tile" id="menu-bar" aria-labelledby="t-menu">
+    <div class="wrap">
+      <header class="tile-head">
+        <p class="eyebrow" style="--hue: var(--sg-memory)">Menu bar</p>
+        <h2 id="t-menu">Everything, one click away.</h2>
+        <p class="sub">CPU and GPU, memory, network, disk, power and heat, developer tools and AI: each has its own panel under the menu bar, and any panel can float above your work. The main window is there when you want more room.</p>
+      </header>
+      <div class="wide-shot reveal">
+        <Shot name="modules" alt="Seven Sightglass module panels side by side, each opened from the menu bar." sizes="(min-width: 1240px) 1176px, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="tile alt" id="developer" aria-labelledby="t-dev">
+    <div class="wrap">
+      <header class="tile-head">
+        <p class="eyebrow" style="--hue: var(--sg-gpu)">Developer tools</p>
+        <h2 id="t-dev">Your worktrees, agents and containers, accounted for.</h2>
+        <p class="sub">Git worktrees with what runs in each, coding-agent sessions, containers and listening ports, receipts for every build, and disk reclaimed safely: caches through each tool's own command, nothing removed without your confirmation.</p>
+      </header>
+      <div class="wide-shot reveal">
+        <Shot name="developer-ai" alt="The Developer area with worktrees, agent sessions, containers and ports, beside the Developer and AI panels." sizes="(min-width: 1240px) 1176px, 100vw" />
+      </div>
+      <a class="more center" href={`${base}tutorials/developer-workflow/`}>The developer workflow</a>
+    </div>
+  </section>
+
+  <section class="tile" id="ai" aria-labelledby="t-ai">
+    <div class="wrap two two-center flip">
+      <div>
+        <p class="eyebrow" style="--hue: var(--sg-gpu)">AI</p>
+        <h2 id="t-ai" class="left">See your limits before you reach them.</h2>
+        <p class="sub left">Plan limits and resets for Claude Code and Codex, token counts from your own logs, local models on Ollama, LM Studio, MLX and llama.cpp, and the agents running now. Only this Mac is contacted unless you switch a live source on.</p>
         <a class="more" href={`${base}tutorials/ai-usage-and-limits/`}>AI usage and limits</a>
       </div>
-      <div class="narrow-shot reveal">
-        <Shot name="panel-ai" alt="The AI panel: Claude Code at 38% of its five-hour window with 2 h 10 m to reset, Codex, Cursor with no local limit, two local models on Ollama, and two agents running." sizes="420px" />
-      </div>
+      <div class="reveal"><Shot name="panel-ai" class="framed narrow-img" alt="The AI panel: coding-tool limits with countdowns, local models and agents now." sizes="420px" /></div>
     </div>
   </section>
 
-  <section class="section" id="network" aria-labelledby="s-net">
-    <div class="wrap split">
+  <section class="tile alt" id="network" aria-labelledby="t-net">
+    <div class="wrap two two-center">
       <div>
-        <p class="label"><i style="--hue: var(--sg-network)"></i>Network</p>
-        <h2 id="s-net">Which app, and which site, is using the network.</h2>
-        <ul class="points" style="--hue: var(--sg-network)">
-          <li><strong>By app and by site</strong>, live and for today, the week and the month. Open an app to see its sites, or a site to see its apps.</li>
-          <li><strong>Names only from this Mac.</strong> A site is named from <code>/etc/hosts</code> or a name Sightglass itself resolved, never by reverse DNS, and site names never leave the Mac. Site history can be kept for 24 hours, 7 or 30 days, or not at all.</li>
-          <li><strong>Honest totals.</strong> Flows of your own processes are attributed; what cannot be (root, other accounts, Network.framework's user-space stack) is shown as <em>not attributed</em>.</li>
-          <li><strong>Link quality</strong>: latency, jitter and loss to your router while the panel is open, and Apple's <code>networkQuality</code> speed test only when you press Run test.</li>
-        </ul>
+        <p class="eyebrow" style="--hue: var(--sg-network)">Network</p>
+        <h2 id="t-net" class="left">Traffic, by app and by site.</h2>
+        <p class="sub left">Which app is using the network, and which sites it talks to, live and for the day, week and month. Names come only from this Mac, never from reverse lookups, and never leave it. Link quality and a speed test, when you ask.</p>
         <a class="more" href={`${base}tutorials/network-by-app-and-site/`}>Find who is using the network</a>
       </div>
-      <div class="reveal">
-        <Shot name="area-network" alt="The Network area: Safari, Music, Docker, Xcode, Claude Code and Mail by today's traffic, with quality, speed, usage, link and interface cards." sizes="(min-width: 960px) 560px, 100vw" />
-      </div>
+      <div class="reveal"><Shot name="panel-network" class="framed narrow-img" alt="The Network panel: rates, quality and speed, apps by traffic and link facts." sizes="420px" /></div>
     </div>
   </section>
 
-  <section class="section" id="history" aria-labelledby="s-hist">
+  <section class="tile" id="history" aria-labelledby="t-hist">
     <div class="wrap">
-      <p class="label"><i style="--hue: var(--sg-memory)"></i>History and Rewind</p>
-      <h2 id="s-hist">Go back to the moment it happened.</h2>
-      <p class="intro">Every panel keeps the last hour in memory, and Sightglass records up to a year on this Mac (90 days by default, capped at 200 MB). Hover a graph to see that moment and who was using the Mac then; drag to select a stretch; press play to replay the last hour at ×30 or ×120.</p>
+      <header class="tile-head">
+        <p class="eyebrow" style="--hue: var(--sg-memory)">History and Rewind</p>
+        <h2 id="t-hist">Go back to the moment it happened.</h2>
+        <p class="sub">Up to a year of history on your Mac. Hover any graph to see who was using it then, replay the last hour at thirty times speed, and keep a receipt of what a build cost.</p>
+      </header>
       <div class="pair reveal">
-        <Shot name="feature-rewind" alt="Rewind playing at 11:52:10, 37 minutes back: CPU 71%, memory 13.4 GB, power 38.5 W, and swift-build, Xcode and Safari as the busiest owners." caption="Rewind replays the whole machine, owners included." sizes="(min-width: 760px) 560px, 100vw" />
-        <Shot name="feature-receipt" alt="A receipt for swift build -c release: 4 m 12 s, about 23 m 32 s of core time, 6.4 GB peak memory, 2.3 Wh, 1.8 GB written, and +18% core time against the previous run." caption="A receipt says what a build cost, beside the last one." sizes="(min-width: 760px) 560px, 100vw" />
-      </div>
-      <a class="more" href={`${base}tutorials/rewind-and-share/`}>Rewind, export and share a stretch</a>
-    </div>
-  </section>
-
-  <section class="section" id="customise" aria-labelledby="s-cust">
-    <div class="wrap split flip">
-      <div>
-        <p class="label"><i style="--hue: var(--sg-disk)"></i>Make it yours</p>
-        <h2 id="s-cust">A menu bar and a panel you compose.</h2>
-        <ul class="points" style="--hue: var(--sg-disk)">
-          <li><strong>Eight cell styles</strong>: value, graph, bars, ring, split, segments, level and dot, with labels as text, icons or nothing, and colour as mono, tint or only for alerts.</li>
-          <li><strong>Grouped or separate items</strong>, with the gap, padding and width you want, and a live preview drawn by the same renderer as the menu bar.</li>
-          <li><strong>Up to 16 blocks</strong> in the combined panel: summaries, graphs over any range, owner lists, facts, the current finding. Module panels' sections can be hidden and reordered.</li>
-          <li><strong>Light and dark</strong>, palettes and figure fonts, all through the same tokens as the rest of the app.</li>
-        </ul>
-        <a class="more" href={`${base}tutorials/build-your-panel/`}>Build your own panel layout</a>
-      </div>
-      <div class="reveal">
-        <Shot name="styles" alt="A sheet of menu bar item styles and panel looks: the same figures drawn as values, graphs, bars, rings and segments." sizes="(min-width: 960px) 560px, 100vw" />
+        <Shot name="feature-rewind" class="framed" alt="Rewind replaying the last hour: CPU, memory, power, download and the busiest owners." sizes="(min-width: 760px) 560px, 100vw" />
+        <Shot name="feature-receipt" class="framed" alt="A receipt for a release build: duration, core time, peak memory, energy and bytes written, against the previous run." sizes="(min-width: 760px) 560px, 100vw" />
       </div>
     </div>
   </section>
 
-  <section class="section" id="privacy" aria-labelledby="s-priv">
-    <div class="wrap split">
-      <div>
-        <p class="label"><i style="--hue: var(--sg-ok)"></i>Privacy</p>
-        <h2 id="s-priv">No telemetry. Every connection has a switch.</h2>
-        <p class="intro">No analytics, no crash upload, no account and no server run by the project. Measurements, history, settings and site names stay on this Mac. Permissions are asked when a feature first needs one, never at launch.</p>
-        <a class="more" href={`${base}tutorials/privacy-settings/`}>Walk through the privacy settings</a>
-      </div>
-      <ul class="conns" aria-label="Outbound connections and their defaults in 0.1.0-beta.2">
-        <li><b>Update check</b><small>api.github.com, once a day. Shows that a release exists; downloads nothing.</small><span class="state on">On</span></li>
-        <li><b>Public address lookup</b><small>A service you choose, only after you choose it.</small><span class="state">Off</span></li>
-        <li><b>AI provider status pages</b><small>Public status pages, every 5 minutes while on.</small><span class="state">Off</span></li>
-        <li><b>Codex live limits</b><small>Runs your <code>codex</code> command; Codex contacts its own service.</small><span class="state">Off</span></li>
-        <li><b>Claude Code live limits</b><small>Adds a status line to Claude Code; no connection of Sightglass's own.</small><span class="state">Off</span></li>
-        <li><b>Speed test</b><small>Apple's <code>networkQuality</code>, only when you press Run test.</small><span class="state ask">On request</span></li>
-        <li><b>Router probe</b><small>Your router only, while a network view is open.</small><span class="state ask">While open</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="cost" aria-labelledby="s-cost">
+  <section class="tile alt" id="customise" aria-labelledby="t-cust">
     <div class="wrap">
-      <p class="label"><i style="--hue: var(--sg-power)"></i>Own cost and accuracy</p>
-      <h2 id="s-cost">A monitor should not be what slows the Mac.</h2>
-      <p class="intro">Each release publishes what Sightglass itself costs and how its figures compare with macOS's own tools, with the commit, the machine and the method. Including where it falls short.</p>
-      <div class="figs">
-        <div class="fig"><div class="v">0.21<small>%</small></div><div class="k">Menu bar only</div><div class="d">Share of one core in Efficient mode (the default), 21 MB peak footprint. Budget 0.5%.</div></div>
-        <div class="fig"><div class="v">4.79<small>%</small></div><div class="k">Main window open</div><div class="d">Overview on screen, 62 MB peak. Within its 5% budget, close to it.</div></div>
-        <div class="fig over"><div class="v">3.45<small>%</small></div><div class="k">CPU panel pinned</div><div class="d">44 MB peak. Later runs on a busy Mac ranged 1.86–3.46%; being re-measured on a quiet one.</div><div class="tag" role="note">▲ Over its 2% budget</div></div>
-        <div class="fig"><div class="v">240<small>/243</small></div><div class="k">Verifier checks pass</div><div class="d"><code>sightglass-verify</code> against <code>vm_stat</code>, <code>ps</code>, <code>footprint</code>, <code>netstat</code>, <code>lsof</code> and others. The three failures are under heavy load.</div></div>
+      <header class="tile-head">
+        <p class="eyebrow" style="--hue: var(--sg-disk)">Make it yours</p>
+        <h2 id="t-cust">Your menu bar. Your panel.</h2>
+        <p class="sub">Eight cell styles, grouped or separate items, and a panel built from up to sixteen blocks you choose. Light and dark, and the system's accessibility settings, followed throughout.</p>
+      </header>
+      <div class="wide-shot reveal">
+        <Shot name="styles" alt="A sheet of menu bar styles and panel looks drawn from the same figures." sizes="(min-width: 1240px) 1176px, 100vw" />
       </div>
-      <p class="method">Own cost: five minutes per state at commit 0b35681 (0.1.0-beta.2), CPU time from <code>ps</code> over wall time, peak footprint from <code>footprint(1)</code>, on one MacBook Pro with an M3 Pro (11 cores, 18 GB, macOS 27.2.1) on AC power with other apps running. Accuracy: commit 6ab6552. Not measured yet: on battery, in Low Power Mode, or on any other chip.</p>
-      <a class="more" href={`${base}benchmarks/`}>Benchmarks, method and comparison with other monitors</a>
     </div>
   </section>
 
-  <section class="section" id="open-source" aria-labelledby="s-oss">
-    <div class="wrap split">
-      <div>
-        <p class="label"><i></i>Open source</p>
-        <h2 id="s-oss">MIT licensed, with a command line that reads the same data.</h2>
-        <ul class="points">
-          <li><strong>No third-party code.</strong> The package declares no dependencies: Swift and the frameworks that ship with macOS.</li>
-          <li><strong>The same figures as text or JSON</strong> with <code>sightglass</code>: vitals, owners, ports, network, worktrees, agents, containers, caches, history, receipts, findings and why.</li>
-          <li><strong>Build it yourself</strong> in three commands; a copy built on your Mac opens without the approval step.</li>
-        </ul>
-        <a class="more" href={`${base}tutorials/command-line/`}>The command-line tool, with examples</a>
+  <section class="tile" id="teams" aria-labelledby="t-teams">
+    <div class="wrap">
+      <header class="tile-head">
+        <p class="eyebrow">For teams</p>
+        <h2 id="t-teams">Nothing to sign up for.<br class="br" /> Nothing that phones home.</h2>
+        <p class="sub">What an IT or engineering lead can rely on today, stated exactly.</p>
+      </header>
+      <div class="grid6">
+        <div><h3>Stays on the machine</h3><p>No telemetry, no account, no server run by the project. Each Mac's data stays on that Mac.</p></div>
+        <div><h3>Free for every Mac</h3><p>MIT licence: free for any number of Macs, commercial use included, with the right to modify and redistribute.</p></div>
+        <div><h3>Installs with Homebrew</h3><p><code>brew install lvlohammadi/tap/sightglass</code> builds it from tagged source on each Mac, so it opens without an approval prompt.</p></div>
+        <div><h3>One configuration, many Macs</h3><p>Export settings to a file and import it on another Mac: menu bar, panels, alert rules and connections.</p></div>
+        <div><h3>Scriptable</h3><p>The <code>sightglass</code> command reads the same figures as text or JSON, with a state on every reading so unknown is never zero.</p></div>
+        <div><h3>A published security policy</h3><p>Report a vulnerability privately through GitHub's private reporting, with an answer within a week.</p></div>
       </div>
-      <pre class="term" aria-label="Example output of sightglass top, with some columns left out"><span class="p">$</span> sightglass top --by memory --count 4
-OWNER        KIND                 CPU     MEM  PROCS
-Docker       container runtime   6.0%  3.9 GB     11
-Safari       app                14.2%  2.1 GB     18
-macOS        macOS               3.1%  2.0 GB    210
-Claude Code  agent ×2           22.5%  1.2 GB     12
-Other        other               2.4%  1.6 GB    150
-Other users… remainder          ≈4.3%       —    190
-
-busy 52% (0.52 cores) · 80% of CPU activity attributed</pre>
+      <p class="footnote center">Sightglass has no fleet management, MDM profile, single sign-on, support contract or certification. It is a pre-release, signed ad hoc.</p>
     </div>
   </section>
 
-  <section class="section" id="beta" aria-labelledby="s-beta">
+  <section class="tile alt" id="pricing" aria-labelledby="t-price">
+    <div class="wrap">
+      <header class="tile-head">
+        <p class="eyebrow">Pricing</p>
+        <h2 id="t-price">One plan. Free.</h2>
+        <p class="sub">No trial, no tiers, no in-app purchases, no ads, and no data collected in exchange.</p>
+      </header>
+      <Pricing />
+    </div>
+  </section>
+
+  <section class="tile" id="beta" aria-labelledby="s-beta">
     <div class="wrap">
       <div class="beta">
         <p class="badge"><span aria-hidden="true">▲</span> Pre-release</p>
-        <h2 id="s-beta">This is a beta. Here is what has not been tried by hand.</h2>
-        <p>Sightglass {version} is the second pre-release, so far run and measured on one Mac. These parts have not been exercised for real yet:</p>
+        <h2 id="s-beta">A beta, with its open items in plain sight.</h2>
         <ul>
           <li>The optional privileged helper has never been installed by the project; its root code paths are covered by unit tests only.</li>
           <li>The adapter for Apple's <code>container</code> runtime is tested against recorded output only.</li>
-          <li>Critical memory pressure has not been seen on real hardware, and temperatures on chips other than M3 Pro are shown as estimates because their sensor keys were not checked.</li>
-          <li>Own cost has been measured on one M3 Pro on AC power; not on battery, in Low Power Mode, or on other chips. The CPU panel is over its budget.</li>
-          <li>In 0.1.0-beta.2, three rows in Settings › Privacy › Connections are stored but not yet connected; the switches that take effect are in the Network and AI views (fixed on <code>main</code> for AI).</li>
-          <li>It is signed ad hoc and not notarised by Apple, so a downloaded copy needs one approval on first open, and macOS may ask for permissions again after an update.</li>
+          <li>Critical memory pressure has not been seen on real hardware; temperatures on chips other than M3 Pro are shown as estimates.</li>
+          <li>Own cost has been measured on one M3 Pro on AC power. The CPU panel is over its budget.</li>
+          <li>In 0.1.0-beta.2, three rows in Settings › Privacy › Connections are stored but not yet connected; the switches in the Network and AI views are the ones that take effect.</li>
         </ul>
-        <p style="margin-top: 18px">Found something? <a href={`${repo}/issues`}>Open an issue</a>. Security problems go through the <a href={`${repo}/blob/main/SECURITY.md`}>security policy</a>.</p>
+        <p>Found something? <a href={`${repo}/issues`}>Open an issue</a>, or report a security problem through the <a href={`${repo}/blob/main/SECURITY.md`}>security policy</a>.</p>
       </div>
     </div>
   </section>
 
   <section class="closing" aria-labelledby="s-get">
     <div class="wrap">
-      <Glyph size={44} class="mark" />
-      <h2 id="s-get" style="font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.03em; margin-top: 18px">Install Sightglass.</h2>
-      <p class="intro">Free, open source, and an Apple silicon Mac with macOS 27 is all it needs.</p>
+      <Glyph size={48} class="mark" />
+      <h2 id="s-get">Install Sightglass.</h2>
+      <p class="sub">Free, open source, and made for Apple silicon.</p>
       <div class="cta">
         <a class="btn" href={latestZip.url}>Download {version}</a>
-        <div class="cmd"><code id="brew-cmd-2">{brew}</code><button class="copy noscript-hide" type="button" data-copy="brew-cmd-2" aria-label="Copy the Homebrew command">Copy</button></div>
+        <a class="btn btn-quiet" href={`${base}install/`}>All install routes</a>
       </div>
-      <p class="cta-meta"><a href={`${base}install/`}>All install routes</a> · <a href={`${base}download/`}>Releases and checksums</a> · <a href={`${base}tutorials/first-five-minutes/`}>Your first five minutes</a></p>
+      <p class="cta-meta"><a href={`${base}download/`}>Releases and checksums</a> · <a href={`${base}tutorials/first-five-minutes/`}>Your first five minutes</a></p>
     </div>
   </section>
 </Site>
 
 <script>
-  // Progressive enhancement: a Copy button beside each command. Reading needs no script.
   for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
     b.classList.remove('noscript-hide');
     b.addEventListener('click', async () => {

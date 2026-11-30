@@ -1,0 +1,44 @@
+---
+// The single plan. Used on the landing page and on /pricing/.
+import { brew, latestZip, version, repo } from '../data/site.mjs';
+const base = import.meta.env.BASE_URL;
+const included = [
+  'Every module: CPU and GPU, memory, network, disk, power and heat, developer tools, AI',
+  'History, Rewind, receipts, insights and alerts',
+  'The sightglass command-line tool',
+  'Every future release',
+  'Personal and commercial use, on any number of Macs',
+];
+---
+<div class="plan">
+  <div class="plan-head">
+    <p class="plan-name">Sightglass</p>
+    <p class="plan-price"><span class="cur">$</span>0</p>
+    <p class="plan-term">Free, forever. MIT licence.</p>
+  </div>
+  <ul class="plan-list">
+    {included.map((i) => <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{i}</li>)}
+  </ul>
+  <p class="plan-none">No account, no trial, no paid tier, no in-app purchases, no ads, no data collected in exchange.</p>
+  <div class="plan-cta">
+    <a class="btn" href={latestZip.url}>Download {version}</a>
+    <code class="plan-brew">{brew}</code>
+  </div>
+  <p class="plan-help">Questions, bugs and ideas: <a href={`${repo}/issues`}>issues on GitHub</a>. Contributions are welcome.</p>
+</div>
+<style>
+  .plan { max-width: 30rem; margin: 2.5rem auto 0; background: var(--sg-surface); border: 1px solid var(--sg-line); border-radius: 28px; padding: 2.25rem 2rem 2rem; box-shadow: var(--sg-shadow); text-align: left; }
+  .plan-head { text-align: center; padding-bottom: 1.5rem; border-bottom: 1px solid var(--sg-line); }
+  .plan-name { margin: 0; font-weight: 650; color: var(--sg-text2); letter-spacing: 0.02em; }
+  .plan-price { margin: 0.25rem 0 0; font: 700 4.5rem/1 var(--sg-font-display); letter-spacing: -0.05em; color: var(--sg-text1); }
+  .plan-price .cur { font-size: 0.45em; vertical-align: 0.95em; margin-right: 0.05em; color: var(--sg-text2); letter-spacing: 0; }
+  .plan-term { margin: 0.6rem 0 0; color: var(--sg-text2); }
+  .plan-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.7rem; }
+  .plan-list li { display: grid; grid-template-columns: 1.25rem 1fr; gap: 0.5rem; color: var(--sg-text1); line-height: 1.45; margin: 0; }
+  .plan-list svg { color: var(--sg-ok); margin-top: 0.2rem; }
+  .plan-none { margin: 1.5rem 0 0; font-size: 0.875rem; color: var(--sg-text3); }
+  .plan-cta { margin-top: 1.5rem; display: grid; gap: 0.75rem; justify-items: center; }
+  .plan-cta .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.6rem; border-radius: 999px; background: var(--sg-accent); color: var(--sg-on-accent); font-weight: 650; text-decoration: none; width: 100%; }
+  .plan-brew { font-family: var(--sg-mono); font-size: 0.8rem; color: var(--sg-text2); background: var(--sg-card-strong); padding: 0.45rem 0.8rem; border-radius: 10px; max-width: 100%; overflow-x: auto; white-space: nowrap; }
+  .plan-help { margin: 1.25rem 0 0; text-align: center; font-size: 0.875rem; color: var(--sg-text3); }
+</style>

@@ -64,6 +64,26 @@
     "height": 1018,
     "small": 800
   },
+  "area-alerts-dark": {
+    "width": 1600,
+    "height": 972,
+    "small": 800
+  },
+  "area-alerts-light": {
+    "width": 1600,
+    "height": 972,
+    "small": 800
+  },
+  "area-apps-dark": {
+    "width": 1600,
+    "height": 1135,
+    "small": 800
+  },
+  "area-apps-light": {
+    "width": 1600,
+    "height": 1135,
+    "small": 800
+  },
   "area-developer-dark": {
     "width": 1600,
     "height": 1563,
@@ -124,6 +144,16 @@
     "height": 1272,
     "small": 800
   },
+  "area-timeline-dark": {
+    "width": 1600,
+    "height": 1135,
+    "small": 800
+  },
+  "area-timeline-light": {
+    "width": 1600,
+    "height": 1135,
+    "small": 800
+  },
   "feature-lens-dark": {
     "width": 824,
     "height": 516,
@@ -176,22 +206,22 @@
   },
   "panel-ai-dark": {
     "width": 944,
-    "height": 1468,
+    "height": 1502,
     "small": 472
   },
   "panel-ai-light": {
     "width": 944,
-    "height": 1468,
+    "height": 1502,
     "small": 472
   },
   "panel-cpu-dark": {
     "width": 944,
-    "height": 1950,
+    "height": 1992,
     "small": 472
   },
   "panel-cpu-light": {
     "width": 944,
-    "height": 1950,
+    "height": 1992,
     "small": 472
   },
   "panel-developer-dark": {
@@ -246,12 +276,12 @@
   },
   "panel-network-dark": {
     "width": 944,
-    "height": 2028,
+    "height": 2034,
     "small": 472
   },
   "panel-network-light": {
     "width": 944,
-    "height": 2028,
+    "height": 2034,
     "small": 472
   },
   "panel-overview-dark": {
