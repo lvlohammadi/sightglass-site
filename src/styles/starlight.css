@@ -126,3 +126,12 @@ h1#_top { letter-spacing: -0.025em; }
 
 .sg-wiki-img { display: block; margin: 1.5rem 0; }
 .sg-wiki-img img { display: block; width: 100%; height: auto; border-radius: var(--sg-r3); box-shadow: 0 0 0 1px var(--sg-line), var(--sg-shadow); }
+
+/* Phones: wide reference tables scroll sideways with readable columns instead of squeezing. */
+@media (max-width: 50rem) {
+  .sl-markdown-content table :is(th, td) { min-width: 8.5rem; }
+  .sl-markdown-content table :is(th, td):first-child { min-width: 6.5rem; }
+  .sl-markdown-content table { box-shadow: inset -12px 0 12px -12px var(--sg-line-strong); }
+}
+/* Plain code blocks (outside Expressive Code) scroll inside themselves, never the page. */
+.sl-markdown-content > pre, .sl-markdown-content pre:not([data-language]) { max-width: 100%; overflow-x: auto; padding: 0.85rem 1rem; border-radius: var(--sg-r2); background: var(--sl-color-bg-inline-code); border: 1px solid var(--sl-color-hairline); font-size: 0.8125rem; }
