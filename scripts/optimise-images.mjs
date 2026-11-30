@@ -35,5 +35,18 @@ for (const theme of ['dark', 'light']) {
   await sharp(input).extract(crop).resize({ width: 1000 }).webp({ quality: 80, effort: 6 }).toFile(path.join(out, `${name}-sm.webp`));
   manifest[name] = { width: 2000, height: 1067, small: 1000 };
 }
+// The This Mac panel cut out of its render (rounded mask, transparent outside), for the
+// landing page's hero, where it sits on the page's own light. Bounds measured on the
+// 984 x 1407 render: the panel's outer edge and its corner radius.
+for (const theme of ['dark', 'light']) {
+  const input = path.join(src, 'wiki', `panel-overview-${theme}.jpg`);
+  const box = { left: 73, top: 73, width: 839, height: 1261 }, r = 46;
+  const mask = Buffer.from(`<svg width="${box.width}" height="${box.height}"><rect width="${box.width}" height="${box.height}" rx="${r}" ry="${r}" fill="#fff"/></svg>`);
+  const cut = await sharp(input).extract(box).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
+  const name = `panel-overview-cut-${theme}`;
+  await sharp(cut).webp({ quality: 88, alphaQuality: 100, effort: 6 }).toFile(path.join(out, `${name}.webp`));
+  await sharp(cut).resize({ width: 420 }).webp({ quality: 85, alphaQuality: 100, effort: 6 }).toFile(path.join(out, `${name}-sm.webp`));
+  manifest[name] = { width: box.width, height: box.height, small: 420 };
+}
 fs.writeFileSync('src/data/images.json', JSON.stringify(manifest, null, 2) + '\n');
 console.log(`${Object.keys(manifest).length} images written to public/img`);

@@ -11,7 +11,6 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap narrow-wrap">
-      <p class="wordmark"><Glyph size={30} class="mark" /><span>Sightglass</span></p>
       <h1 id="hero-title">See what your Mac is doing, and who is doing it.</h1>
       <p class="lede">A menu bar monitor for Apple silicon that names the owner behind every figure. Private by design. Light by measurement. Free for good.</p>
       <div class="cta">
@@ -23,12 +22,11 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
       </div>
       <p class="cta-meta">Free · macOS 27 or later on Apple silicon · pre-release, {published} · {mb(latestZip.size)}</p>
     </div>
-    <div class="hero-shot">
+    <div class="stage" role="img" aria-label="The Sightglass This Mac panel: CPU 32%, memory 69% under normal pressure, GPU 22%, network 307 KB/s down, the apps using the CPU with Xcode first, and Rewind.">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset={`${base}img/hero-panel-dark-sm.webp 1000w, ${base}img/hero-panel-dark.webp 2000w`} sizes="(min-width: 1240px) 1176px, 100vw" />
-        <img src={`${base}img/hero-panel-light.webp`} srcset={`${base}img/hero-panel-light-sm.webp 1000w, ${base}img/hero-panel-light.webp 2000w`} sizes="(min-width: 1240px) 1176px, 100vw"
-          width="2000" height="1067" fetchpriority="high" decoding="async"
-          alt="The Sightglass menu bar item and its This Mac panel: CPU, memory under normal pressure, GPU and network, and the apps using the CPU, Xcode first." />
+        <source media="(prefers-color-scheme: dark)" srcset={`${base}img/panel-overview-cut-dark-sm.webp 420w, ${base}img/panel-overview-cut-dark.webp 839w`} sizes="(min-width: 740px) 460px, 78vw" />
+        <img src={`${base}img/panel-overview-cut-light.webp`} srcset={`${base}img/panel-overview-cut-light-sm.webp 420w, ${base}img/panel-overview-cut-light.webp 839w`} sizes="(min-width: 740px) 460px, 78vw"
+          width="839" height="1261" fetchpriority="high" decoding="async" alt="" />
       </picture>
     </div>
   </section>
@@ -137,9 +135,13 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
         <h2 id="t-who">Not just how busy. Who.</h2>
         <p class="sub">A process list says <code>node</code>. Sightglass says which app, coding agent, container runtime or model server it belongs to, and adds it up. What it cannot read is shown as a remainder, never hidden. When the Mac is slow, hot, draining or filling, it answers why with measured facts.</p>
       </header>
-      <div class="pair reveal">
-        <Shot name="panel-cpu" class="framed" alt="The CPU panel: total, user, system and idle, the core map, and the apps using the CPU." sizes="(min-width: 760px) 560px, 100vw" />
-        <Shot name="area-insights" class="framed" alt="The Insights area: Why buttons for slow, hot, battery and disk, and a finding with its numbers." sizes="(min-width: 760px) 560px, 100vw" />
+      <div class="two two-center attrib">
+        <div class="reveal"><Shot name="panel-cpu" class="framed narrow-img" alt="The CPU panel: 32% total, user, system and idle, the core map, and the apps using the CPU, Xcode first at 83%." sizes="420px" /></div>
+        <ul class="claims">
+          <li><b>One owner per process.</b><span>An app with all its helpers, a coding-agent session, a container runtime, a model server or macOS itself, ranked by what it uses.</span></li>
+          <li><b>Nothing hidden in the total.</b><span>What cannot be read without elevated access is a remainder row: the measured total minus every listed owner.</span></li>
+          <li><b>Why, in measured facts.</b><span>Slow, hot, draining or filling: a short chain of facts with their numbers and times, or a plain statement that the data does not say.</span></li>
+        </ul>
       </div>
       <a class="more center" href={`${base}tutorials/find-what-is-slowing-the-mac/`}>Find what is slowing the Mac</a>
     </div>
@@ -152,8 +154,16 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
         <h2 id="t-menu">Everything, one click away.</h2>
         <p class="sub">CPU and GPU, memory, network, disk, power and heat, developer tools and AI: each has its own panel under the menu bar, and any panel can float above your work. The main window is there when you want more room.</p>
       </header>
-      <div class="wide-shot reveal">
-        <Shot name="modules" alt="Seven Sightglass module panels side by side, each opened from the menu bar." sizes="(min-width: 1240px) 1176px, 100vw" />
+      <div class="strip-wrap">
+        <ul class="strip" tabindex="0" aria-label="The seven module panels; scroll sideways for more">
+          <li><Shot name="panel-cpu" class="framed" alt="The CPU panel: total load, cores and apps using the CPU." sizes="340px" /><p>CPU and GPU</p></li>
+          <li><Shot name="panel-memory" class="framed" alt="The Memory panel: composition ring, pressure, swap and apps holding memory." sizes="340px" /><p>Memory</p></li>
+          <li><Shot name="panel-network" class="framed" alt="The Network panel: rates, link quality, speed and apps by traffic." sizes="340px" /><p>Network</p></li>
+          <li><Shot name="panel-disk" class="framed" alt="The Disk panel: volumes, activity and apps reading and writing." sizes="340px" /><p>Disk</p></li>
+          <li><Shot name="panel-power" class="framed" alt="The Power and heat panel: battery, system power, temperatures and energy by app." sizes="340px" /><p>Power and heat</p></li>
+          <li><Shot name="panel-developer" class="framed" alt="The Developer panel: agents, worktrees, containers and ports." sizes="340px" /><p>Developer</p></li>
+          <li><Shot name="panel-ai" class="framed" alt="The AI panel: coding-tool limits, local models and agents now." sizes="340px" /><p>AI</p></li>
+        </ul>
       </div>
     </div>
   </section>

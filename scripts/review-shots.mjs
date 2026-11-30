@@ -22,7 +22,7 @@ await new Promise((r) => ws.addEventListener('open', r));
 let id = 0; const pending = new Map();
 ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m.result); pending.delete(m.id); } });
 const send = (method, params = {}) => new Promise((r) => { pending.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
-await send('Emulation.setDeviceMetricsOverride', { width: W, height: VH, deviceScaleFactor: 1, mobile: W < 600 });
+await send('Emulation.setDeviceMetricsOverride', { width: W, height: VH, deviceScaleFactor: 1, mobile: false });
 await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
 await send('Page.enable');
 await send('Page.navigate', { url: base + p });
@@ -31,11 +31,21 @@ await sleep(2500);
 await send('Runtime.evaluate', { expression: `document.querySelectorAll('img[loading=lazy]').forEach(i => i.loading = 'eager'); document.querySelectorAll('.reveal').forEach(e => e.style.animation = 'none'); 1` });
 await sleep(2500);
 const H = (await send('Runtime.evaluate', { expression: 'document.documentElement.scrollHeight', returnByValue: true })).result.value;
+// Capture one viewport at a time after scrolling to it, as a visitor would see it; sticky
+// bars are taken out of the flow so they appear once, at the top.
+await send('Runtime.evaluate', { expression: `document.head.insertAdjacentHTML('beforeend', '<style>.top, header.header { position: absolute !important; }</style>'); 1` });
+const IH = (await send('Runtime.evaluate', { expression: 'window.innerHeight', returnByValue: true })).result.value;
 const strips = [];
-for (let y = 0; y < H; y += 4000) {
-  const h = Math.min(4000, H - y);
-  const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y, width: W, height: h, scale: 1 } });
-  strips.push({ input: Buffer.from(r.data, 'base64'), top: y, left: 0 });
+for (let y = 0; y < H; y += IH) {
+  await send('Runtime.evaluate', { expression: `window.scrollTo(0, ${y}); 1` });
+  await sleep(350);
+  const sy = (await send('Runtime.evaluate', { expression: 'window.scrollY', returnByValue: true })).result.value;
+  const r = await send('Page.captureScreenshot', { format: 'png' });
+  const img = Buffer.from(r.data, 'base64');
+  const meta = await sharp(img).metadata();
+  const offset = Math.max(0, y - sy), h = Math.min(meta.height - offset, H - y, IH);
+  if (h <= 0) continue;
+  strips.push({ input: await sharp(img).extract({ left: 0, top: offset, width: W, height: h }).toBuffer(), top: y, left: 0 });
 }
 await sharp({ create: { width: W, height: H, channels: 3, background: '#000' } }).composite(strips).png().toFile(out);
 if (slices) {

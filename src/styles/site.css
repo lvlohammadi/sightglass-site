@@ -197,3 +197,30 @@ pre.term .c { color: #62d9a6; }
 /* Resource hues are graph colours; as small text on light surfaces they are darkened for AA contrast. */
 :root[data-theme='light'] .eyebrow { color: color-mix(in srgb, var(--hue, var(--sg-accent-text)) 80%, #000); }
 @media (prefers-color-scheme: light) { :root:not([data-theme]) .eyebrow { color: color-mix(in srgb, var(--hue, var(--sg-accent-text)) 80%, #000); } }
+
+/* Hero stage: the This Mac panel, sharp, on the page's own light (no blurred layers). */
+.stage { position: relative; margin: 64px auto 0; max-width: 1176px; height: clamp(420px, 62vw, 640px); border-radius: 32px 32px 0 0; overflow: hidden;
+  background: radial-gradient(ellipse 60% 70% at 30% 20%, rgb(76 155 255 / 0.28), transparent 70%), radial-gradient(ellipse 55% 60% at 75% 30%, rgb(185 160 255 / 0.22), transparent 70%), linear-gradient(180deg, #121a33, #0d0f17);
+  box-shadow: 0 0 0 1px var(--sg-line); }
+:root[data-theme='light'] .stage { background: radial-gradient(ellipse 60% 70% at 30% 20%, rgb(10 108 255 / 0.18), transparent 70%), radial-gradient(ellipse 55% 60% at 75% 30%, rgb(103 72 208 / 0.14), transparent 70%), linear-gradient(180deg, #e9f0ff, #f6f7fb); }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) .stage { background: linear-gradient(180deg, #e9f0ff, #f6f7fb); } }
+.stage picture { position: absolute; left: 50%; top: 56px; width: min(460px, 78%); transform: translateX(-50%); }
+.stage img { display: block; width: 100%; height: auto; filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.45)); }
+:root[data-theme='light'] .stage img { filter: drop-shadow(0 30px 50px rgb(20 40 90 / 0.22)); }
+@media (max-width: 739px) { .stage { margin: 48px 16px 0; border-radius: 24px 24px 0 0; } .stage picture { top: 32px; } }
+
+/* Modules: a strip of panels at a readable size, with a visible edge to scroll. */
+.strip-wrap { margin-top: 64px; position: relative; }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 340px); gap: 24px; list-style: none; margin: 0; padding: 8px max(20px, calc((100vw - 1176px) / 2)) 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(20px, calc((100vw - 1176px) / 2));
+  margin-inline: calc(50% - 50vw); scrollbar-width: thin; }
+.strip li { scroll-snap-align: start; margin: 0; }
+.strip p { margin: 14px 0 0; text-align: center; font-weight: 600; color: var(--sg-text1); font-size: 15px; }
+.strip:focus-visible { outline-offset: -2px; }
+
+/* Attribution claims in type, beside the panel */
+.attrib { margin-top: 72px; }
+.claims { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--sg-line); }
+.claims li { padding: 26px 0; border-bottom: 1px solid var(--sg-line); }
+.claims b { display: block; color: var(--sg-text1); font: 650 clamp(1.3rem, 2.2vw, 1.6rem)/1.2 var(--sg-font-display); letter-spacing: -0.02em; }
+.claims span { display: block; margin-top: 8px; font-size: 16px; line-height: 1.5; max-width: 34em; }
+.strip .sg-shot img { height: clamp(420px, 44vw, 560px); width: 100%; object-fit: cover; object-position: top; }

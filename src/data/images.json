@@ -313,5 +313,15 @@
     "width": 2000,
     "height": 1067,
     "small": 1000
+  },
+  "panel-overview-cut-dark": {
+    "width": 839,
+    "height": 1261,
+    "small": 420
+  },
+  "panel-overview-cut-light": {
+    "width": 839,
+    "height": 1261,
+    "small": 420
   }
 }
