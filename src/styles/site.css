@@ -78,9 +78,9 @@ h1, h2, h3 { color: var(--sg-text1); font-family: var(--sg-font-display); margin
 .pillar h2 { font-size: 22px; letter-spacing: -0.02em; margin-top: 18px; font-weight: 650; }
 .pillar p { margin: 6px 0 0; font-size: 15.5px; line-height: 1.5; max-width: 30ch; }
 .pillar:hover h2 { color: var(--sg-accent-text); }
-@media (min-width: 860px) {
+@media (min-width: 720px) {
   .pillars-grid { grid-template-columns: repeat(3, 1fr); }
-  .pillar { padding: 56px 36px 52px; border-bottom: 0; border-right: 1px solid var(--sg-line); }
+  .pillar { padding: 52px clamp(18px, 3vw, 36px) 48px; border-bottom: 0; border-right: 1px solid var(--sg-line); }
   .pillar:first-child { padding-left: 0; }
   .pillar:last-child { border-right: 0; }
 }
