@@ -3,7 +3,7 @@ import data from '../data/benchmarks.json';
 import own from '../data/own-cost.json';
 const base = import.meta.env.BASE_URL;
 // Only the other monitors are shown from this series: the Sightglass builds measured that night
-// were not 1.0.0. Sightglass's row is its published 1.0.0 figure (own-cost.json).
+// were not a release. Sightglass's row is its published 1.0.1 figure (own-cost.json).
 const alts = data.apps.filter((a) => a.kind === 'alternative');
 const mb1 = own.states[0];
 const f = (n: number) => n.toFixed(2);
@@ -16,7 +16,7 @@ const f = (n: number) => n.toFixed(2);
       <td><strong>{f(mb1.cpuMedian)}%</strong><br /><span class="sg-dim">{f(mb1.cpuMin)}–{f(mb1.cpuMax)}%</span></td>
       <td>{mb1.peakMB} MB</td>
       <td>{mb1.loads.replace(/, /g, ' · ')} (at start)</td>
-      <td class="sg-dim">Default (Efficient, background recording off), menu bar only. Its published figure, measured with its own script on another run with the same CPU-time and footprint method, on a quieter Mac. Over its 0.5%, 80 MB budget.</td>
+      <td class="sg-dim">Default (Efficient, background recording off), menu bar only. Its published figure, measured with its own script in separate runs with the same CPU-time and footprint method, on a quieter Mac, with a private history file. Over its 0.5%, 80 MB budget.</td>
     </tr>
     {alts.map((a) => (
       <tr class:list={[{ own: a.kind === 'own' }]}>

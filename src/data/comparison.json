@@ -2,7 +2,7 @@
   "checked": "2026-11-30",
   "note": "Every cell for another product comes from that product's own website, README, release notes, Mac App Store page or (Activity Monitor) Apple's user guide. 'Not stated' means the vendor's own documentation does not say; it does not mean the product lacks the feature. Sightglass cells link to its documentation on this site.",
   "products": [
-    { "key": "sightglass", "name": "Sightglass", "version": "1.0.0" },
+    { "key": "sightglass", "name": "Sightglass", "version": "1.0.1" },
     { "key": "stats", "name": "Stats", "version": "3.1.2", "home": "https://github.com/exelban/stats" },
     { "key": "airstats", "name": "AirStats", "version": "1.7", "home": "https://airstats.app/" },
     { "key": "istat", "name": "iStat Menus", "version": "7.5", "home": "https://bjango.com/mac/istatmenus/" },

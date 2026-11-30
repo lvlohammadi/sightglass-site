@@ -55,16 +55,16 @@ Every panel's footer, and the card at the bottom of the main window's sidebar, s
 
 ## What it was measured to cost
 
-Five minutes per run at commit 94248b5 (1.0.0), default settings (Efficient, background recording off), on one MacBook Pro with an M3 Pro (11 cores, 18 GB, macOS 27.2.1), on AC power. CPU is the change in CPU time from `ps` over wall time, as a share of one core; memory is the peak footprint from `footprint(1)`. Medians of three runs, except the main window (one run).
+Five minutes per run at commit 7ce595d (1.0.1), default settings (Efficient, background recording off), each copy with its own history file, on one MacBook Pro with an M3 Pro (11 cores, 18 GB, macOS 27.2.1), on AC power. CPU is the change in CPU time from `ps` over wall time, as a share of one core; memory is the peak footprint from `footprint(1)`. Medians of three runs for the menu bar and of two for the panel and the window.
 
 <div class="sg-figures">
-  <div class="sg-figure over"><div class="v">0.83<small>%</small></div><div class="l">Menu bar only. 86 MB. <strong>Over its 0.5%, 80 MB budget.</strong></div></div>
-  <div class="sg-figure over"><div class="v">4.50<small>%</small></div><div class="l">CPU panel pinned. 131 MB. <strong>Over its 2%, 120 MB budget.</strong></div></div>
-  <div class="sg-figure over"><div class="v">11.9<small>%</small></div><div class="l">Main window on Overview. 152 MB. <strong>CPU over its 5% budget</strong>; memory within 200 MB.</div></div>
+  <div class="sg-figure over"><div class="v">0.59<small>%</small></div><div class="l">Menu bar only. 117 MB. <strong>Over its 0.5%, 80 MB budget.</strong></div></div>
+  <div class="sg-figure over"><div class="v">3.12<small>%</small></div><div class="l">CPU panel pinned. 138 MB. <strong>Over its 2%, 120 MB budget.</strong></div></div>
+  <div class="sg-figure over"><div class="v">11.6<small>%</small></div><div class="l">Main window on Overview. 158 MB. <strong>CPU over its 5% budget</strong>; memory within 200 MB.</div></div>
 </div>
 
-<Aside type="caution" title="Over budget in 1.0.0">
-All three states are over their CPU budget in 1.0.0, and a fix release is in progress. The pinned panel's cost is SwiftUI redrawing its per-second sections; the window's is the Overview's live sections. Not measured: with background network recording on, on battery, in Low Power Mode, or on any chip other than M3 Pro.
+<Aside type="caution" title="Over budget in 1.0.1">
+All three states are over their CPU budget in 1.0.1, and the work to bring them down continues. The figures first published with 1.0.0 were inflated by a second copy sharing the history file and are withdrawn. The pinned panel's cost is SwiftUI redrawing its per-second sections; the window's is the Overview's live sections. Not measured: with background network recording on, on battery, in Low Power Mode, or on any chip other than M3 Pro.
 </Aside>
 
 Settings › Performance shows one measured figure per mode with the release or commit it was measured at. The full method and every run: [Benchmarks](../../benchmarks/) and [Performance modes and own cost](../../docs/performance-modes-and-own-cost/).
