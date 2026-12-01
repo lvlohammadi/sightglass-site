@@ -1,0 +1,35 @@
+# Keeps the download button, sizes and checksums on the newest app release. Every six hours
+# (and on demand) it reads the app's published releases; when they changed, it rebuilds,
+# runs the site checks and commits the new snapshot. It does not deploy anything.
+# Prose that quotes measured figures for a version is still updated by hand.
+name: Refresh releases
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-releases
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run releases
+      - id: diff
+        run: git diff --quiet -- src/data/releases.json || echo "changed=true" >> "$GITHUB_OUTPUT"
+      - if: steps.diff.outputs.changed == 'true'
+        run: npm run build && npm run check
+      - if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tag=$(node -p "require('./src/data/releases.json').releases[0].tag")
+          git commit -qm "Releases: refresh to $tag" -- src/data/releases.json
+          git push -q

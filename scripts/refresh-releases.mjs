@@ -22,5 +22,11 @@ for (const r of releases) {
   if (s) sums[r.tag] = (await (await fetch(s.url, { headers: { 'User-Agent': 'sightglass-site' } })).text()).trim();
 }
 for (const r of releases) r.sha256sums = sums[r.tag] ?? null;
-fs.writeFileSync('src/data/releases.json', JSON.stringify({ fetched: new Date().toISOString(), releases }, null, 2) + '\n');
+// Rewrite the file only when the releases themselves changed, so a scheduled run with
+// nothing new leaves the working tree clean (the `fetched` time alone is not a change).
+const file = 'src/data/releases.json';
+let before = null;
+try { before = JSON.stringify(JSON.parse(fs.readFileSync(file, 'utf8')).releases); } catch {}
+if (before === JSON.stringify(releases)) { console.log('No change.'); process.exit(0); }
+fs.writeFileSync(file, JSON.stringify({ fetched: new Date().toISOString(), releases }, null, 2) + '\n');
 console.log(releases.map((r) => `${r.tag}: ${r.assets.map((a) => a.name).join(', ')}`).join('\n'));
