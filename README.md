@@ -8,7 +8,7 @@ Needs Node.js 22.23.4 or later (Astro 7's minimum) and git.
 
 ```bash
 npm ci && npm run build      # builds the whole site into dist/
-npm run preview              # serves dist/ at http://localhost:4321/sightglass-site/
+npm run preview              # serves dist/ at http://localhost:4321/
 ```
 
 `npm run build` first runs `npm run docs`, which clones the Sightglass wiki at the commit pinned in `sources.json` (into `.cache/`) and fetches the app's `CHANGELOG.md` at its pinned commit, so a clean clone needs network access for that step. `npm run dev` does the same and starts a live-reloading server.
@@ -37,7 +37,7 @@ The landing page, install guide, tutorials, features, benchmarks, download, priv
 - **Docs and a designed landing page in one build.** Starlight gives the docs a sidebar, page navigation, a table of contents and accessible defaults; the landing page is a hand-built Astro page with its own layout, sharing the same tokens.
 - **Search that works offline.** Starlight indexes the site with Pagefind at build time; the index ships with the site and runs in the browser. No search service.
 - **Nothing from other hosts.** No web fonts (the system font, as in the app), no analytics, no CDN. `npm run check` fails the build if any page loads a resource from another host.
-- **GitHub Pages friendly.** The site is built for `https://lvlohammadi.github.io/sightglass-site/`; for a custom domain, build with `SITE_URL=https://example.org SITE_BASE=/ npm run build`.
+- **Served from the root.** On Vercel the production host is read from the build environment; for a custom domain build with `SITE_URL=https://example.org npm run build`, and set `SITE_BASE=/path/` only to serve under a path.
 - **Current and maintained.** Astro 7 and Starlight 0.43, MIT licensed.
 
 ## Design

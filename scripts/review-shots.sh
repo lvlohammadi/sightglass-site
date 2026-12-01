@@ -5,7 +5,7 @@
 set -euo pipefail
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 P="$1"; W="$2"; H="$3"; SCHEME="$4"; OUT="$5"
-BASE="${REVIEW_BASE:-http://localhost:4322/sightglass-site/}"
+BASE="${REVIEW_BASE:-http://localhost:4322/}"
 PROFILE="$(mktemp -d)"; trap 'rm -rf "$PROFILE"' EXIT
 S=1; [ "$SCHEME" = light ] && S=1 || S=0
 "$CHROME" --headless=new --no-first-run --no-default-browser-check --disable-extensions --user-data-dir="$PROFILE" \

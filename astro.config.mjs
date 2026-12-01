@@ -4,10 +4,11 @@ import starlight from '@astrojs/starlight';
 import fs from 'node:fs';
 import a11yFinish from './src/integrations/a11y-finish.mjs';
 
-// GitHub Pages serves the site under /sightglass-site/. For a custom domain later, build
-// with SITE_URL=https://example.org SITE_BASE=/ (see README).
-const site = process.env.SITE_URL ?? 'https://lvlohammadi.github.io';
-const base = process.env.SITE_BASE ?? '/sightglass-site/';
+// The site is served from the root of its host. On Vercel the production host comes from
+// the build environment; set SITE_URL for a custom domain, SITE_BASE to serve under a path.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const site = process.env.SITE_URL ?? (vercelHost ? `https://${vercelHost}` : 'http://localhost:4321');
+const base = process.env.SITE_BASE ?? '/';
 
 const docsGroups = JSON.parse(fs.readFileSync(new URL('./src/data/docs-sidebar.json', import.meta.url), 'utf8'));
 

@@ -9,3 +9,4 @@ src/content/docs/docs/
 src/content/docs/changelog.md
 src/data/docs-sidebar.json
 .review/
+.vercel

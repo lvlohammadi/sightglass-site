@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const dist = path.resolve('dist');
-const base = (process.env.SITE_BASE ?? '/sightglass-site/').replace(/\/?$/, '/');
+const base = (process.env.SITE_BASE ?? '/').replace(/\/?$/, '/');
 const external = process.argv.includes('--external');
 if (!fs.existsSync(dist)) { console.error('dist/ not found: run npm run build first'); process.exit(1); }
 

@@ -10,7 +10,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const [p, width, scheme, out, slices] = process.argv.slice(2);
-const W = +width, VH = 900, base = process.env.REVIEW_BASE ?? 'http://localhost:4322/sightglass-site/';
+const W = +width, VH = 900, base = process.env.REVIEW_BASE ?? 'http://localhost:4322/';
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'sg-shot-'));
 const port = 9300 + Math.floor(Math.random() * 500);
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--no-first-run', '--no-default-browser-check', '--disable-extensions', `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`, '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
