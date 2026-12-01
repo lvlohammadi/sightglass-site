@@ -285,25 +285,6 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
     </div>
   </section>
 
-  <section class="tile alt" id="limits" aria-labelledby="s-limits">
-    <div class="wrap">
-      <div class="beta">
-        <p class="badge"><span aria-hidden="true">▲</span> Stated plainly</p>
-        <h2 id="s-limits">Known limitations in 1.0.2.</h2>
-        <ul>
-          <li><strong>Not signed by Apple.</strong> There is no Developer ID, so the app is signed ad hoc and the first open of a download needs one approval in System Settings.</li>
-          <li><strong>Verified on one chip.</strong> Every figure was checked on an M3 Pro; on other chips, figures from private sources are marked as estimates (≈).</li>
-          <li><strong>Background recording is off by default.</strong> Per-app network use and internet quality are recorded only while a Network view is open, unless you switch them on in Settings › History.</li>
-          <li><strong>On-device wording is off by default.</strong> Findings are written by fixed rules unless you turn on a local model.</li>
-          <li><strong>Never tried by hand:</strong> the optional helper (protocol 3), Apple's <code>container</code> adapter, llama.cpp, vLLM and Ollama figures, Shortcuts actions in the Shortcuts app, real Bluetooth device levels, drive health on an external drive, settings sync between two Macs. Kubernetes and App Store updates were verified live.</li>
-          <li><strong>Not built:</strong> desktop widgets and Control Center controls (they need a paid Apple Developer membership), per-process network for other accounts in the helper, Cursor's exact plan limits.</li>
-          <li><strong>Own CPU cost is over budget; memory is within.</strong> On a Mac in use: menu bar only 0.56% of one core and 23 to 38 MB (budget 0.5%, 80 MB), CPU panel pinned 3.03% and 45 MB (2%, 120 MB), main window 11.2% and 122 MB (5%, 200 MB; 8.2% on a quiet Mac). <strong>Accuracy:</strong> 270 of 273 verifier checks pass; GPU utilisation over its window (26 of 30 rounds, idle and load) and the history core-seconds of a busy short-lived process (34.4 s against 39.4 s) fail.</li>
-        </ul>
-        <p>Found something? <a href={`${repo}/issues`}>Open an issue</a>, or report a security problem through the <a href={`${repo}/blob/main/SECURITY.md`}>security policy</a>.</p>
-      </div>
-    </div>
-  </section>
-
   <section class="closing" aria-labelledby="s-get">
     <div class="wrap">
       <Glyph size={48} class="mark" />
