@@ -109,22 +109,18 @@ const published = new Date(latest.published).toISOString().slice(0, 10);
   </section>
 
   <section class="tile" id="free" aria-labelledby="t-free">
-    <div class="wrap two two-center">
-      <div>
+    <div class="wrap">
+      <header class="tile-head">
         <p class="eyebrow">Open source</p>
-        <h2 id="t-free" class="left">Free. Every feature.<br class="br" /> Every Mac.</h2>
-        <p class="sub left">MIT licensed, with no paid tier, no trial and no account. Use it at home or across a company; read the code, change it, ship your own build. Issues and contributions are welcome on GitHub.</p>
-        <div class="proof proof-tight">
-          <div><b>$0</b><span>forever, personal or commercial</span></div>
-          <div><b>0</b><span>third-party dependencies</span></div>
-          <div><b>3</b><span>commands to build it yourself</span></div>
-        </div>
-        <a class="more" href={`${base}pricing/`}>Pricing</a>
+        <h2 id="t-free">Free. Every feature.<br class="br" /> Every Mac.</h2>
+        <p class="sub">MIT licensed, with no paid tier, no trial and no account. Use it at home or across a company; read the code, change it, ship your own build. Issues and contributions are welcome on GitHub.</p>
+      </header>
+      <div class="proof proof-tight">
+        <div><b>$0</b><span>forever, personal or commercial</span></div>
+        <div><b>0</b><span>third-party dependencies</span></div>
+        <div><b>MIT</b><span>licence, the whole source on GitHub</span></div>
       </div>
-      <pre class="term reveal" aria-label="Build Sightglass from source"><span class="p">$</span> git clone https://github.com/lvlohammadi/sightglass.git
-<span class="p">$</span> cd sightglass
-<span class="p">$</span> make app
-<span class="c">  build/Sightglass.app, signed and checked</span></pre>
+      <p class="footnote"><a class="more" href={`${base}pricing/`}>Pricing</a></p>
     </div>
   </section>
 

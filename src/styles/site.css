@@ -149,9 +149,6 @@ h1, h2, h3 { color: var(--sg-text1); font-family: var(--sg-font-display); margin
 .facts-list li { padding-top: 16px; border-top: 1px solid var(--sg-line); line-height: 1.5; font-size: 15.5px; }
 .facts-list strong { color: var(--sg-text1); font-weight: 600; display: block; margin-bottom: 2px; }
 
-pre.term { background: #0c0d10; color: #e8eaed; border-radius: 22px; padding: 28px 30px; overflow-x: auto; font-size: 14.5px; line-height: 1.8; margin: 0; box-shadow: 0 0 0 1px var(--sg-line), 0 30px 90px -40px rgb(0 0 0 / 0.5); }
-pre.term .p { color: #8b919a; }
-pre.term .c { color: #62d9a6; }
 
 /* For teams: six true statements on a hairline grid */
 .grid6 { display: grid; margin-top: 72px; border-top: 1px solid var(--sg-line); }
