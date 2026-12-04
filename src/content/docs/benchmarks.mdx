@@ -44,13 +44,13 @@ The own-cost figures first published with 1.0.0 were measured while a second cop
 
 `sightglass-verify`, a separate package in the repository, runs the release `sightglass` binary and, in the same seconds, reads macOS's own sources: `host_processor_info`, `vm_stat`, `sysctl`, `ps`, `footprint`, `vmmap`, `df`, interface counters and `netstat`, `pmset` and `ioreg`, `lsof`. A check passes when enough rounds, and the median, are inside its tolerance (for example ±2 points for CPU, ±5% for per-process footprint).
 
-**At 1.0.2, one full run with default rounds (30 idle, 30 under load), on the M3 Pro while it was in use (music playing, another copy running; load 3.9 at the start, 7.4 at the end): 270 of 273 checks pass.** There was no second run. Per-process CPU at idle, which failed at 1.0.1, passes now that it is compared over Sightglass's own window.
+**At 1.0.3, one full run with default rounds (30 idle, 30 under load), on the M3 Pro while it was in use (load 6.6 at the start, 2.4 at the end): 270 of 273 checks pass**, as at 1.0.2. The two checks that failed at 1.0.2 (GPU utilisation over its window, recorded core-seconds) pass.
 
 | Check | What happened |
 |---|---|
-| GPU utilisation over the stated window (idle) | 26 of 30 rounds inside ±5 points; 27 needed. |
-| GPU utilisation over the stated window (under load) | 26 of 30 rounds inside ±5 points; 27 needed. |
-| History: core-seconds of a busy short-lived process (under load) | 34.4 s recorded against 39.4 s from `proc_pid_rusage`; 4 of 8 rounds inside ±10%. |
+| Efficiency-core frequency (under load) | 17 of 23 rounds inside ±5%. |
+| Footprint of the 1 GiB memory child (under load) | 23 of 30. Every compared round is inside ±5% (worst +0.1 MiB); the other rounds lack one of the two values. |
+| Loopback rate of the app holding the load child (under load) | 21 of 30, as above (worst +27 KB/s). |
 
 What cannot be checked independently without `sudo`: temperatures, fans and system power (checked for consistency, range and a rise under load only), GPU utilisation (the only unprivileged source is the same counter), and per-process energy as an absolute figure. Full record: [Accuracy](../docs/accuracy/) and [`docs/accuracy-audit.md`](https://github.com/lvlohammadi/sightglass/blob/main/docs/accuracy-audit.md).
 
