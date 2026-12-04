@@ -1,6 +1,28 @@
 {
-  "fetched": "2026-12-04T12:08:48.396Z",
+  "fetched": "2026-12-04T13:05:25.259Z",
   "releases": [
+    {
+      "tag": "v1.0.5",
+      "name": "Sightglass 1.0.5",
+      "prerelease": false,
+      "published": "2026-12-04T13:04:58Z",
+      "url": "https://github.com/lvlohammadi/sightglass/releases/tag/v1.0.5",
+      "assets": [
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 87,
+          "url": "https://github.com/lvlohammadi/sightglass/releases/download/v1.0.5/SHA256SUMS.txt",
+          "sha256": "72af9df7d62e04d341d6549bd152c00ee3b5fe0cb4a1de83f05185670d90f826"
+        },
+        {
+          "name": "Sightglass-1.0.5.zip",
+          "size": 12256978,
+          "url": "https://github.com/lvlohammadi/sightglass/releases/download/v1.0.5/Sightglass-1.0.5.zip",
+          "sha256": "e30ad4766d43bf96d0be3e272a8ee05b11c409ea1b819aa3dbbbe840c2ae3ad1"
+        }
+      ],
+      "sha256sums": "e30ad4766d43bf96d0be3e272a8ee05b11c409ea1b819aa3dbbbe840c2ae3ad1  Sightglass-1.0.5.zip"
+    },
     {
       "tag": "v1.0.4",
       "name": "Sightglass 1.0.4",

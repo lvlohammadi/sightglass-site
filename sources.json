@@ -1,10 +1,10 @@
 {
   "wiki": {
     "repository": "https://github.com/lvlohammadi/sightglass.wiki.git",
-    "commit": "9c65a92591291ecbac6f1e48c8cd0f56e8e73373"
+    "commit": "66172d75d6401bff02d955b4bb7b6e04e7ccaa35"
   },
   "app": {
     "repository": "https://github.com/lvlohammadi/sightglass",
-    "commit": "0b648775df7c72a5b0f4b1fdd18c05d084a546d6"
+    "commit": "8ca5b6e0ac3e15cdad522a8256be3e25f85b283c"
   }
 }
